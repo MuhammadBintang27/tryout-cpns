@@ -9,6 +9,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@fontsource-variable/fraunces": "^5.3.1",
     "@fontsource-variable/plus-jakarta-sans": "^5.3.1",
     "@primeuix/themes": "^1.0.0",
     "axios": "^1.8.1",

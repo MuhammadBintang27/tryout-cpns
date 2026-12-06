@@ -8,6 +8,7 @@ import { load, remove, save } from '@/api/storage'
 import { KAT, URUT, katStyle } from '@/utils/kategori'
 import { auth } from '@/stores/auth'
 import OpsiJawaban from '@/components/OpsiJawaban.vue'
+import CapLulus from '@/components/CapLulus.vue'
 
 const router = useRouter()
 const toast = useToast()
@@ -123,28 +124,47 @@ onBeforeUnmount(() => {
 
 <template>
   <!-- layar pembuka -->
-  <div v-if="!to" class="wrap">
-    <div class="intro card">
-      <div class="eyebrow">Simulasi CAT</div>
-      <h1>Try Out SKD CPNS</h1>
-      <div class="intro-kat">
-        <div v-for="k in URUT" :key="k" :style="katStyle(k)">
-          <span class="kat-label" style="margin: 0">{{ k }}</span>
-          <b class="angka">{{ KAT[k].jumlah }}</b>
-          <span>soal · passing grade {{ KAT[k].pg }}</span>
+  <div v-if="!to" class="split">
+    <section class="panel-gelap">
+      <RouterLink to="/" class="kembali"><i class="pi pi-arrow-left" /> Balik ke beranda</RouterLink>
+      <div>
+        <div class="eyebrow">Simulasi CAT · SKD CPNS</div>
+        <h1>Siap ngegas,<br /><em>calon ASN?</em></h1>
+        <p>Anggap aja ini ujian beneran: waktunya jalan terus dan nilainya dihitung pakai passing grade asli. Tapi santai, namanya juga latihan.</p>
+      </div>
+      <div class="jam">
+        <span class="display">100:00</span>
+        <small>menit buat 110 soal</small>
+      </div>
+      <CapLulus class="panel-cap" />
+    </section>
+
+    <section class="split-isi">
+      <div class="intro">
+        <h2>Komposisi soal</h2>
+        <div class="komposisi-bar" aria-hidden="true">
+          <i v-for="k in URUT" :key="k" :style="{ flex: KAT[k].jumlah, background: KAT[k].warna }" />
         </div>
+        <div class="komposisi">
+          <div v-for="k in URUT" :key="k" :style="katStyle(k)">
+            <span class="kat-label" style="margin: 0">{{ k }}</span>
+            <b class="display">{{ KAT[k].jumlah }}</b>
+            <span>soal · PG {{ KAT[k].pg }}</span>
+          </div>
+        </div>
+
+        <h2 style="margin-top: 34px">Aturan main</h2>
+        <ol class="aturan">
+          <li><span><b>Waktu habis = kumpul otomatis.</b> Jawaban yang sudah diisi tetap dinilai.</span></li>
+          <li><span><b>TWK & TIU:</b> benar dapat +5, salah atau kosong 0. <b>TKP:</b> tiap opsi bernilai 1–5.</span></li>
+          <li><span><b>Ragu?</b> Tandai dulu, cek lagi sebelum selesai.</span></li>
+          <li><span><b>Pakai keyboard:</b> <kbd>A</kbd>–<kbd>E</kbd> buat jawab, <kbd>←</kbd> <kbd>→</kbd> pindah soal.</span></li>
+        </ol>
+
+        <button class="btn btn-primary mulai" @click="mulai">Mulai sekarang <i class="pi pi-arrow-right" /></button>
+        <p class="muted catatan">Progres tersimpan di perangkat ini, jadi aman kalau halaman ke-refresh.</p>
       </div>
-      <ol class="intro-rules">
-        <li>Waktu <b>100 menit</b> untuk 110 soal. Saat waktu habis, jawaban dikirim otomatis.</li>
-        <li>TWK & TIU: benar <b>+5</b>, salah atau kosong 0. TKP: skor <b>1–5</b> per opsi.</li>
-        <li>Tandai <b>ragu-ragu</b> untuk soal yang mau dicek ulang.</li>
-        <li>Keyboard: <kbd>A</kbd>–<kbd>E</kbd> memilih, <kbd>←</kbd> <kbd>→</kbd> pindah soal.</li>
-      </ol>
-      <div class="row" style="gap: 12px">
-        <RouterLink to="/" class="btn btn-ghost">Kembali</RouterLink>
-        <button class="btn btn-primary" style="flex: 1" @click="mulai">Mulai sekarang</button>
-      </div>
-    </div>
+    </section>
   </div>
 
   <!-- ujian berjalan -->
@@ -204,53 +224,114 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped>
+.kembali {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #b9b4aa;
+}
+
+.kembali:hover {
+  color: #fff;
+}
+
+.jam span {
+  display: block;
+  font-size: clamp(3rem, 6vw, 4.6rem);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.jam small {
+  color: #8f8b82;
+  font-size: 0.88rem;
+}
+
 .intro {
-  max-width: 660px;
-  margin: 30px auto;
-  padding: 32px;
+  width: 100%;
+  max-width: 480px;
 }
 
-.intro h1 {
-  font-size: 1.7rem;
-  margin-top: 6px;
+.intro h2 {
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 14px;
 }
 
-.intro-kat {
+.komposisi-bar {
+  display: flex;
+  gap: 3px;
+  height: 10px;
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.komposisi {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  margin: 26px 0;
-  border: 1px solid var(--line);
-  border-radius: 8px;
+  gap: 12px;
+  margin-top: 16px;
 }
 
-.intro-kat > div {
-  padding: 16px 18px;
+.komposisi > div {
   display: flex;
   flex-direction: column;
   gap: 2px;
 }
 
-.intro-kat > div + div {
-  border-left: 1px solid var(--line);
-}
-
-.intro-kat b {
-  font-size: 1.6rem;
+.komposisi b {
+  font-size: 2.2rem;
+  line-height: 1.1;
   margin-top: 6px;
 }
 
-.intro-kat span:last-child {
-  font-size: 0.8rem;
+.komposisi span:last-child {
+  font-size: 0.82rem;
   color: var(--muted);
 }
 
-.intro-rules {
-  padding-left: 20px;
-  margin: 0 0 28px;
+.aturan {
+  list-style: none;
+  counter-reset: n;
+  margin: 0;
+  padding: 0;
   display: grid;
-  gap: 10px;
+  gap: 2px;
+}
+
+.aturan li {
+  counter-increment: n;
+  display: grid;
+  grid-template-columns: 34px 1fr;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+  line-height: 1.55;
   color: var(--ink-2);
-  line-height: 1.5;
+  font-size: 0.93rem;
+}
+
+.aturan li::before {
+  content: counter(n, decimal-leading-zero);
+  font: 600 0.95rem var(--font-display);
+  color: var(--accent);
+  padding-top: 1px;
+}
+
+.mulai {
+  width: 100%;
+  margin-top: 28px;
+  padding: 15px;
+  font-size: 1rem;
+}
+
+.catatan {
+  margin: 12px 0 0;
+  font-size: 0.8rem;
+  text-align: center;
 }
 
 .exam-bar {
@@ -316,19 +397,6 @@ onBeforeUnmount(() => {
 }
 
 @media (max-width: 600px) {
-  .intro {
-    padding: 22px;
-  }
-
-  .intro-kat {
-    grid-template-columns: 1fr;
-  }
-
-  .intro-kat > div + div {
-    border-left: 0;
-    border-top: 1px solid var(--line);
-  }
-
   .exam-bar-in {
     padding: 10px 14px;
   }

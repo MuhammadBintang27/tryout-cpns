@@ -5,6 +5,7 @@ import { load } from '@/api/storage'
 import { auth } from '@/stores/auth'
 import { KAT, URUT, katStyle } from '@/utils/kategori'
 import RiwayatList from '@/components/RiwayatList.vue'
+import CapLulus from '@/components/CapLulus.vue'
 
 const aktif = load(`tryout:aktif:${auth.user.id}`, null)
 const riwayat = ref([])
@@ -21,6 +22,13 @@ const statistik = computed(() => {
     { label: 'Lulus passing grade', nilai: riwayat.value.filter((r) => URUT.every((k) => r.lulus?.[k])).length },
   ]
 })
+// nilai terbaik per kategori dari semua try out, dibandingkan dengan passing grade
+const kesiapan = computed(() =>
+  URUT.map((k) => {
+    const n = riwayat.value.length ? Math.max(...riwayat.value.map((r) => r.nilai?.[k] || 0)) : null
+    return { k, n, persen: ((n || 0) / KAT[k].maks) * 100, pg: (KAT[k].pg / KAT[k].maks) * 100, lulus: n >= KAT[k].pg }
+  }),
+)
 const tanggal = new Date().toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })
 
 onMounted(() => {
@@ -31,35 +39,46 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="page-head">
-    <div class="eyebrow">{{ tanggal }}</div>
-    <h1>Halo, {{ auth.user.nama.split(' ')[0] }}.</h1>
-    <p>Latihan rutin dengan simulasi CAT, lalu perkuat materi yang masih lemah lewat mode belajar.</p>
-  </div>
-
-  <div class="atas">
-    <div class="card mulai">
-      <div class="label-kecil" style="margin-top: 0">{{ aktif ? 'Sedang berjalan' : 'Simulasi CAT' }}</div>
-      <template v-if="aktif">
-        <h2>Try out kamu belum selesai</h2>
-        <p class="muted">{{ Object.values(aktif.jawab).filter(Boolean).length }} dari {{ aktif.soal.length }} soal sudah dijawab. Waktu tetap berjalan.</p>
-      </template>
-      <template v-else>
-        <h2>Try Out SKD</h2>
-        <p class="muted">110 soal dalam 100 menit, dinilai sesuai aturan dan passing grade SKD CPNS.</p>
-      </template>
-      <div class="komposisi">
-        <div v-for="k in URUT" :key="k" :style="katStyle(k)">
-          <span class="kat-label">{{ k }}</span>
-          <b class="angka">{{ KAT[k].jumlah }}</b> <span class="muted">soal</span>
-        </div>
+  <section class="card hero">
+    <div class="hero-isi">
+      <div class="eyebrow">{{ tanggal }}</div>
+      <h1>Halo, {{ auth.user.nama.split(' ')[0] }}.<br /><em>Kata Mamah harus CPNS</em>, jadi yuk nyicil latihan.</h1>
+      <p v-if="aktif" class="muted">
+        Try out kamu masih jalan: {{ Object.values(aktif.jawab).filter(Boolean).length }} dari {{ aktif.soal.length }} soal sudah dijawab, dan waktunya terus berjalan.
+      </p>
+      <p v-else class="muted">110 soal, 100 menit, dinilai pakai passing grade asli. Atau pemanasan dulu lewat mode belajar.</p>
+      <div class="row" style="gap: 10px; margin-top: 22px">
+        <RouterLink to="/tryout" class="btn btn-primary">{{ aktif ? 'Lanjutkan try out' : 'Mulai try out' }} <i class="pi pi-arrow-right" /></RouterLink>
+        <RouterLink to="/belajar" class="btn btn-ghost">Belajar dulu</RouterLink>
       </div>
-      <RouterLink to="/tryout" class="btn btn-primary">{{ aktif ? 'Lanjutkan try out' : 'Mulai try out' }} <i class="pi pi-arrow-right" /></RouterLink>
+    </div>
+    <CapLulus class="hero-cap" />
+  </section>
+
+  <div class="dua">
+    <div class="card">
+      <div class="row" style="margin-bottom: 18px">
+        <h2 style="font-size: 1.05rem">Kesiapan kamu</h2>
+        <span class="spacer" />
+        <span class="muted" style="font-size: 0.8rem">nilai terbaik vs passing grade</span>
+      </div>
+      <div v-for="x in kesiapan" :key="x.k" class="siap" :style="katStyle(x.k)">
+        <span class="kat-label" style="margin: 0">{{ x.k }}</span>
+        <div class="siap-bar">
+          <i :style="{ width: x.persen + '%' }" />
+          <span class="pg" :style="{ left: x.pg + '%' }" :title="`Passing grade ${KAT[x.k].pg}`" />
+        </div>
+        <b :class="['angka', x.n == null ? 'muted' : x.lulus ? 'ok' : 'kurang']">{{ x.n ?? '–' }}</b>
+        <span class="muted angka maks">/ {{ KAT[x.k].maks }}</span>
+      </div>
+      <p class="muted catatan">
+        {{ riwayat.length ? 'Garis tegak = passing grade. Hijau artinya sudah tembus.' : 'Belum ada data. Kerjain try out pertama biar kelihatan posisimu.' }}
+      </p>
     </div>
 
     <div class="card stats">
       <div v-for="s in statistik" :key="s.label">
-        <b class="angka">{{ s.nilai }}</b>
+        <b class="display">{{ s.nilai }}</b>
         <span>{{ s.label }}</span>
       </div>
     </div>
@@ -68,7 +87,7 @@ onMounted(() => {
   <div class="section-title">
     <h2>Materi belajar</h2>
     <span class="spacer" />
-    <span class="muted" style="font-size: 0.85rem">{{ totalSoal ? totalSoal.toLocaleString('id-ID') + ' soal dengan pembahasan' : '' }}</span>
+    <span class="muted" style="font-size: 0.85rem">{{ totalSoal ? totalSoal.toLocaleString('id-ID') + ' soal plus pembahasan' : '' }}</span>
   </div>
   <div class="card daftar-kat">
     <RouterLink v-for="k in URUT" :key="k" :to="`/belajar?kat=${k}`" class="kat-row" :style="katStyle(k)">
@@ -86,37 +105,107 @@ onMounted(() => {
     <span class="spacer" />
     <RouterLink v-if="riwayat.length > 5" to="/riwayat" class="btn btn-text" style="padding: 0">Lihat semua</RouterLink>
   </div>
-  <div v-if="!riwayat.length" class="card muted">Belum ada try out yang selesai. Nilai dan perkembanganmu akan muncul di sini.</div>
+  <div v-if="!riwayat.length" class="card muted">Belum ada try out yang selesai. Nilai dan perkembanganmu bakal muncul di sini.</div>
   <RiwayatList v-else :items="riwayat.slice(0, 5)" :nomor-awal="riwayat.length" />
 </template>
 
 <style scoped>
-.atas {
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: 36px 40px;
+}
+
+.hero-isi {
+  position: relative;
+  z-index: 1;
+  max-width: 640px;
+}
+
+.hero h1 {
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  line-height: 1.12;
+  margin-top: 10px;
+}
+
+.hero h1 em {
+  color: var(--accent);
+}
+
+.hero p {
+  margin: 14px 0 0;
+  max-width: 520px;
+  line-height: 1.6;
+}
+
+.hero-cap {
+  position: absolute;
+  right: -30px;
+  top: 50%;
+  width: 270px;
+  transform: translateY(-50%);
+  color: var(--accent);
+  opacity: 0.9;
+}
+
+.dua {
   display: grid;
   grid-template-columns: 1.4fr 1fr;
   gap: 16px;
+  margin-top: 16px;
 }
 
-.mulai h2 {
-  font-size: 1.4rem;
+.siap {
+  display: grid;
+  grid-template-columns: 56px 1fr 40px 38px;
+  gap: 12px;
+  align-items: center;
+  padding: 9px 0;
 }
 
-.mulai p {
-  margin: 8px 0 22px;
-  line-height: 1.55;
+.siap-bar {
+  position: relative;
+  height: 10px;
+  border-radius: 5px;
+  background: var(--sunken);
 }
 
-.komposisi {
-  display: flex;
-  gap: 28px;
-  margin-bottom: 24px;
-  padding: 16px 0;
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
+.siap-bar i {
+  display: block;
+  height: 100%;
+  border-radius: 5px;
+  background: var(--kat);
+  transition: width 0.6s ease;
 }
 
-.komposisi b {
-  font-size: 1.5rem;
+.pg {
+  position: absolute;
+  top: -5px;
+  bottom: -5px;
+  width: 2px;
+  background: var(--ink);
+}
+
+.siap b {
+  text-align: right;
+  font-size: 1.05rem;
+}
+
+.siap .ok {
+  color: var(--ok);
+}
+
+.siap .kurang {
+  color: var(--bad);
+}
+
+.maks {
+  font-size: 0.78rem;
+}
+
+.catatan {
+  margin: 12px 0 0;
+  font-size: 0.8rem;
 }
 
 .stats {
@@ -126,11 +215,11 @@ onMounted(() => {
 }
 
 .stats > div {
-  padding: 22px;
+  padding: 20px 22px;
   display: flex;
   flex-direction: column;
   justify-content: end;
-  gap: 4px;
+  gap: 2px;
 }
 
 .stats > div:nth-child(odd) {
@@ -142,9 +231,8 @@ onMounted(() => {
 }
 
 .stats b {
-  font-size: 1.9rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  font-size: 2.1rem;
+  line-height: 1.1;
 }
 
 .stats span {
@@ -178,8 +266,20 @@ onMounted(() => {
 }
 
 @media (max-width: 900px) {
-  .atas {
+  .dua {
     grid-template-columns: 1fr;
+  }
+
+  .hero {
+    padding: 26px 22px 120px;
+  }
+
+  .hero-cap {
+    top: auto;
+    bottom: -70px;
+    right: -30px;
+    width: 190px;
+    transform: none;
   }
 
   .kat-row {

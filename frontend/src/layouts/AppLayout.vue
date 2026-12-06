@@ -3,13 +3,18 @@ import { computed, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useToast } from 'primevue/usetoast'
 import { errMsg, put } from '@/api/http'
+import { load, save } from '@/api/storage'
 import { auth, logout } from '@/stores/auth'
 import { KAT, URUT } from '@/utils/kategori'
+import BrandMark from '@/components/BrandMark.vue'
 
 const route = useRoute()
 const router = useRouter()
 const toast = useToast()
 const drawer = ref(false)
+// sidebar diciutkan jadi kolom ikon (desktop saja), pilihan disimpan di perangkat
+const ciut = ref(load('sidebar:ciut', false))
+watch(ciut, (v) => save('sidebar:ciut', v))
 const dlgPass = ref(false)
 const pass = ref({ lama: '', baru: '', ulang: '' })
 const simpan = ref(false)
@@ -60,17 +65,29 @@ async function gantiPassword() {
 
 <template>
   <div class="shell">
-    <aside :class="['sidebar', { buka: drawer }]">
-      <RouterLink to="/" class="brand">
-        <span class="logo">S</span>
-        <span>SKD Prep<small>Try out & bank soal CPNS</small></span>
-      </RouterLink>
+    <aside :class="['sidebar', { buka: drawer, ciut }]">
+      <div class="brand-row">
+        <RouterLink to="/" class="brand"><BrandMark /></RouterLink>
+        <button
+          class="icon-btn toggle"
+          :title="ciut ? 'Lebarkan sidebar' : 'Ciutkan sidebar'"
+          :aria-label="ciut ? 'Lebarkan sidebar' : 'Ciutkan sidebar'"
+          :aria-expanded="!ciut"
+          @click="ciut = !ciut"
+        >
+          <i :class="ciut ? 'pi pi-angle-double-right' : 'pi pi-angle-double-left'" />
+        </button>
+      </div>
 
       <nav>
         <div v-for="g in MENU" :key="g.judul" class="grup">
           <div class="grup-judul">{{ g.judul }}</div>
-          <RouterLink v-for="it in g.items" :key="it.to" :to="it.to" :class="['nav-item', { on: aktif(it) }]">
-            <span class="nav-icon"><i v-if="it.icon" :class="it.icon" /><span v-else class="titik" :style="{ background: it.warna }" /></span>
+          <RouterLink v-for="it in g.items" :key="it.to" :to="it.to" :class="['nav-item', { on: aktif(it) }]" :title="ciut ? it.label : null">
+            <span class="nav-icon">
+              <i v-if="it.icon" :class="it.icon" />
+              <span v-else class="titik" :style="{ background: it.warna }" />
+              <span v-if="it.kat" class="kode">{{ it.label }}</span>
+            </span>
             <span class="nav-text">
               {{ it.label }}
               <small v-if="it.sub">{{ it.sub }}</small>
@@ -94,7 +111,7 @@ async function gantiPassword() {
     <div class="main">
       <header class="mobile-bar">
         <button class="icon-btn" aria-label="Buka menu" @click="drawer = true"><i class="pi pi-bars" /></button>
-        <RouterLink to="/" class="brand"><span class="logo">S</span> SKD Prep</RouterLink>
+        <RouterLink to="/" class="brand"><BrandMark :slogan="false" /></RouterLink>
       </header>
       <main class="wrap">
         <RouterView :key="route.path" />
@@ -119,47 +136,44 @@ async function gantiPassword() {
   min-height: 100vh;
 }
 
+/* sidebar selalu gelap (juga di mode terang) supaya identitasnya kuat */
 .sidebar {
+  --side-ink: #ebe8e1;
+  --side-muted: #8f8b82;
+  --side-hover: rgba(255, 255, 255, 0.06);
+  --side-aksen: color-mix(in srgb, var(--accent) 62%, #fff);
+  --brand-ink: var(--side-ink);
+  --brand-cap: var(--side-aksen);
+  --brand-muted: var(--side-muted);
   position: sticky;
   top: 0;
   height: 100vh;
-  width: 256px;
+  width: 260px;
   flex-shrink: 0;
   display: flex;
   flex-direction: column;
-  padding: 22px 14px 14px;
-  background: var(--card);
-  border-right: 1px solid var(--line);
+  padding: 24px 14px 14px;
+  background: #191816;
+  color: var(--side-ink);
+  border-right: 1px solid rgba(255, 255, 255, 0.06);
   overflow-y: auto;
+}
+
+.brand-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 0 30px 8px;
 }
 
 .brand {
   display: flex;
-  align-items: center;
-  gap: 11px;
-  padding: 0 8px 26px;
-  font-weight: 700;
-  font-size: 1rem;
+  flex: 1;
+  min-width: 0;
 }
 
-.brand small {
-  display: block;
-  font-weight: 500;
-  font-size: 0.74rem;
-  color: var(--muted);
-}
-
-.logo {
-  width: 32px;
-  height: 32px;
-  border-radius: 8px;
-  display: grid;
-  place-items: center;
-  font-weight: 800;
-  font-size: 0.95rem;
-  color: var(--accent-ink);
-  background: var(--accent);
-  flex-shrink: 0;
+.kode {
+  display: none;
 }
 
 nav {
@@ -167,38 +181,38 @@ nav {
 }
 
 .grup + .grup {
-  margin-top: 22px;
+  margin-top: 24px;
 }
 
 .grup-judul {
-  padding: 0 10px 6px;
-  font-size: 0.68rem;
+  padding: 0 10px 8px;
+  font-size: 0.66rem;
   font-weight: 700;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--muted);
+  color: var(--side-muted);
 }
 
 .nav-item {
   position: relative;
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 11px;
   padding: 8px 10px;
   border-radius: 7px;
   font-weight: 500;
   font-size: 0.9rem;
-  color: var(--ink-2);
+  color: #c9c5bc;
 }
 
 .nav-item:hover {
-  background: var(--sunken);
-  color: var(--ink);
+  background: var(--side-hover);
+  color: #fff;
 }
 
 .nav-item.on {
-  background: var(--accent-soft);
-  color: var(--accent);
+  background: rgba(255, 255, 255, 0.09);
+  color: #fff;
   font-weight: 650;
 }
 
@@ -210,7 +224,11 @@ nav {
   bottom: 8px;
   width: 3px;
   border-radius: 0 3px 3px 0;
-  background: var(--accent);
+  background: var(--side-aksen);
+}
+
+.nav-item.on .nav-icon {
+  color: var(--side-aksen);
 }
 
 .nav-icon {
@@ -225,13 +243,14 @@ nav {
   width: 8px;
   height: 8px;
   border-radius: 2px;
+  filter: brightness(1.35);
 }
 
 .nav-text small {
   display: block;
   font-size: 0.72rem;
   font-weight: 400;
-  color: var(--muted);
+  color: var(--side-muted);
 }
 
 .profil {
@@ -239,8 +258,8 @@ nav {
   align-items: center;
   gap: 10px;
   margin-top: 18px;
-  padding: 12px 8px 0;
-  border-top: 1px solid var(--line);
+  padding: 14px 8px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .avatar {
@@ -251,9 +270,8 @@ nav {
   place-items: center;
   font-weight: 700;
   font-size: 0.85rem;
-  color: var(--ink);
-  background: var(--sunken);
-  border: 1px solid var(--line);
+  color: #191816;
+  background: var(--side-aksen);
   flex-shrink: 0;
 }
 
@@ -274,7 +292,7 @@ nav {
 .profil-text span {
   display: block;
   font-size: 0.72rem;
-  color: var(--muted);
+  color: var(--side-muted);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -286,7 +304,7 @@ nav {
   border-radius: 7px;
   border: 0;
   background: transparent;
-  color: var(--muted);
+  color: var(--side-muted);
   cursor: pointer;
   display: grid;
   place-items: center;
@@ -294,8 +312,8 @@ nav {
 }
 
 .icon-btn:hover {
-  background: var(--sunken);
-  color: var(--ink);
+  background: var(--side-hover);
+  color: #fff;
 }
 
 .main {
@@ -326,7 +344,69 @@ nav {
   font-size: 0.88rem;
 }
 
+/* mode ciut: hanya ikon, label muncul sebagai tooltip */
+@media (min-width: 961px) {
+  .sidebar {
+    transition: width 0.18s ease;
+  }
+
+  .sidebar.ciut {
+    width: 76px;
+  }
+
+  .ciut .brand-row {
+    flex-direction: column;
+    gap: 14px;
+    padding: 0 0 22px;
+  }
+
+  .ciut .brand {
+    justify-content: center;
+  }
+
+  .ciut .brand :deep(.nama),
+  .ciut .nav-text,
+  .ciut .profil-text,
+  .ciut .titik {
+    display: none;
+  }
+
+  .ciut .grup-judul {
+    height: 1px;
+    padding: 0;
+    margin: 0 12px 10px;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  .ciut .nav-item {
+    justify-content: center;
+    padding: 10px 0;
+  }
+
+  .ciut .nav-icon {
+    width: auto;
+    font-size: 1.05rem;
+  }
+
+  .ciut .kode {
+    display: block;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+
+  .ciut .profil {
+    flex-direction: column;
+    padding: 14px 0 0;
+  }
+}
+
 @media (max-width: 960px) {
+  .toggle {
+    display: none;
+  }
+
   .sidebar {
     position: fixed;
     z-index: 50;
@@ -353,6 +433,15 @@ nav {
 
   .mobile-bar .brand {
     padding: 0;
+  }
+
+  .mobile-bar .icon-btn {
+    color: var(--ink);
+  }
+
+  .mobile-bar .icon-btn:hover {
+    background: var(--sunken);
+    color: var(--ink);
   }
 }
 </style>
