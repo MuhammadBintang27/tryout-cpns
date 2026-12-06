@@ -1,10 +1,9 @@
 <script setup>
 import { useId } from 'vue'
 
-// logo CPNSantai: cap karet dengan pita di tengah; `ringkas` = tanpa teks melingkar (untuk ukuran kecil)
+// logo CPNSantai: cap karet dengan pita di tengah
 defineProps({
   teks: { type: String, default: 'LULUS' },
-  ringkas: Boolean,
   tekstur: { type: Boolean, default: true },
 })
 const id = useId()
@@ -18,13 +17,12 @@ const bintang = (x, y, r) =>
       return `${(x + rr * Math.cos(a)).toFixed(2)},${(y + rr * Math.sin(a)).toFixed(2)}`
     })
     .join(' ')
-const BINTANG_KECIL = [bintang(50, 26, 9), bintang(50, 74, 9)]
 const BINTANG = [bintang(11.5, 50, 2.6), bintang(88.5, 50, 2.6), bintang(50, 30, 2.2), bintang(42, 32, 1.6), bintang(58, 32, 1.6)]
 </script>
 
 <template>
   <svg viewBox="0 0 100 100" class="cap" role="img" :aria-label="`Cap ${teks}`">
-    <defs v-if="!ringkas">
+    <defs>
       <!-- tekstur tinta: bintik yang tidak tercetak + tepi sedikit bergerigi -->
       <filter :id="`${id}k`" x="-5%" y="-5%" width="110%" height="110%">
         <feTurbulence type="fractalNoise" baseFrequency="0.45" numOctaves="3" seed="4" result="n" />
@@ -37,12 +35,7 @@ const BINTANG = [bintang(11.5, 50, 2.6), bintang(88.5, 50, 2.6), bintang(50, 30,
       <path :id="`${id}b`" d="M10.5 50 A39.5 39.5 0 0 0 89.5 50" />
     </defs>
 
-    <g v-if="ringkas" transform="rotate(-12 50 50)">
-      <circle cx="50" cy="50" r="44" fill="none" stroke="currentColor" stroke-width="7" />
-      <polygon v-for="b in BINTANG_KECIL" :key="b" :points="b" fill="currentColor" />
-      <path d="M2 40 H98 L92 50 L98 60 H2 L8 50 Z" fill="currentColor" />
-    </g>
-    <g v-else :filter="tekstur ? `url(#${id}k)` : null" transform="rotate(-10 50 50)">
+    <g :filter="tekstur ? `url(#${id}k)` : null" transform="rotate(-10 50 50)">
       <circle cx="50" cy="50" r="47" fill="none" stroke="currentColor" stroke-width="3.2" />
       <circle cx="50" cy="50" r="43" fill="none" stroke="currentColor" stroke-width="1" />
       <circle cx="50" cy="50" r="27" fill="none" stroke="currentColor" stroke-width="1.6" />

@@ -6,7 +6,7 @@ defineProps({ slogan: { type: Boolean, default: true } })
 
 <template>
   <span class="brand-mark">
-    <CapLulus ringkas class="ikon" />
+    <CapLulus :tekstur="false" class="ikon" />
     <span class="nama">
       CPN<span>Santai</span>
       <small v-if="slogan">Kata Mamah harus CPNS</small>
@@ -22,8 +22,8 @@ defineProps({ slogan: { type: Boolean, default: true } })
 }
 
 .ikon {
-  width: 34px;
-  height: 34px;
+  width: 50px;
+  height: 50px;
   flex-shrink: 0;
   color: var(--brand-cap, var(--accent));
 }
