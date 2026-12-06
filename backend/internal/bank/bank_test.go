@@ -1,0 +1,57 @@
+package bank
+
+import "testing"
+
+func contoh() *Bank {
+	b := &Bank{Materi: map[string][]Materi{}, byID: map[string]soalKat{}}
+	for _, k := range Kategori {
+		for m := 0; m < 3; m++ {
+			mt := Materi{ID: k + string(rune('a'+m))}
+			for i := 0; i < 30; i++ {
+				s := Soal{ID: mt.ID + "-" + string(rune('A'+i)), Kunci: "B"}
+				if k == "TKP" {
+					s = Soal{ID: s.ID, Skor: map[string]int{"A": 5, "B": 4, "C": 3, "D": 2, "E": 1}}
+				}
+				mt.Soal = append(mt.Soal, s)
+				b.byID[s.ID] = soalKat{s, k}
+			}
+			b.Materi[k] = append(b.Materi[k], mt)
+		}
+	}
+	return b
+}
+
+func TestSusunTryout(t *testing.T) {
+	to := contoh().SusunTryout()
+	if len(to) != 110 {
+		t.Fatalf("jumlah soal %d, harus 110", len(to))
+	}
+	seen, per := map[string]bool{}, map[string]int{}
+	for _, s := range to {
+		if seen[s.ID] {
+			t.Fatalf("soal %s muncul dua kali", s.ID)
+		}
+		seen[s.ID] = true
+		per[s.Kategori]++
+	}
+	for k, n := range Komposisi {
+		if per[k] != n {
+			t.Errorf("%s: %d soal, harus %d", k, per[k], n)
+		}
+	}
+}
+
+func TestNilai(t *testing.T) {
+	b := contoh()
+	h, err := b.Nilai([]string{"TWKa-A", "TWKa-B", "TIUa-A", "TKPa-A", "TKPa-B", "TKPa-C"},
+		map[string]string{"TWKa-A": "B", "TWKa-B": "C", "TIUa-A": "B", "TKPa-A": "A", "TKPa-B": "E"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if h.Nilai["TWK"] != 5 || h.Nilai["TIU"] != 5 || h.Nilai["TKP"] != 6 || h.Total != 16 {
+		t.Fatalf("nilai salah: %+v total %d", h.Nilai, h.Total)
+	}
+	if _, err := b.Nilai([]string{"palsu"}, nil); err == nil {
+		t.Fatal("id palsu harus ditolak")
+	}
+}

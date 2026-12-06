@@ -1,0 +1,8 @@
+node_modules/
+frontend/dist/
+.env
+*.exe
+# PDF sumber soal (berbayar) tidak ikut repo; hasil potongannya ada di backend/data
+Soal/
+__pycache__/
+.vscode/
