@@ -94,16 +94,15 @@ onBeforeUnmount(() => {
     </div>
 
     <div class="card head">
-      <span class="icon-box"><i class="pi pi-book" /></span>
       <div style="flex: 1; min-width: 200px">
         <h1>{{ materi.judul }}</h1>
         <div class="bar" style="margin-top: 10px; max-width: 420px"><i :style="{ width: (ringkas.dibuka / materi.soal.length) * 100 + '%' }" /></div>
       </div>
       <div class="head-stats">
-        <div><b>{{ ringkas.dibuka }}<small>/{{ materi.soal.length }}</small></b><span>dibahas</span></div>
+        <div><b class="angka">{{ ringkas.dibuka }}<small>/{{ materi.soal.length }}</small></b><span>dibahas</span></div>
         <template v-if="!tkp">
-          <div><b style="color: var(--ok)">{{ ringkas.benar }}</b><span>benar</span></div>
-          <div><b style="color: var(--bad)">{{ ringkas.salah }}</b><span>salah</span></div>
+          <div><b class="angka" style="color: var(--ok)">{{ ringkas.benar }}</b><span>benar</span></div>
+          <div><b class="angka" style="color: var(--bad)">{{ ringkas.salah }}</b><span>salah</span></div>
         </template>
       </div>
     </div>
@@ -115,54 +114,52 @@ onBeforeUnmount(() => {
             <span class="chip kat">{{ materi.kategori }}</span>
             <b>Soal {{ st.idx + 1 }} <span class="muted" style="font-weight: 500">dari {{ materi.soal.length }}</span></b>
             <span class="spacer" />
-            <span v-if="tkp" class="chip"><i class="pi pi-info-circle" /> Tiap opsi bernilai 1–5</span>
+            <span v-if="tkp" class="chip">Tiap opsi bernilai 1–5</span>
           </div>
           <div class="soal-frame"><img :src="img(soal.q)" :alt="`Soal nomor ${st.idx + 1}`" class="soal-img" /></div>
 
-          <div class="muted" style="margin: 18px 0 10px; font-size: 0.85rem; font-weight: 600">Pilih jawaban</div>
+          <div class="label-kecil">Pilih jawaban</div>
           <OpsiJawaban v-model="jawab" :kunci="soal.kunci" :skor="soal.skor" :tampil="dibuka" />
 
           <div class="row actions">
             <button class="btn btn-ghost" :disabled="st.idx === 0" @click="ke(st.idx - 1)"><i class="pi pi-arrow-left" /> Sebelumnya</button>
             <span class="spacer" />
-            <button v-if="!dibuka" class="btn btn-primary" @click="bukaPembahasan"><i class="pi pi-eye" /> Lihat Pembahasan</button>
+            <button v-if="!dibuka" class="btn btn-primary" @click="bukaPembahasan">Lihat pembahasan</button>
             <button class="btn btn-ghost" :disabled="st.idx === materi.soal.length - 1" @click="ke(st.idx + 1)">Berikutnya <i class="pi pi-arrow-right" /></button>
           </div>
         </div>
 
         <div v-if="dibuka" class="card" style="margin-top: 16px">
           <div v-if="tkp" :class="['result-box', skor5 === jawab ? 'ok' : 'info']">
-            <i :class="skor5 === jawab ? 'pi pi-check-circle' : 'pi pi-info-circle'" />
             <div>
               {{ jawab ? `Jawabanmu ${jawab} bernilai ${soal.skor[jawab]} dari 5.` : 'Kamu belum memilih jawaban.' }}
               <div style="font-weight: 500">Opsi dengan skor tertinggi (5): <b>{{ skor5 }}</b></div>
             </div>
           </div>
           <div v-else :class="['result-box', jawab === soal.kunci ? 'ok' : 'bad']">
-            <i :class="jawab === soal.kunci ? 'pi pi-check-circle' : 'pi pi-times-circle'" />
             <div>
-              {{ jawab === soal.kunci ? 'Mantap, jawabanmu benar!' : jawab ? `Jawabanmu ${jawab} kurang tepat.` : 'Kamu belum memilih jawaban.' }}
+              {{ jawab === soal.kunci ? 'Jawabanmu benar.' : jawab ? `Jawabanmu ${jawab} kurang tepat.` : 'Kamu belum memilih jawaban.' }}
               <div style="font-weight: 500">Kunci jawaban: <b>{{ soal.kunci }}</b></div>
             </div>
           </div>
-          <h3 style="margin: 20px 0 12px"><i class="pi pi-lightbulb" style="color: var(--warn)" /> Pembahasan</h3>
+          <div class="label-kecil">Pembahasan</div>
           <div class="soal-frame"><img :src="img(soal.p)" :alt="`Pembahasan soal nomor ${st.idx + 1}`" class="soal-img" /></div>
         </div>
       </div>
 
       <aside class="card side">
         <div class="row" style="margin-bottom: 14px">
-          <b>Nomor Soal</b>
+          <b>Nomor soal</b>
           <span class="spacer" />
-          <button class="btn btn-ghost" style="padding: 7px 12px; font-size: 0.82rem" @click="ulangi"><i class="pi pi-refresh" /> Ulangi</button>
+          <button class="btn btn-ghost" style="padding: 7px 12px; font-size: 0.82rem" @click="ulangi">Ulangi</button>
         </div>
         <div class="nomor-grid">
           <button v-for="(s, i) in materi.soal" :key="s.id" :class="[status(s), { aktif: i === st.idx }]" @click="ke(i)">{{ i + 1 }}</button>
         </div>
         <div class="legend">
-          <span><i style="background: var(--primary)" /> Dijawab</span>
-          <span><i style="background: #22c55e" /> Benar</span>
-          <span v-if="!tkp"><i style="background: #ef4444" /> Salah</span>
+          <span><i style="background: var(--accent)" /> Dijawab</span>
+          <span><i style="background: var(--ok)" /> Benar</span>
+          <span v-if="!tkp"><i style="background: var(--bad)" /> Salah</span>
           <span><i /> Belum</span>
         </div>
         <div class="muted keys"><kbd>A</kbd>–<kbd>E</kbd> pilih · <kbd>←</kbd><kbd>→</kbd> pindah · <kbd>Enter</kbd> pembahasan</div>
@@ -170,8 +167,8 @@ onBeforeUnmount(() => {
     </div>
   </div>
   <div v-else>
-    <Skeleton height="90px" border-radius="18px" />
-    <Skeleton height="480px" border-radius="18px" style="margin-top: 18px" />
+    <Skeleton height="90px" border-radius="10px" />
+    <Skeleton height="480px" border-radius="10px" style="margin-top: 18px" />
   </div>
 </template>
 
@@ -186,7 +183,7 @@ onBeforeUnmount(() => {
 }
 
 .crumb a:hover {
-  color: var(--primary);
+  color: var(--accent);
 }
 
 .crumb span {
@@ -216,8 +213,8 @@ onBeforeUnmount(() => {
 
 .head-stats b {
   display: block;
-  font-size: 1.35rem;
-  font-weight: 800;
+  font-size: 1.3rem;
+  font-weight: 700;
 }
 
 .head-stats small {
@@ -233,13 +230,13 @@ onBeforeUnmount(() => {
 .actions {
   margin-top: 22px;
   padding-top: 18px;
-  border-top: 1px solid #f0f2f7;
+  border-top: 1px solid var(--line);
 }
 
 .keys {
   margin-top: 16px;
   padding-top: 14px;
-  border-top: 1px solid #f0f2f7;
+  border-top: 1px solid var(--line);
   font-size: 0.76rem;
   line-height: 2;
 }

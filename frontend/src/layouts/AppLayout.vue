@@ -20,8 +20,11 @@ const MENU = computed(() => [
     { label: 'Try Out', icon: 'pi pi-stopwatch', to: '/tryout' },
     { label: 'Riwayat Nilai', icon: 'pi pi-chart-line', to: '/riwayat' },
   ] },
-  { judul: 'Belajar', items: URUT.map((k) => ({ label: k, sub: KAT[k].nama, icon: KAT[k].icon, warna: KAT[k].warna, to: `/belajar?kat=${k}`, kat: k })) },
-  ...(auth.user?.role === 'admin' ? [{ judul: 'Admin', items: [{ label: 'Kelola Pengguna', icon: 'pi pi-users', to: '/admin/pengguna' }] }] : []),
+  { judul: 'Belajar', items: URUT.map((k) => ({ label: k, sub: KAT[k].nama, warna: KAT[k].warna, to: `/belajar?kat=${k}`, kat: k })) },
+  { judul: 'Akun', items: [
+    { label: 'Tampilan', icon: 'pi pi-palette', to: '/tampilan' },
+    ...(auth.user?.role === 'admin' ? [{ label: 'Kelola Pengguna', icon: 'pi pi-users', to: '/admin/pengguna' }] : []),
+  ] },
 ])
 
 const aktif = (it) => {
@@ -59,15 +62,15 @@ async function gantiPassword() {
   <div class="shell">
     <aside :class="['sidebar', { buka: drawer }]">
       <RouterLink to="/" class="brand">
-        <span class="logo"><i class="pi pi-graduation-cap" /></span>
-        <span>SKD Prep<small>Try Out & Bank Soal CPNS</small></span>
+        <span class="logo">S</span>
+        <span>SKD Prep<small>Try out & bank soal CPNS</small></span>
       </RouterLink>
 
       <nav>
         <div v-for="g in MENU" :key="g.judul" class="grup">
           <div class="grup-judul">{{ g.judul }}</div>
           <RouterLink v-for="it in g.items" :key="it.to" :to="it.to" :class="['nav-item', { on: aktif(it) }]">
-            <span class="nav-icon" :style="it.warna ? { color: it.warna, background: aktif(it) ? '#fff' : it.warna + '14' } : {}"><i :class="it.icon" /></span>
+            <span class="nav-icon"><i v-if="it.icon" :class="it.icon" /><span v-else class="titik" :style="{ background: it.warna }" /></span>
             <span class="nav-text">
               {{ it.label }}
               <small v-if="it.sub">{{ it.sub }}</small>
@@ -91,7 +94,7 @@ async function gantiPassword() {
     <div class="main">
       <header class="mobile-bar">
         <button class="icon-btn" aria-label="Buka menu" @click="drawer = true"><i class="pi pi-bars" /></button>
-        <RouterLink to="/" class="brand"><span class="logo" style="width: 30px; height: 30px; border-radius: 9px"><i class="pi pi-graduation-cap" /></span> SKD Prep</RouterLink>
+        <RouterLink to="/" class="brand"><span class="logo">S</span> SKD Prep</RouterLink>
       </header>
       <main class="wrap">
         <RouterView :key="route.path" />
@@ -120,13 +123,13 @@ async function gantiPassword() {
   position: sticky;
   top: 0;
   height: 100vh;
-  width: 268px;
+  width: 256px;
   flex-shrink: 0;
   display: flex;
   flex-direction: column;
-  padding: 20px 14px 14px;
-  background: #0f172a;
-  color: #cbd5e1;
+  padding: 22px 14px 14px;
+  background: var(--card);
+  border-right: 1px solid var(--line);
   overflow-y: auto;
 }
 
@@ -134,17 +137,29 @@ async function gantiPassword() {
   display: flex;
   align-items: center;
   gap: 11px;
-  padding: 2px 8px 22px;
-  font-weight: 800;
-  font-size: 1.05rem;
-  color: #fff;
+  padding: 0 8px 26px;
+  font-weight: 700;
+  font-size: 1rem;
 }
 
 .brand small {
   display: block;
   font-weight: 500;
-  font-size: 0.72rem;
-  color: #94a3b8;
+  font-size: 0.74rem;
+  color: var(--muted);
+}
+
+.logo {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 0.95rem;
+  color: var(--accent-ink);
+  background: var(--accent);
+  flex-shrink: 0;
 }
 
 nav {
@@ -152,67 +167,71 @@ nav {
 }
 
 .grup + .grup {
-  margin-top: 18px;
+  margin-top: 22px;
 }
 
 .grup-judul {
-  padding: 0 10px 8px;
-  font-size: 0.7rem;
+  padding: 0 10px 6px;
+  font-size: 0.68rem;
   font-weight: 700;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #64748b;
+  color: var(--muted);
 }
 
 .nav-item {
+  position: relative;
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 9px 10px;
-  border-radius: 12px;
-  font-weight: 600;
-  font-size: 0.92rem;
-  transition: 0.15s;
-}
-
-.nav-item + .nav-item {
-  margin-top: 2px;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 7px;
+  font-weight: 500;
+  font-size: 0.9rem;
+  color: var(--ink-2);
 }
 
 .nav-item:hover {
-  background: rgba(255, 255, 255, 0.06);
-  color: #fff;
+  background: var(--sunken);
+  color: var(--ink);
 }
 
 .nav-item.on {
-  background: linear-gradient(135deg, #2563eb, #4f46e5);
-  color: #fff;
-  box-shadow: 0 8px 20px -10px rgba(79, 70, 229, 0.9);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 650;
+}
+
+.nav-item.on::before {
+  content: '';
+  position: absolute;
+  left: -14px;
+  top: 8px;
+  bottom: 8px;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: var(--accent);
 }
 
 .nav-icon {
-  width: 32px;
-  height: 32px;
-  border-radius: 10px;
+  width: 20px;
   display: grid;
   place-items: center;
-  background: rgba(255, 255, 255, 0.06);
+  font-size: 0.95rem;
   flex-shrink: 0;
 }
 
-.nav-item.on .nav-icon {
-  background: rgba(255, 255, 255, 0.18);
+.titik {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
 }
 
 .nav-text small {
   display: block;
   font-size: 0.72rem;
-  font-weight: 500;
-  color: #94a3b8;
-}
-
-.nav-item.on .nav-text small {
-  color: #dbeafe;
+  font-weight: 400;
+  color: var(--muted);
 }
 
 .profil {
@@ -220,21 +239,21 @@ nav {
   align-items: center;
   gap: 10px;
   margin-top: 18px;
-  padding: 12px;
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  padding: 12px 8px 0;
+  border-top: 1px solid var(--line);
 }
 
 .avatar {
-  width: 38px;
-  height: 38px;
-  border-radius: 12px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
   display: grid;
   place-items: center;
-  font-weight: 800;
-  color: #fff;
-  background: linear-gradient(135deg, #f59e0b, #ef4444);
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: var(--ink);
+  background: var(--sunken);
+  border: 1px solid var(--line);
   flex-shrink: 0;
 }
 
@@ -245,8 +264,8 @@ nav {
 
 .profil-text b {
   display: block;
-  color: #fff;
-  font-size: 0.88rem;
+  font-size: 0.86rem;
+  font-weight: 600;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -255,32 +274,28 @@ nav {
 .profil-text span {
   display: block;
   font-size: 0.72rem;
-  color: #94a3b8;
+  color: var(--muted);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
-.profil .icon-btn {
-  width: 30px;
-  flex-shrink: 0;
-}
-
 .icon-btn {
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
   border: 0;
   background: transparent;
-  color: inherit;
+  color: var(--muted);
   cursor: pointer;
   display: grid;
   place-items: center;
+  flex-shrink: 0;
 }
 
 .icon-btn:hover {
-  background: rgba(255, 255, 255, 0.1);
-  color: #fff;
+  background: var(--sunken);
+  color: var(--ink);
 }
 
 .main {
@@ -296,7 +311,7 @@ nav {
   position: fixed;
   inset: 0;
   z-index: 40;
-  background: rgba(15, 23, 42, 0.5);
+  background: rgba(0, 0, 0, 0.35);
 }
 
 .form {
@@ -317,12 +332,11 @@ nav {
     z-index: 50;
     left: 0;
     transform: translateX(-100%);
-    transition: transform 0.22s ease;
+    transition: transform 0.2s ease;
   }
 
   .sidebar.buka {
     transform: none;
-    box-shadow: 20px 0 50px rgba(0, 0, 0, 0.3);
   }
 
   .mobile-bar {
@@ -333,24 +347,12 @@ nav {
     align-items: center;
     gap: 10px;
     padding: 10px 14px;
-    background: rgba(255, 255, 255, 0.9);
-    backdrop-filter: blur(12px);
+    background: var(--card);
     border-bottom: 1px solid var(--line);
   }
 
   .mobile-bar .brand {
     padding: 0;
-    color: var(--ink);
-    font-size: 1rem;
-  }
-
-  .mobile-bar .icon-btn {
-    color: var(--ink);
-  }
-
-  .mobile-bar .icon-btn:hover {
-    background: #f1f4fa;
-    color: var(--ink);
   }
 }
 </style>

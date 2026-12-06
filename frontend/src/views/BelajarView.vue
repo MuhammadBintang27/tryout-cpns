@@ -40,140 +40,122 @@ onMounted(async () => {
 </script>
 
 <template>
-  <div class="eyebrow">Mode Belajar</div>
-  <h1 style="font-size: 1.8rem; margin: 4px 0 6px">Pilih materi yang mau kamu kuasai</h1>
-  <p class="muted" style="margin: 0 0 22px">Kerjakan soal satu per satu, lalu buka pembahasannya. Progresmu tersimpan otomatis.</p>
+  <div class="page-head">
+    <div class="eyebrow">Mode belajar</div>
+    <h1>Belajar per materi</h1>
+    <p>Kerjakan soal satu per satu, lalu buka pembahasannya. Progres tersimpan otomatis.</p>
+  </div>
 
-  <div class="kat-pilih" role="tablist">
+  <div class="tabs" role="tablist">
     <button
       v-for="k in URUT"
       :key="k"
       role="tab"
       :aria-selected="tab === k"
-      :class="['kat-btn', { on: tab === k }]"
+      :class="['tab', { on: tab === k }]"
       :style="katStyle(k)"
       @click="pilihTab(k)"
     >
-      <span class="icon-box"><i :class="KAT[k].icon" /></span>
-      <span class="kat-btn-text">
-        <b>{{ k }}</b>
-        <small>{{ KAT[k].nama }}</small>
-      </span>
-      <span class="kat-btn-count">{{ materi ? materi[k].length : '–' }} materi · {{ total(k) ?? '–' }} soal</span>
+      <span class="kat-label" style="margin: 0">{{ k }}</span>
+      <span class="tab-nama">{{ KAT[k].nama }}</span>
+      <span class="tab-count angka">{{ materi ? materi[k].length : '–' }} materi · {{ total(k) ?? '–' }} soal</span>
     </button>
   </div>
 
-  <div class="row" style="margin: 22px 0 14px">
-    <h2 style="font-size: 1.15rem">Materi {{ tab }}</h2>
+  <div class="row" style="margin: 24px 0 14px">
+    <h2 style="font-size: 1.05rem">Materi {{ tab }}</h2>
     <span class="spacer" />
     <IconField>
       <InputIcon class="pi pi-search" />
-      <InputText v-model="cari" placeholder="Cari materi..." aria-label="Cari materi" style="border-radius: 12px" />
+      <InputText v-model="cari" placeholder="Cari materi" aria-label="Cari materi" />
     </IconField>
   </div>
 
   <div v-if="materi" class="grid-cards" :style="katStyle(tab)">
     <RouterLink v-for="m in daftar" :key="m.id" :to="`/belajar/${m.id}`" class="card hover materi">
-      <div class="row" style="align-items: start; flex-wrap: nowrap">
-        <span class="materi-no">{{ String(m.no).padStart(2, '0') }}</span>
-        <div style="min-width: 0">
-          <h3>{{ m.judul }}</h3>
-          <span class="muted" style="font-size: 0.85rem">{{ m.jumlah }} soal</span>
-        </div>
-      </div>
-      <div class="bar" style="margin: 18px 0 10px"><i :style="{ width: (m.dibuka / m.jumlah) * 100 + '%' }" /></div>
+      <span class="materi-no angka">{{ String(m.no).padStart(2, '0') }}</span>
+      <h3>{{ m.judul }}</h3>
+      <div class="bar" style="margin: 16px 0 10px"><i :style="{ width: (m.dibuka / m.jumlah) * 100 + '%' }" /></div>
       <div class="row" style="font-size: 0.82rem">
-        <span class="muted">{{ m.dibuka }}/{{ m.jumlah }} dibahas</span>
+        <span class="muted angka">{{ m.dibuka }}/{{ m.jumlah }} dibahas</span>
         <span class="spacer" />
-        <span v-if="m.dibuka === m.jumlah" class="chip ok"><i class="pi pi-check" /> Selesai</span>
-        <span v-else-if="m.mulai" class="chip kat">Lanjutkan <i class="pi pi-arrow-right" /></span>
-        <span v-else class="chip">Mulai</span>
+        <span v-if="m.dibuka === m.jumlah" class="chip ok">Selesai</span>
+        <span v-else-if="m.mulai" class="chip kat">Lanjutkan</span>
       </div>
     </RouterLink>
     <p v-if="!daftar.length" class="muted">Tidak ada materi yang cocok dengan "{{ cari }}".</p>
   </div>
   <div v-else class="grid-cards">
-    <Skeleton v-for="i in 8" :key="i" height="140px" border-radius="18px" />
+    <Skeleton v-for="i in 8" :key="i" height="130px" border-radius="10px" />
   </div>
 </template>
 
 <style scoped>
-.kat-pilih {
+.tabs {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--card);
+  overflow: hidden;
 }
 
-.kat-btn {
+.tab {
   display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 4px 14px;
-  align-items: center;
+  gap: 4px;
   text-align: left;
-  padding: 18px;
-  border-radius: var(--radius);
-  border: 1.5px solid var(--line);
-  background: #fff;
+  padding: 16px 20px;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: none;
   font-family: var(--font);
   color: var(--ink);
   cursor: pointer;
-  transition: 0.15s;
-  box-shadow: var(--shadow);
 }
 
-.kat-btn:hover {
-  border-color: var(--kat);
+.tab + .tab {
+  border-left: 1px solid var(--line);
 }
 
-.kat-btn.on {
-  border-color: var(--kat);
-  background: linear-gradient(180deg, var(--kat-bg), #fff);
-  box-shadow: 0 0 0 4px var(--kat-bg), var(--shadow);
+.tab:hover {
+  background: var(--sunken);
 }
 
-.kat-btn .icon-box {
-  grid-row: span 2;
+.tab.on {
+  border-bottom-color: var(--kat);
+  background: color-mix(in srgb, var(--kat) 6%, var(--card));
 }
 
-.kat-btn-text b {
-  display: block;
-  font-size: 1.15rem;
-  font-weight: 800;
+.tab-nama {
+  font-weight: 600;
+  font-size: 0.95rem;
 }
 
-.kat-btn-text small {
-  color: var(--muted);
+.tab-count {
   font-size: 0.8rem;
-}
-
-.kat-btn-count {
-  grid-column: 2;
-  font-size: 0.78rem;
-  font-weight: 700;
-  color: var(--kat);
-}
-
-.materi h3 {
-  font-size: 1.02rem;
-  line-height: 1.3;
+  color: var(--muted);
 }
 
 .materi-no {
-  flex-shrink: 0;
-  width: 40px;
-  height: 40px;
-  border-radius: 12px;
-  display: grid;
-  place-items: center;
-  font-weight: 800;
-  font-size: 0.85rem;
-  background: var(--kat-bg);
-  color: var(--kat);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.materi h3 {
+  font-size: 1rem;
+  line-height: 1.35;
+  margin-top: 4px;
 }
 
 @media (max-width: 760px) {
-  .kat-pilih {
+  .tabs {
     grid-template-columns: 1fr;
+  }
+
+  .tab + .tab {
+    border-left: 0;
+    border-top: 1px solid var(--line);
   }
 }
 </style>

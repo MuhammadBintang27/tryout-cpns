@@ -80,25 +80,25 @@ onMounted(muat)
 </script>
 
 <template>
-  <div class="row" style="align-items: end; margin-bottom: 20px">
+  <div class="row page-head" style="align-items: end">
     <div>
       <div class="eyebrow">Admin</div>
-      <h1 style="font-size: 1.7rem; margin-top: 4px">Kelola Pengguna</h1>
-      <p class="muted" style="margin: 6px 0 0">Hanya akun yang dibuat di sini yang bisa masuk dan memakai fitur try out & belajar.</p>
+      <h1>Kelola pengguna</h1>
+      <p>Hanya akun yang dibuat di sini yang bisa masuk dan memakai fitur try out & belajar.</p>
     </div>
     <span class="spacer" />
-    <button class="btn btn-primary" @click="buka()"><i class="pi pi-user-plus" /> Tambah Pengguna</button>
+    <button class="btn btn-primary" @click="buka()">Tambah pengguna</button>
   </div>
 
-  <div class="stats3">
-    <div class="card stat"><span class="icon-box"><i class="pi pi-users" /></span><div><b>{{ ringkas.total }}</b><span>Total akun</span></div></div>
-    <div class="card stat"><span class="icon-box" style="--kat: #059669; --kat-bg: #ecfdf5"><i class="pi pi-check-circle" /></span><div><b>{{ ringkas.aktif }}</b><span>Akun aktif</span></div></div>
-    <div class="card stat"><span class="icon-box" style="--kat: #7c3aed; --kat-bg: #f3e8ff"><i class="pi pi-shield" /></span><div><b>{{ ringkas.admin }}</b><span>Admin</span></div></div>
+  <div class="card stats3">
+    <div><b class="angka">{{ ringkas.total }}</b><span>Total akun</span></div>
+    <div><b class="angka">{{ ringkas.aktif }}</b><span>Akun aktif</span></div>
+    <div><b class="angka">{{ ringkas.admin }}</b><span>Admin</span></div>
   </div>
 
   <div class="card" style="margin-top: 18px; padding: 0; overflow: hidden">
     <div class="row" style="padding: 16px 18px; border-bottom: 1px solid var(--line)">
-      <b>Daftar Pengguna</b>
+      <b>Daftar pengguna</b>
       <span class="spacer" />
       <IconField>
         <InputIcon class="pi pi-search" />
@@ -120,7 +120,7 @@ onMounted(muat)
         </template>
       </Column>
       <Column header="Peran">
-        <template #body="{ data }"><span :class="['chip', data.role === 'admin' ? 'kat' : '']" style="--kat: #7c3aed; --kat-bg: #f3e8ff">{{ data.role === 'admin' ? 'Admin' : 'Peserta' }}</span></template>
+        <template #body="{ data }"><span :class="['chip', data.role === 'admin' ? 'aksen' : '']">{{ data.role === 'admin' ? 'Admin' : 'Peserta' }}</span></template>
       </Column>
       <Column header="Status">
         <template #body="{ data }"><span :class="['chip', data.aktif ? 'ok' : 'bad']">{{ data.aktif ? 'Aktif' : 'Nonaktif' }}</span></template>
@@ -140,7 +140,7 @@ onMounted(muat)
     </DataTable>
   </div>
 
-  <Dialog v-model:visible="dlg" modal :header="form.id ? 'Ubah Pengguna' : 'Tambah Pengguna'" :style="{ width: '460px' }" :breakpoints="{ '520px': '94vw' }">
+  <Dialog v-model:visible="dlg" modal :header="form.id ? 'Ubah pengguna' : 'Tambah pengguna'" :style="{ width: '460px' }" :breakpoints="{ '520px': '94vw' }">
     <form class="form" @submit.prevent="kirim">
       <label>Nama lengkap<InputText v-model="form.nama" fluid maxlength="100" autofocus /></label>
       <label>
@@ -162,7 +162,7 @@ onMounted(muat)
       </label>
       <div class="row" style="justify-content: end; margin-top: 6px">
         <button type="button" class="btn btn-ghost" @click="dlg = false">Batal</button>
-        <button class="btn btn-primary" :disabled="simpan"><i :class="simpan ? 'pi pi-spin pi-spinner' : 'pi pi-check'" /> Simpan</button>
+        <button class="btn btn-primary" :disabled="simpan"><i v-if="simpan" class="pi pi-spin pi-spinner" /> Simpan</button>
       </div>
     </form>
   </Dialog>
@@ -172,36 +172,38 @@ onMounted(muat)
 .stats3 {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 14px;
+  padding: 0;
 }
 
-.stat {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 18px;
+.stats3 > div {
+  padding: 18px 22px;
+  display: grid;
+  gap: 2px;
 }
 
-.stat b {
-  display: block;
-  font-size: 1.45rem;
-  font-weight: 800;
+.stats3 > div + div {
+  border-left: 1px solid var(--line);
 }
 
-.stat span:not(.icon-box) {
+.stats3 b {
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+.stats3 span {
   font-size: 0.82rem;
   color: var(--muted);
 }
 
 .avatar {
-  width: 36px;
-  height: 36px;
-  border-radius: 11px;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
   display: grid;
   place-items: center;
-  font-weight: 800;
-  color: #fff;
-  background: linear-gradient(135deg, #2563eb, #4f46e5);
+  font-weight: 700;
+  color: var(--ink-2);
+  background: var(--sunken);
   flex-shrink: 0;
 }
 
@@ -220,6 +222,11 @@ onMounted(muat)
 @media (max-width: 700px) {
   .stats3 {
     grid-template-columns: 1fr;
+  }
+
+  .stats3 > div + div {
+    border-left: 0;
+    border-top: 1px solid var(--line);
   }
 }
 </style>

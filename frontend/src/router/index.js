@@ -17,6 +17,7 @@ const router = createRouter({
         { path: 'hasil/:id', component: () => import('@/views/HasilView.vue') },
         { path: 'belajar', component: () => import('@/views/BelajarView.vue') },
         { path: 'belajar/:id', component: () => import('@/views/MateriView.vue') },
+        { path: 'tampilan', component: () => import('@/views/TampilanView.vue') },
         { path: 'admin/pengguna', component: () => import('@/views/AdminView.vue'), meta: { admin: true } },
       ],
     },

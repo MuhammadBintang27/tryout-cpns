@@ -1,18 +1,37 @@
+/* --accent & --accent-ink diisi utils/tema.js sesuai pilihan pengguna */
 :root {
-  --bg: #f4f6fb;
+  --accent: #a3402d;
+  --accent-ink: #ffffff;
+  --accent-soft: color-mix(in srgb, var(--accent) 10%, var(--card));
+  --bg: #f5f4f0;
   --card: #ffffff;
-  --line: #e5e9f2;
-  --ink: #0f172a;
-  --muted: #64748b;
-  --primary: #2563eb;
-  --primary-2: #4f46e5;
-  --ok: #16a34a;
-  --bad: #dc2626;
-  --warn: #f59e0b;
-  --radius: 18px;
-  --shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 10px 30px -14px rgba(15, 23, 42, 0.16);
-  --shadow-lg: 0 2px 4px rgba(15, 23, 42, 0.05), 0 22px 44px -18px rgba(30, 58, 138, 0.28);
+  --sunken: #efede8;
+  --line: #e4e2dc;
+  --line-2: #d4d1c8;
+  --ink: #1b1a17;
+  --ink-2: #3a3833;
+  --muted: #706c64;
+  --ok: #2f6b45;
+  --bad: #a8392a;
+  --warn: #a86f12;
+  --radius: 10px;
   --font: 'Plus Jakarta Sans Variable', 'Segoe UI', system-ui, sans-serif;
+  color-scheme: light;
+}
+
+.app-dark {
+  --bg: #131311;
+  --card: #1b1b18;
+  --sunken: #232320;
+  --line: #2d2c28;
+  --line-2: #3d3c37;
+  --ink: #ecebe6;
+  --ink-2: #cfcdc6;
+  --muted: #98948a;
+  --ok: #67ad7f;
+  --bad: #da7362;
+  --warn: #d6a24a;
+  color-scheme: dark;
 }
 
 * {
@@ -22,16 +41,13 @@
 body {
   margin: 0;
   font-family: var(--font);
+  font-size: 15px;
   color: var(--ink);
-  background:
-    radial-gradient(1200px 500px at 85% -10%, rgba(79, 70, 229, 0.08), transparent 60%),
-    radial-gradient(900px 400px at -10% 0%, rgba(37, 99, 235, 0.07), transparent 55%),
-    var(--bg);
+  background: var(--bg);
   min-height: 100vh;
   -webkit-font-smoothing: antialiased;
 }
 
-/* PrimeVue ikut font aplikasi */
 .p-component,
 .p-button,
 .p-inputtext {
@@ -48,25 +64,19 @@ h2,
 h3,
 h4 {
   margin: 0;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.015em;
+  font-weight: 700;
 }
 
-.logo {
-  width: 36px;
-  height: 36px;
-  border-radius: 11px;
-  display: grid;
-  place-items: center;
-  color: #fff;
-  background: linear-gradient(135deg, var(--primary), var(--primary-2));
-  box-shadow: 0 6px 16px -6px rgba(79, 70, 229, 0.6);
-  flex-shrink: 0;
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 .wrap {
   max-width: 1180px;
   margin: 0 auto;
-  padding: 30px 28px 70px;
+  padding: 36px 32px 72px;
 }
 
 /* ---------- dasar ---------- */
@@ -74,22 +84,17 @@ h4 {
   background: var(--card);
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  box-shadow: var(--shadow);
   padding: 22px;
 }
 
 .card.hover {
-  transition:
-    transform 0.18s ease,
-    box-shadow 0.18s ease,
-    border-color 0.18s;
+  transition: border-color 0.15s;
   cursor: pointer;
 }
 
 .card.hover:hover {
-  transform: translateY(-3px);
-  box-shadow: var(--shadow-lg);
-  border-color: #d5dcf0;
+  border-color: var(--line-2);
+  box-shadow: inset 0 0 0 1px var(--line-2);
 }
 
 .muted {
@@ -110,135 +115,160 @@ h4 {
 .grid-cards {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-  gap: 14px;
+  gap: 12px;
+}
+
+.page-head {
+  margin-bottom: 26px;
+}
+
+.page-head h1 {
+  font-size: 1.75rem;
+  margin-top: 6px;
+}
+
+.page-head p {
+  margin: 8px 0 0;
+  color: var(--muted);
+  max-width: 640px;
+  line-height: 1.55;
 }
 
 .section-title {
   display: flex;
   align-items: end;
   gap: 10px;
-  margin: 34px 0 14px;
+  margin: 40px 0 14px;
 }
 
 .section-title h2 {
-  font-size: 1.2rem;
+  font-size: 1.05rem;
 }
 
 .eyebrow {
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--primary);
+  color: var(--accent);
 }
 
 .chip {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 5px 11px;
-  border-radius: 999px;
-  font-size: 0.78rem;
-  font-weight: 700;
-  background: #f1f4fa;
-  color: var(--muted);
+  padding: 3px 9px;
+  border-radius: 6px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  background: var(--sunken);
+  color: var(--ink-2);
   white-space: nowrap;
 }
 
+/* warna kategori: latar & teks diturunkan dari satu warna --kat supaya ikut mode gelap */
 .chip.kat {
-  background: var(--kat-bg);
+  background: color-mix(in srgb, var(--kat) 12%, var(--card));
+  color: var(--kat);
+}
+
+.app-dark .chip.kat,
+.app-dark .kat-text {
+  color: color-mix(in srgb, var(--kat) 55%, #fff);
+}
+
+.kat-text {
   color: var(--kat);
 }
 
 .chip.ok {
-  background: #dcfce7;
-  color: #15803d;
+  background: color-mix(in srgb, var(--ok) 13%, var(--card));
+  color: var(--ok);
 }
 
 .chip.bad {
-  background: #fee2e2;
-  color: #b91c1c;
+  background: color-mix(in srgb, var(--bad) 13%, var(--card));
+  color: var(--bad);
 }
 
-.icon-box {
-  width: 46px;
-  height: 46px;
-  border-radius: 14px;
-  display: grid;
-  place-items: center;
-  font-size: 1.25rem;
-  background: var(--kat-bg, #eaf1ff);
-  color: var(--kat, var(--primary));
-  flex-shrink: 0;
+.chip.aksen {
+  background: var(--accent-soft);
+  color: var(--accent);
 }
 
 .bar {
-  height: 8px;
-  border-radius: 99px;
-  background: #edf0f6;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--sunken);
   overflow: hidden;
 }
 
 .bar > i {
   display: block;
   height: 100%;
-  border-radius: 99px;
-  background: var(--kat, var(--primary));
-  transition: width 0.5s ease;
+  background: var(--kat, var(--accent));
+  transition: width 0.4s ease;
 }
 
-/* ---------- tombol custom ---------- */
+.angka {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- tombol ---------- */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 9px;
-  padding: 12px 20px;
-  border-radius: 13px;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 8px;
   border: 1px solid transparent;
-  font: 700 0.95rem var(--font);
+  font: 600 0.92rem var(--font);
   cursor: pointer;
-  transition: 0.15s;
+  transition:
+    filter 0.15s,
+    border-color 0.15s;
   white-space: nowrap;
 }
 
 .btn:disabled {
-  opacity: 0.45;
+  opacity: 0.4;
   cursor: not-allowed;
 }
 
 .btn-primary {
-  color: #fff;
-  background: linear-gradient(135deg, var(--primary), var(--primary-2));
-  box-shadow: 0 8px 20px -8px rgba(79, 70, 229, 0.6);
+  color: var(--accent-ink);
+  background: var(--accent);
 }
 
-.btn-primary:hover:not(:disabled) {
-  filter: brightness(1.07);
-  transform: translateY(-1px);
+.btn-primary:hover:not(:disabled),
+.btn-success:hover:not(:disabled) {
+  filter: brightness(0.92);
 }
 
 .btn-ghost {
   color: var(--ink);
-  background: #fff;
-  border-color: var(--line);
+  background: var(--card);
+  border-color: var(--line-2);
 }
 
 .btn-ghost:hover:not(:disabled) {
-  border-color: #c9d2e6;
-  background: #f8faff;
+  border-color: var(--ink-2);
 }
 
 .btn-success {
   color: #fff;
-  background: linear-gradient(135deg, #16a34a, #059669);
-  box-shadow: 0 8px 20px -8px rgba(5, 150, 105, 0.6);
+  background: var(--ok);
+}
+
+.app-dark .btn-success {
+  color: #10130f;
 }
 
 .btn-warn {
-  color: #92400e;
-  background: #fef3c7;
-  border-color: #fde68a;
+  color: var(--warn);
+  background: var(--card);
+  border-color: color-mix(in srgb, var(--warn) 40%, var(--card));
 }
 
 .btn-warn.on {
@@ -247,12 +277,22 @@ h4 {
   border-color: var(--warn);
 }
 
+.btn-text {
+  background: none;
+  color: var(--muted);
+}
+
+.btn-text:hover {
+  color: var(--ink);
+}
+
 /* ---------- soal ---------- */
+/* gambar soal berlatar putih, jadi bingkainya tetap putih di mode gelap */
 .soal-frame {
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: 8px;
   background: #fff;
-  padding: 10px;
+  padding: 12px;
   overflow-x: auto;
 }
 
@@ -264,49 +304,57 @@ h4 {
   margin: 0 auto;
 }
 
+.label-kecil {
+  margin: 22px 0 10px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
 .opsi {
   display: flex;
-  gap: 10px;
+  gap: 8px;
   flex-wrap: wrap;
 }
 
 .opsi button {
-  min-width: 62px;
-  height: 58px;
+  min-width: 58px;
+  height: 52px;
   padding: 0 10px;
-  border-radius: 15px;
-  border: 1.5px solid var(--line);
-  background: #fff;
-  font: 800 1.2rem var(--font);
+  border-radius: 8px;
+  border: 1px solid var(--line-2);
+  background: var(--card);
+  font: 700 1.1rem var(--font);
   cursor: pointer;
   color: var(--ink);
-  transition: 0.15s;
-  box-shadow: 0 2px 0 #e9edf5;
+  transition:
+    background 0.12s,
+    border-color 0.12s;
 }
 
 .opsi button:hover:not(:disabled) {
-  border-color: var(--primary);
-  color: var(--primary);
-  transform: translateY(-2px);
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 .opsi button.pilih {
-  color: #fff;
-  border-color: transparent;
-  background: linear-gradient(135deg, var(--primary), var(--primary-2));
-  box-shadow: 0 8px 18px -8px rgba(79, 70, 229, 0.7);
+  color: var(--accent-ink);
+  background: var(--accent);
+  border-color: var(--accent);
 }
 
 .opsi button.benar {
   color: #fff;
-  border-color: transparent;
-  background: linear-gradient(135deg, #22c55e, #16a34a);
+  background: var(--ok);
+  border-color: var(--ok);
 }
 
 .opsi button.salah {
   color: #fff;
-  border-color: transparent;
-  background: linear-gradient(135deg, #f87171, #dc2626);
+  background: var(--bad);
+  border-color: var(--bad);
 }
 
 .opsi button:disabled {
@@ -315,38 +363,38 @@ h4 {
 
 .opsi .skor {
   display: block;
-  font-size: 0.68rem;
-  font-weight: 600;
-  opacity: 0.9;
+  font-size: 0.66rem;
+  font-weight: 500;
+  opacity: 0.85;
 }
 
 /* ---------- grid nomor ---------- */
 .nomor-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
-  gap: 7px;
+  grid-template-columns: repeat(auto-fill, minmax(38px, 1fr));
+  gap: 5px;
 }
 
 .nomor-grid button {
-  height: 38px;
-  border-radius: 10px;
+  height: 36px;
+  border-radius: 6px;
   border: 1px solid var(--line);
-  background: #fff;
+  background: var(--card);
   cursor: pointer;
-  font: 700 0.85rem var(--font);
+  font: 600 0.82rem var(--font);
+  font-variant-numeric: tabular-nums;
   color: var(--muted);
-  transition: 0.12s;
 }
 
 .nomor-grid button:hover {
-  border-color: var(--primary);
-  color: var(--primary);
+  border-color: var(--ink-2);
+  color: var(--ink);
 }
 
 .nomor-grid button.terjawab {
-  background: var(--primary);
-  border-color: var(--primary);
-  color: #fff;
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
 }
 
 .nomor-grid button.ragu {
@@ -356,27 +404,27 @@ h4 {
 }
 
 .nomor-grid button.benar {
-  background: #22c55e;
-  border-color: #22c55e;
+  background: var(--ok);
+  border-color: var(--ok);
   color: #fff;
 }
 
 .nomor-grid button.salah {
-  background: #ef4444;
-  border-color: #ef4444;
+  background: var(--bad);
+  border-color: var(--bad);
   color: #fff;
 }
 
 .nomor-grid button.aktif {
-  outline: 3px solid #a5b4fc;
-  outline-offset: 2px;
+  outline: 2px solid var(--ink);
+  outline-offset: 1px;
 }
 
 .legend {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   color: var(--muted);
   margin-top: 14px;
 }
@@ -388,18 +436,17 @@ h4 {
 }
 
 .legend i {
-  width: 12px;
-  height: 12px;
-  border-radius: 4px;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
   display: inline-block;
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-2);
 }
 
-/* layout dua kolom: soal + panel nomor */
 .layout-soal {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 310px;
-  gap: 18px;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 16px;
   align-items: start;
 }
 
@@ -412,66 +459,53 @@ h4 {
   display: flex;
   align-items: center;
   gap: 8px;
-  margin: 16px 0 8px;
-  font-size: 0.8rem;
+  margin: 0 0 8px;
+  font-size: 0.78rem;
   font-weight: 700;
-  color: var(--kat);
-}
-
-.side > div:first-child .kat-label {
-  margin-top: 0;
-}
-
-.side > div + div .kat-label {
-  margin-top: 20px;
+  color: var(--ink-2);
 }
 
 .kat-label::before {
   content: '';
   width: 8px;
   height: 8px;
-  border-radius: 50%;
+  border-radius: 2px;
   background: var(--kat);
 }
 
+.side > div + div .kat-label {
+  margin-top: 20px;
+}
+
 .result-box {
-  display: flex;
-  gap: 14px;
-  align-items: center;
-  padding: 16px 18px;
-  border-radius: 14px;
-  font-weight: 600;
+  padding: 14px 16px;
+  border-radius: 8px;
+  border-left: 3px solid;
+  line-height: 1.5;
 }
 
 .result-box.ok {
-  background: #f0fdf4;
-  color: #166534;
-  border: 1px solid #bbf7d0;
+  background: color-mix(in srgb, var(--ok) 10%, var(--card));
+  border-color: var(--ok);
 }
 
 .result-box.bad {
-  background: #fef2f2;
-  color: #991b1b;
-  border: 1px solid #fecaca;
+  background: color-mix(in srgb, var(--bad) 10%, var(--card));
+  border-color: var(--bad);
 }
 
 .result-box.info {
-  background: #eff6ff;
-  color: #1e40af;
-  border: 1px solid #bfdbfe;
-}
-
-.result-box > i {
-  font-size: 1.5rem;
+  background: var(--sunken);
+  border-color: var(--ink-2);
 }
 
 kbd {
-  font: 600 0.72rem var(--font);
-  padding: 2px 6px;
-  border-radius: 6px;
-  border: 1px solid var(--line);
-  background: #f8fafc;
-  color: var(--muted);
+  font: 600 0.7rem var(--font);
+  padding: 1px 5px;
+  border-radius: 4px;
+  border: 1px solid var(--line-2);
+  background: var(--card);
+  color: var(--ink-2);
 }
 
 @media (max-width: 900px) {
@@ -486,12 +520,11 @@ kbd {
 
 @media (max-width: 600px) {
   .wrap {
-    padding: 18px 12px 60px;
+    padding: 20px 14px 60px;
   }
 
   .card {
     padding: 16px;
-    border-radius: 16px;
   }
 
   .opsi button {

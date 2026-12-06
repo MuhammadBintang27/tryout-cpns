@@ -32,25 +32,32 @@ onMounted(async () => {
 </script>
 
 <template>
-  <div v-if="gagal" class="card">Hasil tidak ditemukan. <RouterLink to="/" style="color: var(--primary)">Kembali ke beranda</RouterLink></div>
-  <Skeleton v-else-if="!r" height="300px" border-radius="18px" />
+  <div v-if="gagal" class="card">Hasil tidak ditemukan. <RouterLink to="/" style="color: var(--accent)">Kembali ke beranda</RouterLink></div>
+  <Skeleton v-else-if="!r" height="300px" border-radius="10px" />
   <template v-else>
-    <section :class="['hasil-hero', lulus ? 'lulus' : 'gagal']">
-      <ScoreRing :value="r.hasil.total" :max="550" warna="#fff" :size="150" class="hero-ring">
-        <b style="font-size: 2.4rem; font-weight: 800">{{ r.hasil.total }}</b>
-        <span style="opacity: 0.8; font-size: 0.85rem">dari 550</span>
+    <div class="page-head">
+      <div class="eyebrow">Hasil try out</div>
+      <h1>{{ lulus ? 'Lulus semua passing grade' : 'Belum lulus passing grade' }}</h1>
+      <p>{{ new Date(r.tanggal).toLocaleString('id-ID', { dateStyle: 'full', timeStyle: 'short' }) }}</p>
+    </div>
+
+    <section class="card hasil-total">
+      <ScoreRing :value="r.hasil.total" :max="550" :size="140">
+        <b class="angka" style="font-size: 2.2rem">{{ r.hasil.total }}</b>
+        <span class="muted" style="font-size: 0.8rem">dari 550</span>
       </ScoreRing>
       <div>
-        <span class="hero-badge"><i :class="lulus ? 'pi pi-verified' : 'pi pi-exclamation-circle'" /> {{ lulus ? 'Lulus Passing Grade' : 'Belum Lulus Passing Grade' }}</span>
-        <h1>{{ lulus ? 'Selamat, kamu memenuhi semua passing grade!' : 'Terus berlatih, kamu pasti bisa!' }}</h1>
-        <p>{{ new Date(r.tanggal).toLocaleString('id-ID', { dateStyle: 'full', timeStyle: 'short' }) }}</p>
+        <span :class="['chip', lulus ? 'ok' : 'bad']">{{ lulus ? 'Lulus' : 'Belum lulus' }}</span>
+        <p class="muted" style="margin: 10px 0 0; max-width: 460px; line-height: 1.55">
+          {{ lulus ? 'Nilai di setiap kategori sudah mencapai ambang batas. Pertahankan dengan latihan rutin.' : 'Ada kategori yang belum mencapai ambang batas. Fokuskan latihan pada kategori yang ditandai merah di bawah.' }}
+        </p>
       </div>
     </section>
 
-    <div class="grid-cards" style="grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); margin-top: 18px">
+    <div class="grid-cards" style="grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); margin-top: 16px">
       <div v-for="k in URUT" :key="k" class="card skor-card" :style="katStyle(k)">
-        <ScoreRing :value="r.hasil.nilai[k] || 0" :max="KAT[k].maks" :warna="KAT[k].warna" :size="96">
-          <b style="font-size: 1.5rem; font-weight: 800">{{ r.hasil.nilai[k] || 0 }}</b>
+        <ScoreRing :value="r.hasil.nilai[k] || 0" :max="KAT[k].maks" warna="var(--kat)" :size="96">
+          <b class="angka" style="font-size: 1.5rem">{{ r.hasil.nilai[k] || 0 }}</b>
           <span class="muted" style="font-size: 0.7rem">/ {{ KAT[k].maks }}</span>
         </ScoreRing>
         <div>
@@ -66,10 +73,7 @@ onMounted(async () => {
     </div>
 
     <div class="section-title">
-      <div>
-        <div class="eyebrow">Evaluasi</div>
-        <h2>Pembahasan Soal</h2>
-      </div>
+      <h2>Pembahasan soal</h2>
       <span class="spacer" />
       <SelectButton
         v-model="filter"
@@ -83,7 +87,7 @@ onMounted(async () => {
     <div class="layout-soal" :style="katStyle(d.kategori)">
       <div class="card">
         <div class="row" style="margin-bottom: 14px">
-          <span class="chip kat"><i :class="KAT[d.kategori].icon" /> {{ d.kategori }}</span>
+          <span class="chip kat">{{ d.kategori }}</span>
           <b>Soal {{ idx + 1 }}</b>
           <span class="spacer" />
           <span v-if="d.kategori === 'TKP'" :class="['chip', d.nilai === 5 ? 'ok' : '']">Skor {{ d.nilai }}</span>
@@ -91,7 +95,7 @@ onMounted(async () => {
         </div>
         <div class="soal-frame"><img :src="img(d.q)" :alt="`Soal nomor ${idx + 1}`" class="soal-img" /></div>
         <div style="margin-top: 18px"><OpsiJawaban :model-value="d.jawab" :kunci="d.kunci" :skor="d.skor" tampil /></div>
-        <h3 style="margin: 24px 0 12px"><i class="pi pi-lightbulb" style="color: var(--warn)" /> Pembahasan</h3>
+        <div class="label-kecil" style="margin-top: 26px">Pembahasan</div>
         <div class="soal-frame"><img :src="img(d.p)" :alt="`Pembahasan soal nomor ${idx + 1}`" class="soal-img" /></div>
         <div class="row" style="margin-top: 20px">
           <button class="btn btn-ghost" :disabled="idx === 0" @click="idx--"><i class="pi pi-arrow-left" /> Sebelumnya</button>
@@ -109,73 +113,27 @@ onMounted(async () => {
           </div>
         </div>
         <div class="legend">
-          <span><i style="background: #22c55e" /> Benar / skor ≥ 4</span>
-          <span><i style="background: #ef4444" /> Salah</span>
+          <span><i style="background: var(--ok)" /> Benar / skor ≥ 4</span>
+          <span><i style="background: var(--bad)" /> Salah</span>
           <span><i /> Kosong</span>
         </div>
-        <RouterLink to="/tryout" class="btn btn-primary" style="width: 100%; margin-top: 18px"><i class="pi pi-refresh" /> Try Out Lagi</RouterLink>
+        <RouterLink to="/tryout" class="btn btn-primary" style="width: 100%; margin-top: 18px">Try out lagi</RouterLink>
       </aside>
     </div>
   </template>
 </template>
 
 <style scoped>
-.hasil-hero {
+.hasil-total {
   display: flex;
   align-items: center;
-  gap: 32px;
-  padding: 34px 40px;
-  border-radius: 26px;
-  color: #fff;
+  gap: 28px;
   flex-wrap: wrap;
-}
-
-.hasil-hero.lulus {
-  background: linear-gradient(135deg, #059669, #0d9488 55%, #0284c7);
-  box-shadow: 0 30px 60px -30px rgba(5, 150, 105, 0.7);
-}
-
-.hasil-hero.gagal {
-  background: linear-gradient(135deg, #1d4ed8, #4338ca 55%, #6d28d9);
-  box-shadow: 0 30px 60px -30px rgba(67, 56, 202, 0.7);
-}
-
-.hero-ring :deep(circle:first-child) {
-  stroke: rgba(255, 255, 255, 0.2);
-}
-
-.hero-badge {
-  display: inline-flex;
-  gap: 8px;
-  align-items: center;
-  padding: 6px 12px;
-  border-radius: 99px;
-  background: rgba(255, 255, 255, 0.16);
-  font-size: 0.82rem;
-  font-weight: 700;
-}
-
-.hasil-hero h1 {
-  font-size: clamp(1.4rem, 2.6vw, 2rem);
-  margin: 14px 0 6px;
-}
-
-.hasil-hero p {
-  margin: 0;
-  opacity: 0.8;
 }
 
 .skor-card {
   display: flex;
   align-items: center;
   gap: 18px;
-}
-
-@media (max-width: 600px) {
-  .hasil-hero {
-    padding: 26px 22px;
-    justify-content: center;
-    text-align: center;
-  }
 }
 </style>

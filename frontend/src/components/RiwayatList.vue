@@ -14,13 +14,13 @@ const fmt = (t) => new Date(t).toLocaleString('id-ID', { day: 'numeric', month: 
         <span class="muted">{{ fmt(r.tanggal) }}</span>
       </div>
       <div class="riwayat-nilai">
-        <span v-for="k in URUT" :key="k" class="chip kat" :style="katStyle(k)">
-          {{ k }} {{ r.nilai?.[k] || 0 }}
-          <i :class="r.lulus?.[k] ? 'pi pi-check' : 'pi pi-times'" style="font-size: 0.7rem" />
+        <span v-for="k in URUT" :key="k" class="nilai-kat" :style="katStyle(k)">
+          <span class="kat-label" style="margin: 0">{{ k }}</span>
+          <b :class="['angka', r.lulus?.[k] ? '' : 'kurang']">{{ r.nilai?.[k] || 0 }}</b>
         </span>
       </div>
       <div class="riwayat-total">
-        <b>{{ r.total }}</b>
+        <b class="angka">{{ r.total }}</b>
         <span :class="['chip', lulus(r) ? 'ok' : 'bad']">{{ lulus(r) ? 'Lulus PG' : 'Belum lulus' }}</span>
       </div>
       <i class="pi pi-chevron-right muted" />
@@ -30,7 +30,7 @@ const fmt = (t) => new Date(t).toLocaleString('id-ID', { day: 'numeric', month: 
 
 <style scoped>
 .riwayat {
-  padding: 6px;
+  padding: 0;
 }
 
 .riwayat-row {
@@ -38,17 +38,15 @@ const fmt = (t) => new Date(t).toLocaleString('id-ID', { day: 'numeric', month: 
   grid-template-columns: 1.1fr 2fr auto 20px;
   gap: 16px;
   align-items: center;
-  padding: 14px 16px;
-  border-radius: 14px;
-  transition: background 0.12s;
+  padding: 14px 20px;
 }
 
 .riwayat-row + .riwayat-row {
-  border-top: 1px solid #f0f2f7;
+  border-top: 1px solid var(--line);
 }
 
 .riwayat-row:hover {
-  background: #f7f9fe;
+  background: var(--sunken);
 }
 
 .riwayat-tgl b {
@@ -61,8 +59,18 @@ const fmt = (t) => new Date(t).toLocaleString('id-ID', { day: 'numeric', month: 
 
 .riwayat-nilai {
   display: flex;
-  gap: 6px;
+  gap: 22px;
   flex-wrap: wrap;
+}
+
+.nilai-kat {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nilai-kat .kurang {
+  color: var(--bad);
 }
 
 .riwayat-total {
@@ -72,8 +80,8 @@ const fmt = (t) => new Date(t).toLocaleString('id-ID', { day: 'numeric', month: 
 }
 
 .riwayat-total b {
-  font-size: 1.35rem;
-  font-weight: 800;
+  font-size: 1.25rem;
+  font-weight: 700;
 }
 
 @media (max-width: 900px) {

@@ -30,41 +30,34 @@ async function masuk() {
 <template>
   <div class="login">
     <section class="promo">
-      <div class="brand">
-        <span class="logo"><i class="pi pi-graduation-cap" /></span>
-        <span>SKD Prep</span>
-      </div>
+      <div class="brand"><span class="logo">S</span> SKD Prep</div>
       <div>
-        <h1>Satu langkah lebih dekat ke NIP impianmu.</h1>
-        <p>Simulasi CAT SKD dengan hampir 1.800 soal, penilaian otomatis sesuai passing grade, dan pembahasan lengkap di setiap soal.</p>
-        <ul>
-          <li><i class="pi pi-stopwatch" /> Try out 110 soal · 100 menit</li>
-          <li><i class="pi pi-book" /> Belajar per materi TWK, TIU, TKP</li>
-          <li><i class="pi pi-chart-line" /> Riwayat nilai & progres belajar</li>
-        </ul>
+        <h1>Latihan SKD yang terasa seperti ujian sebenarnya.</h1>
+        <p>Simulasi CAT dengan hampir 1.800 soal, penilaian sesuai passing grade, dan pembahasan di setiap soal.</p>
+        <dl>
+          <div><dt>110</dt><dd>soal per try out</dd></div>
+          <div><dt>100</dt><dd>menit pengerjaan</dd></div>
+          <div><dt>3</dt><dd>kategori: TWK, TIU, TKP</dd></div>
+        </dl>
       </div>
       <small>© {{ new Date().getFullYear() }} SKD Prep</small>
     </section>
 
     <section class="form-side">
       <form class="form" @submit.prevent="masuk">
-        <div class="eyebrow">Selamat datang</div>
-        <h2>Masuk ke akunmu</h2>
+        <h2>Masuk</h2>
         <p class="muted" style="margin: 0 0 8px">Akun dibuat oleh admin. Hubungi admin bila belum punya.</p>
 
         <label for="u">Username</label>
-        <IconField>
-          <InputIcon class="pi pi-user" />
-          <InputText id="u" v-model="username" autocomplete="username" autofocus fluid placeholder="username" />
-        </IconField>
+        <InputText id="u" v-model="username" autocomplete="username" autofocus fluid />
 
         <label for="p">Password</label>
-        <Password v-model="password" input-id="p" :feedback="false" toggle-mask fluid autocomplete="current-password" placeholder="••••••••" />
+        <Password v-model="password" input-id="p" :feedback="false" toggle-mask fluid autocomplete="current-password" />
 
-        <div v-if="pesan" class="result-box bad" role="alert" style="padding: 12px 14px; font-size: 0.9rem"><i class="pi pi-exclamation-circle" style="font-size: 1.1rem" /> {{ pesan }}</div>
+        <div v-if="pesan" class="result-box bad" role="alert" style="padding: 10px 14px; font-size: 0.9rem">{{ pesan }}</div>
 
-        <button class="btn btn-primary" style="margin-top: 6px; padding: 14px" :disabled="proses || !username || !password">
-          <i :class="proses ? 'pi pi-spin pi-spinner' : 'pi pi-sign-in'" /> Masuk
+        <button class="btn btn-primary" style="margin-top: 10px; padding: 13px" :disabled="proses || !username || !password">
+          <i v-if="proses" class="pi pi-spin pi-spinner" /> Masuk
         </button>
       </form>
     </section>
@@ -79,82 +72,69 @@ async function masuk() {
 }
 
 .promo {
-  position: relative;
-  overflow: hidden;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   padding: 44px 52px;
-  color: #fff;
-  background:
-    radial-gradient(600px 380px at 110% -10%, rgba(255, 255, 255, 0.18), transparent 60%),
-    linear-gradient(140deg, #1d4ed8 0%, #4338ca 55%, #6d28d9 100%);
-}
-
-.promo::after {
-  content: '';
-  position: absolute;
-  right: -120px;
-  bottom: -160px;
-  width: 440px;
-  height: 440px;
-  border-radius: 50%;
-  border: 70px solid rgba(255, 255, 255, 0.06);
+  background: var(--sunken);
+  border-right: 1px solid var(--line);
 }
 
 .brand {
   display: flex;
   align-items: center;
-  gap: 12px;
-  font-weight: 800;
-  font-size: 1.2rem;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 1.05rem;
 }
 
-.brand .logo {
-  background: rgba(255, 255, 255, 0.18);
-  box-shadow: none;
+.logo {
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+  display: grid;
+  place-items: center;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 800;
 }
 
 .promo h1 {
-  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
   line-height: 1.15;
-  font-weight: 800;
   max-width: 520px;
 }
 
 .promo p {
-  max-width: 480px;
+  max-width: 470px;
   line-height: 1.65;
-  opacity: 0.85;
-  margin: 16px 0 26px;
+  color: var(--muted);
+  margin: 16px 0 32px;
 }
 
-.promo ul {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: grid;
-  gap: 12px;
-}
-
-.promo li {
+dl {
   display: flex;
-  align-items: center;
-  gap: 12px;
-  font-weight: 600;
+  gap: 40px;
+  margin: 0;
+  padding-top: 24px;
+  border-top: 1px solid var(--line-2);
+  max-width: 520px;
 }
 
-.promo li .pi {
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
-  display: grid;
-  place-items: center;
-  background: rgba(255, 255, 255, 0.14);
+dt {
+  font-size: 1.8rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+dd {
+  margin: 2px 0 0;
+  font-size: 0.85rem;
+  color: var(--muted);
 }
 
 .promo small {
-  opacity: 0.6;
+  color: var(--muted);
 }
 
 .form-side {
@@ -165,20 +145,20 @@ async function masuk() {
 
 .form {
   width: 100%;
-  max-width: 380px;
+  max-width: 360px;
   display: grid;
   gap: 8px;
 }
 
 .form h2 {
-  font-size: 1.8rem;
-  margin: 4px 0;
+  font-size: 1.7rem;
+  margin-bottom: 4px;
 }
 
 .form label {
   margin-top: 10px;
   font-weight: 600;
-  font-size: 0.88rem;
+  font-size: 0.86rem;
 }
 
 @media (max-width: 860px) {
@@ -189,9 +169,11 @@ async function masuk() {
   .promo {
     padding: 28px 24px;
     gap: 20px;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
   }
 
-  .promo ul,
+  dl,
   .promo small {
     display: none;
   }
