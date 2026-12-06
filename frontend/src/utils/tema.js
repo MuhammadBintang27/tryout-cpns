@@ -77,6 +77,7 @@ function pasangCss(t) {
   // mode gelap: aksen dicerahkan supaya terbaca di latar gelap
   const aksen = gelap ? palet(t.warna)[300] : t.warna
   root.style.setProperty('--accent', aksen)
+  root.style.setProperty('--accent-base', t.warna)
   root.style.setProperty('--accent-ink', kontras(aksen))
 }
 

@@ -3,6 +3,10 @@
   --accent: #a3402d;
   --accent-ink: #ffffff;
   --accent-soft: color-mix(in srgb, var(--accent) 10%, var(--card));
+  /* warna pilihan apa adanya (--accent dicerahkan di mode gelap); dasar panel gelap sidebar & login */
+  --accent-base: #a3402d;
+  --panel: color-mix(in srgb, var(--accent-base) 30%, #121110);
+  --panel-aksen: color-mix(in srgb, var(--accent-base) 30%, #fff);
   --bg: #f5f4f0;
   --card: #ffffff;
   --sunken: #efede8;
@@ -557,9 +561,9 @@ kbd {
 
 .panel-gelap {
   --brand-ink: #ebe8e1;
-  --brand-cap: color-mix(in srgb, var(--accent) 62%, #fff);
+  --brand-cap: var(--panel-aksen);
   --brand-muted: #8f8b82;
-  --cap-pita: #191816;
+  --cap-pita: var(--panel);
   position: relative;
   overflow: hidden;
   display: flex;
@@ -568,7 +572,7 @@ kbd {
   gap: 36px;
   padding: 44px 56px;
   color: #ebe8e1;
-  background-color: #191816;
+  background-color: var(--panel);
   background-image: radial-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px);
   background-size: 22px 22px;
 }

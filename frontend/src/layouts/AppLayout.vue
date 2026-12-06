@@ -141,7 +141,8 @@ async function gantiPassword() {
   --side-ink: #ebe8e1;
   --side-muted: #8f8b82;
   --side-hover: rgba(255, 255, 255, 0.06);
-  --side-aksen: color-mix(in srgb, var(--accent) 62%, #fff);
+  --side-aksen: var(--panel-aksen);
+  --cap-pita: var(--panel);
   --brand-ink: var(--side-ink);
   --brand-cap: var(--side-aksen);
   --brand-muted: var(--side-muted);
@@ -153,7 +154,7 @@ async function gantiPassword() {
   display: flex;
   flex-direction: column;
   padding: 24px 14px 14px;
-  background: #191816;
+  background: var(--panel);
   color: var(--side-ink);
   border-right: 1px solid rgba(255, 255, 255, 0.06);
   overflow-y: auto;
@@ -270,7 +271,7 @@ nav {
   place-items: center;
   font-weight: 700;
   font-size: 0.85rem;
-  color: #191816;
+  color: var(--panel);
   background: var(--side-aksen);
   flex-shrink: 0;
 }
