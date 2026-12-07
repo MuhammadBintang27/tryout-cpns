@@ -7,5 +7,6 @@ import { PrimeVueResolver } from '@primevue/auto-import-resolver'
 export default defineConfig({
   plugins: [vue(), Components({ resolvers: [PrimeVueResolver()] })],
   resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
-  server: { proxy: { '/api': 'http://localhost:8090', '/img': 'http://localhost:8090' } },
+  // API_TARGET=http://127.0.0.1:8091 npm run dev  ->  pakai backend Laravel (default: backend Go di :8090)
+  server: { proxy: { '/api': process.env.API_TARGET || 'http://localhost:8090', '/img': process.env.API_TARGET || 'http://localhost:8090' } },
 })

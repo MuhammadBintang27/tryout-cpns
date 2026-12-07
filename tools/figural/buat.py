@@ -6,14 +6,14 @@ PDF hasil render ditulis ke Soal/TIU Baru (tidak ikut repo); gambar ke backend/d
 """
 import json, os, shutil, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import kit, serial, beda, matriks, abstrak
+import kit, serial, beda, ikon, abstrak
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 BANK = os.path.join(ROOT, 'backend', 'data', 'bank.json')
 IMG = os.path.join(ROOT, 'backend', 'data', 'img')
 PDF = os.path.join(ROOT, 'Soal', 'TIU Baru')
 MATERI = [('tiu07', 'Serial Gambar', serial, 50), ('tiu08', 'Ketidaksamaan Gambar', beda, 50),
-          ('tiu09', 'Figural 9 Kotak', matriks, 50), ('tiu11', 'Figural Abstrak', abstrak, 60)]
+          ('tiu09', 'Figural 9 Kotak', ikon, 50), ('tiu11', 'Figural Abstrak', abstrak, 60)]
 
 
 def main():

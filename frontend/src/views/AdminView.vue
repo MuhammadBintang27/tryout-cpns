@@ -32,7 +32,8 @@ async function muat() {
 }
 
 function buka(u) {
-  form.value = u ? { id: u.id, username: u.username, nama: u.nama, role: u.role, aktif: u.aktif, password: '' } : { username: '', nama: '', role: 'user', aktif: true, password: '' }
+  const baru = { kode: '', komisi_tipe: 'persen', komisi_nilai: null }
+  form.value = u ? { id: u.id, username: u.username, nama: u.nama, role: u.role, aktif: u.aktif, password: '', awalAgen: u.role === 'agen', ...baru } : { username: '', nama: '', role: 'user', aktif: true, password: '', ...baru }
   dlg.value = true
 }
 
@@ -105,7 +106,7 @@ onMounted(muat)
         <InputText v-model="cari" placeholder="Cari nama / username" aria-label="Cari pengguna" />
       </IconField>
     </div>
-    <DataTable :value="daftar" :loading="!users" data-key="id" striped-rows responsive-layout="scroll">
+    <DataTable :value="daftar" :loading="!users" data-key="id" striped-rows responsive-layout="scroll" paginator :rows="15" :rows-per-page-options="[15, 30, 50]">
       <template #empty><div class="muted" style="padding: 20px; text-align: center">Belum ada pengguna.</div></template>
       <Column header="Pengguna">
         <template #body="{ data }">
@@ -120,7 +121,7 @@ onMounted(muat)
         </template>
       </Column>
       <Column header="Peran">
-        <template #body="{ data }"><span :class="['chip', data.role === 'admin' ? 'aksen' : '']">{{ data.role === 'admin' ? 'Admin' : 'Peserta' }}</span></template>
+        <template #body="{ data }"><span :class="['chip', data.role === 'admin' ? 'aksen' : '']">{{ { admin: 'Admin', agen: 'Agen' }[data.role] || 'Peserta' }}</span></template>
       </Column>
       <Column header="Status">
         <template #body="{ data }"><span :class="['chip', data.aktif ? 'ok' : 'bad']">{{ data.aktif ? 'Aktif' : 'Nonaktif' }}</span></template>
@@ -155,14 +156,25 @@ onMounted(muat)
         </div>
       </label>
       <label>Peran
-        <SelectButton v-model="form.role" :options="[{ v: 'user', l: 'Peserta' }, { v: 'admin', l: 'Admin' }]" option-value="v" option-label="l" :allow-empty="false" :disabled="form.id === auth.user.id" />
+        <SelectButton v-model="form.role" :options="form.id ? [{ v: 'user', l: 'Peserta' }, { v: 'agen', l: 'Agen' }, { v: 'admin', l: 'Admin' }] : [{ v: 'user', l: 'Peserta' }, { v: 'admin', l: 'Admin' }]" option-value="v" option-label="l" :allow-empty="false" :disabled="form.id === auth.user.id" />
       </label>
+      <template v-if="form.role === 'agen' && !form.awalAgen">
+        <p class="muted" style="margin: 0; font-size: 0.86rem">Akun ini tetap bisa belajar seperti biasa, dan riwayatnya tidak hilang. Tambahannya: kode referal dan komisi untuk menjual.</p>
+        <label>Kode referal<InputText v-model="form.kode" fluid maxlength="12" placeholder="4-12 huruf/angka" @input="form.kode = form.kode.toUpperCase()" /></label>
+        <label>Jenis komisi
+          <SelectButton v-model="form.komisi_tipe" :options="[{ v: 'persen', l: 'Persen' }, { v: 'nominal', l: 'Nominal (Rp)' }]" option-value="v" option-label="l" :allow-empty="false" />
+        </label>
+        <label>{{ form.komisi_tipe === 'persen' ? 'Persen dari pemasukan bersih (setelah biaya gateway)' : 'Rupiah per pendaftar' }}
+          <InputNumber v-model="form.komisi_nilai" fluid :min-fraction-digits="0" :max-fraction-digits="form.komisi_tipe === 'persen' ? 2 : 0" :suffix="form.komisi_tipe === 'persen' ? ' %' : ''" :prefix="form.komisi_tipe === 'nominal' ? 'Rp ' : ''" />
+        </label>
+      </template>
+      <p v-else-if="form.role === 'agen'" class="muted" style="margin: 0; font-size: 0.86rem">Kode dan komisi agen diatur di menu <b>Agen</b>.</p>
       <label v-if="form.id && form.id !== auth.user.id" class="row" style="gap: 10px">
         <ToggleSwitch v-model="form.aktif" /> Akun aktif (bisa login)
       </label>
       <div class="row" style="justify-content: end; margin-top: 6px">
         <button type="button" class="btn btn-ghost" @click="dlg = false">Batal</button>
-        <button class="btn btn-primary" :disabled="simpan"><i v-if="simpan" class="pi pi-spin pi-spinner" /> Simpan</button>
+        <button class="btn btn-primary" :disabled="simpan || (form.role === 'agen' && !form.awalAgen && (!form.kode || !form.komisi_nilai))"><i v-if="simpan" class="pi pi-spin pi-spinner" /> Simpan</button>
       </div>
     </form>
   </Dialog>

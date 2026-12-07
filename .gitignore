@@ -6,3 +6,6 @@ frontend/dist/
 Soal/
 __pycache__/
 .vscode/
+
+/cpns-app.tgz
+/cpns-data.tgz

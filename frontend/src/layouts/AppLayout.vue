@@ -28,8 +28,17 @@ const MENU = computed(() => [
   { judul: 'Belajar', items: URUT.map((k) => ({ label: k, sub: KAT[k].nama, warna: KAT[k].warna, to: `/belajar?kat=${k}`, kat: k })) },
   { judul: 'Akun', items: [
     { label: 'Tampilan', icon: 'pi pi-palette', to: '/tampilan' },
-    ...(auth.user?.role === 'admin' ? [{ label: 'Kelola Pengguna', icon: 'pi pi-users', to: '/admin/pengguna' }] : []),
+    ...(auth.user?.role === 'agen' ? [{ label: 'Dashboard Agen', icon: 'pi pi-wallet', to: '/agen' }] : []),
   ] },
+  ...(auth.user?.role === 'admin'
+    ? [{ judul: 'Admin', items: [
+        { label: 'Laporan', icon: 'pi pi-chart-bar', to: '/admin/laporan' },
+        { label: 'Pesanan', icon: 'pi pi-shopping-cart', to: '/admin/pesanan' },
+        { label: 'Agen', icon: 'pi pi-briefcase', to: '/admin/agen' },
+        { label: 'Pencairan', icon: 'pi pi-wallet', to: '/admin/pencairan' },
+        { label: 'Kelola Pengguna', icon: 'pi pi-users', to: '/admin/pengguna' },
+      ] }]
+    : []),
 ])
 
 const aktif = (it) => {
@@ -158,6 +167,9 @@ async function gantiPassword() {
   color: var(--side-ink);
   border-right: 1px solid rgba(255, 255, 255, 0.06);
   overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
 }
 
 .brand-row {
@@ -171,6 +183,11 @@ async function gantiPassword() {
   display: flex;
   flex: 1;
   min-width: 0;
+  overflow: hidden;
+}
+
+.toggle {
+  flex-shrink: 0;
 }
 
 .kode {

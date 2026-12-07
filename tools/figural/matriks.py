@@ -25,12 +25,12 @@ def nama_sel(s):
     return t
 
 
-def spec_atribut(rng, huruf):
-    aktif = rng.sample(['bentuk', 'isi', 'ukuran', 'putar'], rng.choice([2, 3]))
+def spec_atribut(rng, huruf, sulit=False):
+    aktif = rng.sample(['bentuk', 'isi', 'ukuran', 'putar'], 4 if sulit else rng.choice([2, 3]))
     if 'putar' in aktif and 'bentuk' in aktif:
         aktif.remove('bentuk')
-    rum = {a: rng.choice(['diag', 'anti', 'baris', 'kolom']) for a in aktif}
-    if not any(v in ('diag', 'anti') for v in rum.values()):
+    rum = {a: rng.choice(['diag', 'anti', 'diag', 'anti', 'baris', 'kolom'] if sulit else ['diag', 'anti', 'baris', 'kolom']) for a in aktif}
+    while sum(v in ('diag', 'anti') for v in rum.values()) < (2 if sulit else 1):
         rum[rng.choice(aktif)] = rng.choice(['diag', 'anti'])
     if len(aktif) < 2:
         return None
@@ -172,7 +172,7 @@ def buat(n, seed=23):
     out, sigs = [], set()
     while len(out) < n:
         h = kunci[len(out)]
-        sp = spec_xor(rng, h) if len(out) % 5 == 4 else spec_atribut(rng, h)
+        sp = spec_xor(rng, h) if len(out) % 5 in (1, 3) else spec_atribut(rng, h, len(out) % 2 == 1)
         if sp and sp['sig'] not in sigs:
             sigs.add(sp['sig'])
             out.append(sp)

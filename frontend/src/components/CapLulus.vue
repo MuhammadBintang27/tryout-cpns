@@ -1,7 +1,7 @@
 <script setup>
 import { useId } from 'vue'
 
-// logo CPNSantai: cap karet dengan pita di tengah
+// stempel hasil MamahSuruhCPNS: cap karet dengan pita di tengah
 defineProps({
   teks: { type: String, default: 'LULUS' },
   tekstur: { type: Boolean, default: true },
@@ -39,8 +39,8 @@ const BINTANG = [bintang(11.5, 50, 2.6), bintang(88.5, 50, 2.6), bintang(50, 30,
       <circle cx="50" cy="50" r="47" fill="none" stroke="currentColor" stroke-width="3.2" />
       <circle cx="50" cy="50" r="43" fill="none" stroke="currentColor" stroke-width="1" />
       <circle cx="50" cy="50" r="27" fill="none" stroke="currentColor" stroke-width="1.6" />
-      <text class="t" font-weight="800" font-size="9" letter-spacing="2.2" fill="currentColor">
-        <textPath :href="`#${id}a`" startOffset="50%" text-anchor="middle">CPNSANTAI</textPath>
+      <text class="t" font-weight="800" font-size="6.4" letter-spacing=".7" fill="currentColor">
+        <textPath :href="`#${id}a`" startOffset="50%" text-anchor="middle">MAMAH SURUH CPNS</textPath>
       </text>
       <text class="t" font-weight="700" font-size="5.6" letter-spacing=".3" fill="currentColor">
         <textPath :href="`#${id}b`" startOffset="50%" text-anchor="middle">KATA MAMAH HARUS CPNS</textPath>

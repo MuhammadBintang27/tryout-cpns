@@ -1,0 +1,28 @@
+from ganti_mirip import t
+ACAK = True
+SOAL = {
+27: t('Pembangunan bendungan direncanakan melewati area pemakaman leluhur sebuah komunitas adat. Lestari, petugas penghubung masyarakat dari instansi pelaksana, diminta menyampaikan rencana tersebut kepada pemuka adat.\n\nTindakan Lestari yang paling tepat adalah ...',
+     'Menemui pemuka adat dengan menghormati tata cara setempat, mendengarkan keberatan, memfasilitasi kajian alternatif lokasi bersama, dan menyampaikan hasilnya kepada pimpinan sebagai bahan keputusan',
+     'Menemui pemuka adat dengan menghormati tata cara setempat dan mendengarkan keberatan, lalu melaporkannya kepada pimpinan',
+     'Mengirim surat pemberitahuan resmi lalu menunggu tanggapan tertulis dari pemuka adat',
+     'Meminta tokoh masyarakat luar komunitas membujuk pemuka adat agar menyetujui',
+     'Melanjutkan pekerjaan di lokasi lain dahulu sambil menunda penyampaian rencana',
+     'Penghormatan terhadap hak masyarakat adat dan kebinekaan.',
+     'Dialog langsung yang menghormati adat dan membuka alternatif mencegah konflik sosial.',
+     'menghormati dan melaporkan, tetapi tidak memfasilitasi alternatif.',
+     'komunikasi searah tanpa dialog.',
+     'menggunakan perantara untuk menekan.',
+     'menunda dan menyembunyikan informasi penting.'),
+34: t('Di sebuah asrama sekolah, dua siswa dari agama berbeda berselisih karena jadwal ibadah bersama dan penggunaan ruang serbaguna. Pembina asrama, Pak Anton, melihat siswa lain mulai berpihak pada salah satunya.\n\nTindakan Pak Anton yang paling tepat adalah ...',
+     'Mempertemukan kedua siswa untuk mendengar masing-masing, menyusun jadwal bergilir ruang ibadah bersama perwakilan siswa, dan menegaskan nilai saling menghormati kepada seluruh penghuni asrama',
+     'Mempertemukan kedua siswa untuk mendengar masing-masing dan menyusun jadwal bergilir ruang ibadah',
+     'Melarang penggunaan ruang serbaguna untuk ibadah demi menghindari perselisihan',
+     'Menghukum kedua siswa karena dianggap sama-sama mengganggu ketertiban asrama',
+     'Membiarkan siswa menyelesaikan sendiri karena mereka sudah remaja',
+     'Toleransi beragama dan kebebasan menjalankan ibadah.',
+     'Dialog, jadwal adil, dan penguatan nilai toleransi menyelesaikan akar masalah.',
+     'adil bagi keduanya, tetapi tanpa pembinaan seluruh penghuni.',
+     'merugikan hak ibadah dan menyelesaikan masalah secara instan.',
+     'menghukum tanpa mencari akar masalah.',
+     'abai terhadap tanggung jawab pembina.'),
+}

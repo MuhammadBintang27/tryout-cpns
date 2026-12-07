@@ -13,10 +13,16 @@ class Atribut:
         self.kunci, self.judul, self.uraian, self.v, self.nama = kunci, judul, uraian, nilai, nama
 
 
-def buat_atribut(rng, kunci, bentuk_tetap):
+def buat_atribut(rng, kunci, bentuk_tetap, sulit=False):
     if kunci == 'dot':
         p0, s = rng.randrange(8), rng.choice([1, 2, 3, -1, -2, -3])
         arah = 'searah' if s > 0 else 'berlawanan arah'
+        if sulit and rng.random() < 0.4:      # langkah membesar: 1, 2, 3, 4 posisi
+            s = rng.choice([1, -1])
+            arah = 'searah' if s > 0 else 'berlawanan arah'
+            return Atribut('dot', 'Titik pada cincin',
+                           f'Titik hitam bergeser {arah} jarum jam dengan langkah yang bertambah: 1 posisi, lalu 2, lalu 3, lalu 4 posisi (1 posisi = 45 derajat).',
+                           lambda i: (p0 + s * (i * (i + 1) // 2)) % 8, lambda v: POS_NAMA[v])
         return Atribut('dot', 'Titik pada cincin',
                        f'Titik hitam bergeser {abs(s) * 45} derajat {arah} jarum jam ({abs(s)} posisi) setiap langkah.',
                        lambda i: (p0 + s * i) % 8, lambda v: POS_NAMA[v])
@@ -48,10 +54,30 @@ def buat_atribut(rng, kunci, bentuk_tetap):
         return Atribut('ukuran', 'Ukuran bangun tengah',
                        f'Bangun di tengah semakin {"membesar" if naik else "mengecil"} setiap langkah.',
                        lambda i: k0 + d * i, lambda v: UKURAN_NAMA[v])
+    if kunci == 'arah':
+        a0, st = rng.choice([0, 90, 180, 270]), rng.choice([90, -90, 180])
+        arah = 'searah' if st > 0 else 'berlawanan arah'
+        return Atribut('arah', 'Arah garis', f'Susunan garis berputar {abs(st)} derajat {arah} jarum jam setiap langkah.',
+                       lambda i: (a0 + st * i) % 360, lambda v: f'putar {v} derajat')
+    if kunci == 'banyak':
+        k0, d = rng.randrange(3), rng.choice([1, -1])
+        return Atribut('banyak', 'Banyak garis', f'Banyak garis {"bertambah" if d > 0 else "berkurang"} 1 setiap langkah (1, 2, 3 lalu kembali ke awal).',
+                       lambda i: (k0 + d * i) % 3 + 1, lambda v: f'{v} garis')
+    if kunci == 'n':
+        k0, d = rng.randrange(3), rng.choice([1, -1])
+        return Atribut('n', 'Banyak titik', f'Banyak titik {"bertambah" if d > 0 else "berkurang"} 1 setiap langkah (1, 2, 3 lalu kembali ke awal).',
+                       lambda i: (k0 + d * i) % 3 + 1, lambda v: f'{v} titik')
+    if kunci == 'sisi':
+        s0, st = rng.randrange(4), rng.choice([1, -1, 2])
+        arah = 'searah' if st > 0 else 'berlawanan arah'
+        return Atribut('sisi', 'Letak titik', f'Titik pindah {abs(st)} sisi kotak {arah} jarum jam setiap langkah.',
+                       lambda i: (s0 + st * i) % 4, lambda v: ['sisi atas', 'sisi kanan', 'sisi bawah', 'sisi kiri'][v])
     raise ValueError(kunci)
 
 
 def figur(state):
+    if state.get('glyph'):
+        return tuple(sorted([('F', state.get('banyak', 2), state.get('arah', 0)), ('T', state.get('n', 2), state.get('sisi', 0))]))
     pr = []
     if 'dot' in state:
         pr += [('R',), ('D', state['dot'])]
@@ -60,19 +86,19 @@ def figur(state):
     return tuple(sorted(pr))
 
 
-def buat_spec(rng, kunci_huruf):
-    aktif = rng.sample(['dot', 'isi', 'bentuk', 'putar', 'ukuran'], rng.choice([2, 2, 3]))
+def buat_spec(rng, kunci_huruf, sulit=False, glyph=False):
+    aktif = rng.sample(['arah', 'banyak', 'n', 'sisi'] if glyph else ['dot', 'isi', 'bentuk', 'putar', 'ukuran'], rng.choice([3, 3, 4] if sulit else [2, 2, 3]))
     if 'putar' in aktif and 'bentuk' in aktif:
         aktif.remove('bentuk')
-    if len(aktif) < 2:
-        aktif.append('dot' if 'dot' not in aktif else 'isi')
+    while len(aktif) < (3 if sulit else 2):
+        aktif.append(next(k for k in (('arah', 'sisi', 'n') if glyph else ('dot', 'isi', 'ukuran')) if k not in aktif))
     asim = rng.choice(['segitiga', 'panah'])
     tetap_bentuk = asim if 'putar' in aktif else rng.choice(BENTUK_POOL)
     tetap_isi = rng.choice(['hitam', 'putih'])
-    at = {k: buat_atribut(rng, k, tetap_bentuk) for k in aktif}
+    at = {k: buat_atribut(rng, k, tetap_bentuk, sulit) for k in aktif}
 
     def state(i, ganti=None):
-        s = {'bentuk': tetap_bentuk, 'isi': tetap_isi}
+        s = {'bentuk': tetap_bentuk, 'isi': tetap_isi, 'glyph': glyph}
         for k, a in at.items():
             s[k] = a.v(i)
         s.update(ganti or {})
@@ -140,7 +166,7 @@ def buat(n, seed=7):
     rng.shuffle(kunci)
     out, sigs = [], set()
     while len(out) < n:
-        sp = buat_spec(rng, kunci[len(out)])
+        sp = buat_spec(rng, kunci[len(out)], len(out) % 2 == 1, len(out) % 4 >= 2)
         if sp and sp['sig'] not in sigs:
             sigs.add(sp['sig'])
             out.append(sp)

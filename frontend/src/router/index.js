@@ -3,9 +3,14 @@ import { auth, cekSesi } from '@/stores/auth'
 
 const router = createRouter({
   history: createWebHistory(),
-  scrollBehavior: () => ({ top: 0 }),
+  scrollBehavior: (to) => (to.hash ? { el: to.hash, top: 84, behavior: 'smooth' } : { top: 0 }),
   routes: [
     { path: '/login', component: () => import('@/views/LoginView.vue'), meta: { publik: true } },
+    { path: '/paket', component: () => import('@/views/PaketView.vue'), meta: { info: true } },
+    { path: '/syarat', component: () => import('@/views/SyaratView.vue'), meta: { info: true } },
+    { path: '/refund', component: () => import('@/views/RefundView.vue'), meta: { info: true } },
+    { path: '/kontak', component: () => import('@/views/KontakView.vue'), meta: { info: true } },
+    { path: '/daftar', component: () => import('@/views/DaftarView.vue'), meta: { publik: true } },
     // ujian berjalan memakai layar penuh tanpa sidebar
     { path: '/tryout', component: () => import('@/views/TryoutView.vue') },
     {
@@ -19,6 +24,11 @@ const router = createRouter({
         { path: 'belajar/:id', component: () => import('@/views/MateriView.vue') },
         { path: 'tampilan', component: () => import('@/views/TampilanView.vue') },
         { path: 'admin/pengguna', component: () => import('@/views/AdminView.vue'), meta: { admin: true } },
+        { path: 'admin/laporan', component: () => import('@/views/AdminAgenView.vue'), props: { bagian: 'laporan' }, meta: { admin: true } },
+        { path: 'admin/pesanan', component: () => import('@/views/AdminAgenView.vue'), props: { bagian: 'pesanan' }, meta: { admin: true } },
+        { path: 'admin/agen', component: () => import('@/views/AdminAgenView.vue'), props: { bagian: 'agen' }, meta: { admin: true } },
+        { path: 'admin/pencairan', component: () => import('@/views/AdminAgenView.vue'), props: { bagian: 'pencairan' }, meta: { admin: true } },
+        { path: 'agen', component: () => import('@/views/AgenView.vue'), meta: { agen: true } },
       ],
     },
     { path: '/:pathMatch(.*)*', redirect: '/' },
@@ -27,9 +37,12 @@ const router = createRouter({
 
 router.beforeEach(async (to) => {
   const user = await cekSesi()
+  if (to.meta.info) return true // halaman informasi (produk, syarat, refund, kontak) terbuka untuk semua
   if (to.meta.publik) return user ? '/' : true
+  if (!user && to.fullPath === '/') return '/paket' // tamu melihat halaman produk, bukan form login
   if (!user) return { path: '/login', query: to.fullPath !== '/' ? { lanjut: to.fullPath } : {} }
   if (to.meta.admin && user.role !== 'admin') return '/'
+  if (to.meta.agen && user.role !== 'agen') return '/'
 })
 
 window.addEventListener('auth:expired', () => {

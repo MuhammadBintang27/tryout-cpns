@@ -11,11 +11,12 @@ import pymupdf
 from PIL import Image
 
 INK = (0.06, 0.06, 0.06)
-NAVY = (0.0, 0.42, 0.42)        # teal: judul, kepala tabel, huruf pilihan
-ORANGE = (0.87, 0.96, 0.92)    # mint: sorot jawaban
-RED = (0.0, 0.42, 0.42)        # tanda tanya
-GREY = (0.0, 0.42, 0.42)
-BINGKAI = (0.0, 0.42, 0.42)
+NAVY = (0.24, 0.20, 0.55)       # indigo: judul, kepala tabel, huruf pilihan
+ORANGE = (1.0, 0.93, 0.74)     # kuning muda: sorot jawaban
+RED = (0.93, 0.50, 0.08)       # jingga: tanda tanya
+GREY = (0.24, 0.20, 0.55)
+BINGKAI = (0.62, 0.60, 0.82)
+TINT = (0.95, 0.95, 1.0)       # latar kotak gambar
 JEBAKAN = (0.72, 0.2, 0.3)
 ISI = {'hitam': INK, 'putih': (1, 1, 1), 'abu-abu': (0.66, 0.68, 0.72)}
 W = 620
@@ -64,11 +65,210 @@ def gambar_bentuk(page, bentuk, isi, rot, r, cx, cy):
     sh.commit()
 
 
+def _potong(p, q, r):
+    """Potong ruas p-q ke persegi panjang r (Liang-Barsky); None bila di luar."""
+    t0, t1, dx, dy = 0.0, 1.0, q[0] - p[0], q[1] - p[1]
+    for pp, qq in ((-dx, p[0] - r.x0), (dx, r.x1 - p[0]), (-dy, p[1] - r.y0), (dy, r.y1 - p[1])):
+        if pp == 0:
+            if qq < 0:
+                return None
+            continue
+        t = qq / pp
+        if pp < 0:
+            t0 = max(t0, t)
+        else:
+            t1 = min(t1, t)
+    return None if t0 > t1 else ((p[0] + t0 * dx, p[1] + t0 * dy), (p[0] + t1 * dx, p[1] + t1 * dy))
+
+
+def pola_isi(page, rects, pola, jarak=4.2):
+    """Arsir 'garis' (satu arah) atau 'kisi' (dua arah) di dalam persegi panjang."""
+    sh = page.new_shape()
+    for r in rects:
+        d = r.width + r.height + 10
+        for k in range(int(d / jarak) + 1):
+            c = k * jarak
+            for naik in ((True,) if pola == 'garis' else (True, False)):
+                p = (r.x0 - 5, r.y0 + c - 5)
+                q = (p[0] + d, p[1] - d) if naik else (p[0] + d, p[1] + d)
+                if not naik:
+                    p = (r.x0 - 5, r.y0 - d + c)
+                    q = (p[0] + d, p[1] + d)
+                seg = _potong(p, q, r)
+                if seg:
+                    sh.draw_line(*seg)
+    sh.finish(color=INK, width=0.7)
+    sh.commit()
+
+
+def _potong_poli(p, q, pts):
+    """Potong ruas p-q ke poligon cembung (Cyrus-Beck)."""
+    luas = sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(pts, pts[1:] + pts[:1]))
+    sg = 1 if luas > 0 else -1
+    t0, t1, dx, dy = 0.0, 1.0, q[0] - p[0], q[1] - p[1]
+    for a, b in zip(pts, pts[1:] + pts[:1]):
+        ex, ey = b[0] - a[0], b[1] - a[1]
+        num = sg * (ex * (p[1] - a[1]) - ey * (p[0] - a[0]))
+        den = sg * (ex * dy - ey * dx)
+        if abs(den) < 1e-9:
+            if num < 0:
+                return None
+            continue
+        t = -num / den
+        if den > 0:
+            t0 = max(t0, t)
+        else:
+            t1 = min(t1, t)
+    return None if t0 > t1 else ((p[0] + t0 * dx, p[1] + t0 * dy), (p[0] + t1 * dx, p[1] + t1 * dy))
+
+
+def pola_poli(page, pts, pola, jarak=4.2):
+    """Arsir 'garis'/'kisi' di dalam poligon cembung."""
+    x0, y0 = min(p[0] for p in pts), min(p[1] for p in pts)
+    d = (max(p[0] for p in pts) - x0) + (max(p[1] for p in pts) - y0) + 10
+    sh = page.new_shape()
+    for k in range(int(d / jarak) + 1):
+        c = k * jarak
+        arah = [((x0 - 5, y0 + c - 5), (x0 - 5 + d, y0 + c - 5 - d))]
+        if pola == 'kisi':
+            arah.append(((x0 - 5, y0 - d + c), (x0 - 5 + d, y0 + c)))
+        for p, q in arah:
+            seg = _potong_poli(p, q, pts)
+            if seg:
+                sh.draw_line(*seg)
+    sh.finish(color=INK, width=0.7)
+    sh.commit()
+
+
+def poligon_penuh(bentuk, cx, cy, r, rot):
+    return titik(bentuk, cx, cy, r, rot)
+
+
+def gambar_hati(page, cx, cy, r, isi):
+    p = []
+    for k in range(40):
+        t = 2 * math.pi * k / 40
+        p.append((cx + r * 16 * math.sin(t) ** 3 / 17, cy - r * (13 * math.cos(t) - 5 * math.cos(2 * t) - 2 * math.cos(3 * t) - math.cos(4 * t)) / 17 + r * 0.05))
+    sh = page.new_shape()
+    sh.draw_polyline(p)
+    sh.finish(color=INK, fill=ISI[isi], width=1.3, closePath=True)
+    sh.commit()
+
+
+def gambar_ikon(page, cx, cy, half, pr):
+    t = pr[0]
+    if t == 'Q':                       # lingkaran 4 sektor; sektor 0..3 searah jarum jam mulai kanan-atas
+        _, sek, inti = pr
+        r = 0.72 * half
+        for q in sek:
+            pts = [(cx, cy)] + [(cx + r * math.cos(math.radians(-90 + 90 * q + 90 * i / 16)), cy + r * math.sin(math.radians(-90 + 90 * q + 90 * i / 16))) for i in range(17)]
+            sh = page.new_shape()
+            sh.draw_polyline(pts)
+            sh.finish(color=INK, fill=INK, width=0.8, closePath=True)
+            sh.commit()
+        sh = page.new_shape()
+        sh.draw_circle((cx, cy), r)
+        sh.draw_line((cx - r, cy), (cx + r, cy))
+        sh.draw_line((cx, cy - r), (cx, cy + r))
+        sh.finish(color=INK, width=1.3)
+        if inti != 'tanpa':
+            sh.draw_circle((cx, cy), 0.1 * half)
+            sh.finish(color=INK, fill=ISI[inti], width=1.1)
+        sh.commit()
+    elif t == 'H':
+        _, isi, uk, dx, dy = pr
+        gambar_hati(page, cx + dx * half, cy + dy * half, uk * half, isi)
+    elif t == 'B':                      # batang dua bagian: kiri/atas dan kanan/bawah
+        _, a, b, pj, tegak = pr
+        w, h = pj * half, 0.3 * half
+        if tegak:
+            w, h = h, w
+        bag = [pymupdf.Rect(cx - w, cy - h, cx, cy + h), pymupdf.Rect(cx, cy - h, cx + w, cy + h)]
+        if tegak:
+            bag = [pymupdf.Rect(cx - w, cy - h, cx + w, cy), pymupdf.Rect(cx - w, cy, cx + w, cy + h)]
+        for rc, pl in zip(bag, (a, b)):
+            sh = page.new_shape()
+            sh.draw_rect(rc)
+            sh.finish(color=INK, fill=INK if pl == 'hitam' else (1, 1, 1), width=1.3)
+            sh.commit()
+            if pl in ('garis', 'kisi'):
+                pola_isi(page, [rc], pl)
+        sh = page.new_shape()
+        sh.draw_rect(pymupdf.Rect(cx - w, cy - h, cx + w, cy + h))
+        sh.finish(color=INK, width=1.5)
+        sh.commit()
+    elif t == 'F':                      # kipas garis dari satu titik; sudut dari atas searah jarum jam
+        _, k, ang = pr
+        sh = page.new_shape()
+        for off in {1: [0], 2: [-38, 38], 3: [-55, 0, 55]}[k]:
+            a = math.radians(ang + off)
+            sh.draw_line((cx, cy + 0.05 * half), (cx + 0.55 * half * math.sin(a), cy + 0.05 * half - 0.55 * half * math.cos(a)))
+        sh.finish(color=INK, width=1.8)
+        sh.commit()
+    elif t == 'T':                      # n titik berjajar di sisi 0 atas, 1 kanan, 2 bawah, 3 kiri
+        _, n, sisi = pr
+        for i in range(n):
+            u = (i - (n - 1) / 2) * 0.5
+            dx, dy = [(u, -0.72), (0.72, u), (-u, 0.72), (-0.72, -u)][sisi]
+            sh = page.new_shape()
+            sh.draw_circle((cx + dx * half, cy + dy * half), 0.09 * half)
+            sh.finish(color=INK, fill=INK)
+            sh.commit()
+    elif t == 'N':                      # bangun bersusun: luar berpola, dalam berputar, titik pengiring
+        _, luar, pl, dlm, pd, sat, rot = pr
+        po = titik(luar, cx, cy, 0.66 * half, 0)
+        sh = page.new_shape()
+        sh.draw_polyline(po)
+        sh.finish(color=INK, fill=INK if pl == 'hitam' else (1, 1, 1), width=1.5, closePath=True)
+        sh.commit()
+        if pl in ('garis', 'kisi'):
+            pola_poli(page, po, pl)
+            sh = page.new_shape()
+            sh.draw_polyline(po)
+            sh.finish(color=INK, width=1.5, closePath=True)
+            sh.commit()
+        pi = titik(dlm, cx, cy, 0.32 * half, rot)
+        sh = page.new_shape()
+        sh.draw_polyline(pi)
+        sh.finish(color=(1, 1, 1) if (pd == 'hitam' and pl == 'hitam') else INK, fill=INK if pd == 'hitam' else (1, 1, 1), width=1.5, closePath=True)
+        sh.commit()
+        if pd == 'garis':
+            pola_poli(page, pi, 'garis', 3.4)
+            sh = page.new_shape()
+            sh.draw_polyline(pi)
+            sh.finish(color=INK, width=1.5, closePath=True)
+            sh.commit()
+        for (dx, dy) in [(-0.82, -0.82), (0.82, -0.82), (0.82, 0.82)][:sat]:
+            sh = page.new_shape()
+            sh.draw_circle((cx + dx * half, cy + dy * half), 0.1 * half)
+            sh.finish(color=INK, fill=INK)
+            sh.commit()
+    elif t == 'X':                      # salib berpola
+        _, pl, uk, inti = pr
+        r, k = uk * half, 0.34 * uk * half
+        rects = [pymupdf.Rect(cx - k, cy - r, cx + k, cy + r), pymupdf.Rect(cx - r, cy - k, cx + r, cy + k)]
+        sh = page.new_shape()
+        sh.draw_polyline(titik('plus', cx, cy, r, 0))
+        sh.finish(color=INK, fill=INK if pl == 'hitam' else (1, 1, 1), width=1.4, closePath=True)
+        sh.commit()
+        if pl in ('garis', 'kisi'):
+            pola_isi(page, rects, pl)
+            sh = page.new_shape()
+            sh.draw_polyline(titik('plus', cx, cy, r, 0))
+            sh.finish(color=INK, width=1.4, closePath=True)
+            sh.commit()
+        if inti != 'tanpa':
+            sh = page.new_shape()
+            sh.draw_circle((cx, cy), 0.13 * half)
+            sh.finish(color=INK, fill=(1, 1, 1) if inti == 'putih' else INK, width=1.2)
+            sh.commit()
+
+
 def gambar_figur(page, cx, cy, half, prims):
     """Kotak berisi figur; (cx,cy) pusat, half = setengah sisi kotak."""
     sh = page.new_shape()
-    sh.draw_rect(pymupdf.Rect(cx - half, cy - half, cx + half, cy + half))
-    sh.finish(color=BINGKAI, width=1.2)
+    sh.draw_rect(pymupdf.Rect(cx - half, cy - half, cx + half, cy + half), radius=0.1)
+    sh.finish(color=BINGKAI, fill=TINT, width=1.4)
     sh.commit()
     for pr in prims:
         t = pr[0]
@@ -86,6 +286,8 @@ def gambar_figur(page, cx, cy, half, prims):
             sh.draw_circle((cx + 0.78 * half * math.cos(a), cy + 0.78 * half * math.sin(a)), 0.07 * half)
             sh.finish(color=INK, fill=INK)
             sh.commit()
+        elif t in 'QHBXFTN':
+            gambar_ikon(page, cx, cy, half, pr)
         elif t == 'C':
             sh = page.new_shape()
             sh.draw_circle((cx, cy), 0.82 * half)
@@ -106,8 +308,8 @@ def gambar_figur(page, cx, cy, half, prims):
 
 def tanya(page, cx, cy, half):
     sh = page.new_shape()
-    sh.draw_rect(pymupdf.Rect(cx - half, cy - half, cx + half, cy + half))
-    sh.finish(color=BINGKAI, width=1.2)
+    sh.draw_rect(pymupdf.Rect(cx - half, cy - half, cx + half, cy + half), radius=0.1)
+    sh.finish(color=RED, fill=(1.0, 0.97, 0.9), width=1.4, dashes='[4 3] 0')
     sh.commit()
     page.insert_text((cx - 6, cy + 9), '?', fontsize=28, fontname='hebo', color=RED)
 
@@ -115,16 +317,16 @@ def tanya(page, cx, cy, half):
 def panah_kecil(page, cx, cy):
     sh = page.new_shape()
     sh.draw_polyline([(cx - 4, cy - 7), (cx + 3, cy), (cx - 4, cy + 7)])
-    sh.finish(color=GREY, width=1.6, closePath=False)
+    sh.finish(color=RED, width=2.2, closePath=False)
     sh.commit()
 
 
 def huruf(page, cx, y, h):
     sh = page.new_shape()
-    sh.draw_circle((cx, y + 8), 8)
+    sh.draw_rect(pymupdf.Rect(cx - 11, y - 1, cx + 11, y + 17), radius=0.35)
     sh.finish(color=NAVY, fill=NAVY)
     sh.commit()
-    page.insert_text((cx - 3.6, y + 11.5), h, fontsize=10, fontname='hebo', color=(1, 1, 1))
+    page.insert_text((cx - 3.8, y + 12), h, fontsize=10.5, fontname='hebo', color=(1, 1, 1))
 
 
 def bungkus(teks, fontname, ukuran, lebar):
@@ -219,10 +421,23 @@ def baris_opsi(page, y, prims_opsi, half, jarak, kolom=5):
     return y
 
 
-def halaman_soal(doc, spec):
+def kepala(page, y, label, teks=None, lebar_teks=None):
+    """Pil indigo berisi label + garis tipis; kembalikan y berikutnya."""
+    tw = pymupdf.get_text_length(label, fontname='hebo', fontsize=10) + 20
+    sh = page.new_shape()
+    sh.draw_rect(pymupdf.Rect(16, y, 16 + tw, y + 20), radius=0.5)
+    sh.finish(color=NAVY, fill=NAVY)
+    sh.draw_line((22 + tw, y + 10), (W - 16, y + 10))
+    sh.finish(color=BINGKAI, width=0.8)
+    sh.commit()
+    page.insert_text((26, y + 14), label, fontsize=10, fontname='hebo', color=(1, 1, 1))
+    return y + 28
+
+
+def halaman_soal(doc, spec, n=0):
     page = doc.new_page(width=W, height=1000)
-    y = 14
-    y = paragraf(page, 16, y, W - 32, spec['instruksi'], 11.5)
+    y = kepala(page, 14, f'SOAL {n}' if n else 'SOAL')
+    y = paragraf(page, 16, y, W - 32, spec['instruksi'], 11, 'helv', (0.18, 0.16, 0.38))
     y += 8
     lay = spec['layout']
     if lay == 'seri':
@@ -255,16 +470,16 @@ def halaman_soal(doc, spec):
         y = baris_opsi(page, y, spec['opsi'], 48, 26)
     elif lay == 'matriks':
         half = 40
-        tot = 3 * 2 * half
-        x0 = (W - tot) / 2
+        st = 2 * half + 8
+        x0 = (W - (3 * st - 8)) / 2
         for r in range(3):
             for c in range(3):
-                cx, cy = x0 + half + c * 2 * half, y + half + r * 2 * half
+                cx, cy = x0 + half + c * st, y + half + r * st
                 if (r, c) == (2, 2):
                     tanya(page, cx, cy, half)
                 else:
                     gambar_figur(page, cx, cy, half, spec['soal'][r * 3 + c])
-        y += 6 * half + 16
+        y += 6 * half + 32
         y = baris_opsi(page, y, spec['opsi'], 46, 26)
     elif lay == 'beda':
         y = baris_opsi(page, y, spec['opsi'], 62, 22, kolom=3)
@@ -272,18 +487,21 @@ def halaman_soal(doc, spec):
     return page
 
 
-def halaman_bahas(doc, spec):
+def halaman_bahas(doc, spec, n=0):
     page = doc.new_page(width=W, height=1000)
     b = spec['bahas']
-    y = 14
+    y = kepala(page, 14, f'PEMBAHASAN {n}' if n else 'PEMBAHASAN')
     half = 38
-    gambar_figur(page, 16 + half, y + half, half, spec['opsi'][ord(spec['kunci']) - 65])
-    tx = 16 + 2 * half + 18
+    sh = page.new_shape()
+    sh.draw_rect(pymupdf.Rect(10, y - 4, W - 10, y + 2 * half + 4), radius=0.08)
+    sh.finish(color=(0.93, 0.7, 0.2), fill=ORANGE, width=1)
+    sh.commit()
+    gambar_figur(page, 20 + half, y + half, half, spec['opsi'][ord(spec['kunci']) - 65])
+    tx = 20 + 2 * half + 18
     ty = y + 14
     ty = baris_tebal(page, tx, ty, W - tx - 16, f"Jawaban: pilihan {spec['kunci']}.", b['ringkas'], 11.5)
     y += 2 * half + 12
-    page.insert_text((16, y + 16), 'Pembahasan', fontsize=13, fontname='hebo', color=NAVY)
-    y += 24
+    y += 4
     y = paragraf(page, 16, y, W - 32, b['aturan'], 10.5)
     for i, p in enumerate(b['poin'], 1):
         y = baris_tebal(page, 24, y, W - 48, f'{i}.', p, 10.5)
@@ -318,8 +536,8 @@ def buat_materi(kode, judul, specs, pdf_dir, img_dir):
     doc = pymupdf.open()
     out = []
     for n, sp in enumerate(specs, 1):
-        simpan(halaman_soal(doc, sp), os.path.join(img_dir, kode, f'q{n}.webp'))  # render sebelum halaman berikut dibuat
-        simpan(halaman_bahas(doc, sp), os.path.join(img_dir, kode, f'p{n}.webp'))
+        simpan(halaman_soal(doc, sp, n), os.path.join(img_dir, kode, f'q{n}.webp'))  # render sebelum halaman berikut dibuat
+        simpan(halaman_bahas(doc, sp, n), os.path.join(img_dir, kode, f'p{n}.webp'))
         out.append({'id': f'{kode}-{n}', 'q': f'{kode}/q{n}.webp', 'p': f'{kode}/p{n}.webp', 'kunci': sp['kunci']})
     doc.save(os.path.join(pdf_dir, f'{judul}.pdf'))
     return {'id': kode, 'judul': judul, 'soal': out}

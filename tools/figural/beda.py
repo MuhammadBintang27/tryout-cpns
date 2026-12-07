@@ -2,7 +2,8 @@
 import random
 from kit import BENTUK, susun, kunci_acak
 
-SLOT = [(-0.47, -0.47), (0.47, -0.47), (-0.47, 0.47), (0.47, 0.47)]
+SLOT4 = [(-0.47, -0.47), (0.47, -0.47), (-0.47, 0.47), (0.47, 0.47)]
+SLOT6 = [(-0.62, -0.5), (0, -0.5), (0.62, -0.5), (-0.62, 0.5), (0, 0.5), (0.62, 0.5)]
 TIPE = list(BENTUK)
 
 
@@ -13,14 +14,14 @@ def inv(items):
     return d
 
 
-def acak_item(rng):
-    return [(rng.choice(TIPE), rng.choice(['hitam', 'putih'])) for _ in range(4)]
+def acak_item(rng, n=4):
+    return [(rng.choice(TIPE), rng.choice(['hitam', 'putih'])) for _ in range(n)]
 
 
 def figur(items, rng):
     ss = list(items)
     rng.shuffle(ss)
-    return tuple(sorted(('S', b, f, rng.choice([0, 0, 15, 30, 45, 60]), 0.62, dx, dy) for (b, f), (dx, dy) in zip(ss, SLOT)))
+    return tuple(sorted(('S', b, f, rng.choice([0, 0, 15, 30, 45, 60]), 0.5 if len(ss) == 6 else 0.62, dx, dy) for (b, f), (dx, dy) in zip(ss, SLOT6 if len(ss) == 6 else SLOT4)))
 
 
 def rincian(aturan, items):
@@ -30,16 +31,17 @@ def rincian(aturan, items):
         h = [b for b, f in items if f == 'hitam']
         return (', '.join(h) if h else 'tidak ada'), len(h)
     t = aturan[2:]
-    return f'{t}: {sum(1 for b, _ in items if b == t)} dari 4 bangun', sum(1 for b, _ in items if b == t)
+    return f'{t}: {sum(1 for b, _ in items if b == t)} dari {len(items)} bangun', sum(1 for b, _ in items if b == t)
 
 
-def buat_spec(rng, huruf):
+def buat_spec(rng, huruf, sulit=False):
     aturan = rng.choice(['sisi', 'sisi', 'hitam', 'n_' + rng.choice(TIPE)])
-    V = {'sisi': rng.choice([15, 16, 17, 18, 19]), 'hitam': rng.choice([1, 2, 3])}.get(aturan, rng.choice([1, 2]))
+    N = 6 if sulit else 4
+    V = {'sisi': rng.choice([25, 26, 27, 28, 29] if sulit else [15, 16, 17, 18, 19]), 'hitam': rng.choice([2, 3, 4] if sulit else [1, 2, 3])}.get(aturan, rng.choice([1, 2, 3] if sulit else [1, 2]))
 
     def sampel(target=None, tidak=None):
         for _ in range(4000):
-            it = acak_item(rng)
+            it = acak_item(rng, N)
             v = inv(it)[aturan]
             if (target is not None and v == target) or (tidak is not None and v != tidak and abs(v - tidak) <= 2):
                 return it
@@ -102,7 +104,7 @@ def buat(n, seed=11):
     kunci = kunci_acak(rng, n)
     out, sigs = [], set()
     while len(out) < n:
-        sp = buat_spec(rng, kunci[len(out)])
+        sp = buat_spec(rng, kunci[len(out)], len(out) % 2 == 1)
         if sp and sp['sig'] not in sigs:
             sigs.add(sp['sig'])
             out.append(sp)

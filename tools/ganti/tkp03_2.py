@@ -1,0 +1,28 @@
+from ganti_mirip import t
+ACAK = True
+SOAL = {
+34: t('Seorang penyiar radio komunitas, Gilang, menerima rekaman suara yang menyebut sebuah kelompok etnis di kota itu membawa wabah. Pendengar meminta siaran segera mengabarkannya karena dianggap penting.\n\nTindakan Gilang yang paling tepat adalah ...',
+     'Memeriksa kebenaran rekaman kepada dinas kesehatan dan sumber resmi, menolak menyiarkan klaim tanpa bukti, lalu menyiarkan informasi kesehatan yang benar dan menenangkan',
+     'Memeriksa kebenaran rekaman kepada dinas kesehatan dan menolak menyiarkan klaim tanpa bukti',
+     'Menyiarkan rekaman dengan imbauan agar pendengar tetap tenang dan berhati-hati',
+     'Menyiarkan rekaman tanpa menyebut etnisnya agar tidak menyinggung kelompok mana pun',
+     'Menyiarkan rekaman karena sudah beredar luas dan pendengar menunggu',
+     'Persatuan dan kewaspadaan terhadap hoaks bernuansa SARA.',
+     'Verifikasi dan informasi yang benar mencegah stigma dan kepanikan.',
+     'verifikasi saja, tanpa menyiarkan informasi yang meluruskan.',
+     'tetap menyiarkan klaim yang belum terbukti.',
+     'menyebarkan isi menyesatkan sekalipun disamarkan.',
+     'ikut menyebarkan hoaks.'),
+43: t('Dalam rapat warga kelurahan, perwakilan dua RW berselisih soal lahan kosong milik kelurahan: satu RW menginginkan taman bermain anak, RW lain ingin lahan parkir pasar. Lurah meminta Anda, selaku staf kelurahan, membantu mengarahkan rapat.\n\nLangkah Anda yang paling tepat adalah ...',
+     'Menegaskan tujuan musyawarah, memberi waktu setara kepada kedua RW, merumuskan kriteria kemanfaatan bersama, lalu mengikat hasil kesepakatan dalam berita acara yang ditandatangani',
+     'Menegaskan tujuan musyawarah dan memberi waktu setara kepada kedua RW untuk menyampaikan alasannya',
+     'Mengusulkan pemungutan suara langsung karena dianggap paling cepat dan adil',
+     'Meminta lurah menetapkan sendiri tanpa pembahasan lebih lanjut dengan kedua RW',
+     'Menutup rapat dan memberi tahu bahwa lahan akan dikelola kelurahan saja',
+     'Musyawarah mufakat (sila ke-4) dalam menyelesaikan perbedaan kepentingan.',
+     'Waktu setara, kriteria bersama, dan berita acara menjaga keadilan serta kepastian hasil.',
+     'adil dan terbuka, tetapi belum mengikat hasil.',
+     'mengabaikan prinsip mufakat; kalah-menang memicu keretakan.',
+     'menghilangkan partisipasi warga.',
+     'menutup ruang musyawarah.'),
+}

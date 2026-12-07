@@ -1,14 +1,14 @@
 <script setup>
-import CapLulus from './CapLulus.vue'
+import LogoPns from './LogoPns.vue'
 
 defineProps({ slogan: { type: Boolean, default: true } })
 </script>
 
 <template>
   <span class="brand-mark">
-    <CapLulus :tekstur="false" class="ikon" />
+    <LogoPns lencana class="ikon" />
     <span class="nama">
-      CPN<span>Santai</span>
+      MamahSuruh<span>CPNS</span>
       <small v-if="slogan">Kata Mamah harus CPNS</small>
     </span>
   </span>
@@ -22,10 +22,9 @@ defineProps({ slogan: { type: Boolean, default: true } })
 }
 
 .ikon {
-  width: 50px;
-  height: 50px;
+  width: 58px;
+  height: 58px;
   flex-shrink: 0;
-  color: var(--brand-cap, var(--accent));
 }
 
 .nama {

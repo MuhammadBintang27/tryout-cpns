@@ -1,0 +1,28 @@
+from ganti_mirip import t
+ACAK = True
+SOAL = {
+5: t('Seorang peneliti muda datang ke kantor arsip daerah mencari dokumen peta pertanahan tahun 1960-an untuk sengketa batas desa. Petugas arsip, Rangga, mendapati dokumen itu sedang dalam proses alih media dan belum dapat dipinjam.\n\nTindakan Rangga yang paling tepat adalah ...',
+     'Menjelaskan status dokumen dan perkiraan selesainya, menawarkan salinan digital sementara yang sudah jadi, serta mencatat kontak peneliti untuk dikabari bila dokumen siap',
+     'Menjelaskan status dokumen dan perkiraan selesainya, lalu mencatat kontak peneliti untuk dikabari bila dokumen siap',
+     'Menyarankan peneliti datang kembali bulan depan tanpa mencatat identitas atau keperluannya',
+     'Mengatakan dokumen tidak tersedia karena sedang diproses oleh bagian lain',
+     'Meminjamkan dokumen asli secara diam-diam agar peneliti tidak kecewa',
+     'Pelayanan publik: kepastian informasi dan solusi alternatif.',
+     'Informasi jelas, alternatif nyata, dan tindak lanjut membuat layanan tetap berguna walau dokumen belum tersedia.',
+     'jelas dan ada tindak lanjut, tetapi tanpa alternatif sementara.',
+     'tidak memberi kepastian dan tidak ada tindak lanjut.',
+     'menolak tanpa solusi.',
+     'melanggar prosedur perlindungan arsip.'),
+8: t('Seorang calon peserta pelatihan keterampilan di balai latihan kerja menanyakan syarat dan jadwal pendaftaran. Pertanyaan yang sama diajukan puluhan orang lewat pesan dan telepon setiap hari kepada Yulia, staf humas balai.\n\nLangkah Yulia yang paling tepat adalah ...',
+     'Menyusun tanya jawab ringkas dan brosur digital di situs serta akun media sosial balai, memasang balasan otomatis untuk pertanyaan umum, dan tetap melayani pertanyaan khusus',
+     'Menyusun tanya jawab ringkas di situs dan media sosial balai, dan tetap melayani pertanyaan khusus',
+     'Menjawab satu per satu dengan ramah tanpa membuat bahan tertulis',
+     'Menyuruh calon peserta datang langsung ke balai untuk bertanya',
+     'Mengabaikan pesan yang isinya sudah pernah dijawab sebelumnya',
+     'Pelayanan publik: efisiensi informasi dan keterjangkauan layanan.',
+     'Pertanyaan berulang dijawab sekali lewat kanal publik sehingga petugas punya waktu untuk kasus khusus.',
+     'bagus tetapi belum memanfaatkan jawaban otomatis.',
+     'tidak meningkatkan efisiensi karena pekerjaan berulang.',
+     'memindahkan beban kepada pemohon.',
+     'menutup akses informasi.'),
+}

@@ -87,7 +87,7 @@ h1,
 }
 
 .wrap {
-  max-width: 1180px;
+  max-width: 1520px;
   margin: 0 auto;
   padding: 36px 32px 72px;
 }
@@ -621,10 +621,23 @@ kbd {
   padding: 40px 28px;
 }
 
+/* layar pembuka tryout: panel kiri menempel, kolom kanan yang bergulir */
+.split-tryout .panel-gelap {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  align-self: start;
+}
+
 @media (max-width: 900px) {
   .split {
     grid-template-columns: 1fr;
     min-height: 0;
+  }
+
+  .split-tryout .panel-gelap {
+    position: relative;
+    height: auto;
   }
 
   .panel-gelap {
@@ -637,4 +650,12 @@ kbd {
     right: -46px;
     bottom: -44px;
   }
+}
+
+/* wadah lebar halaman publik (landing, daftar, syarat, refund, kontak) */
+.in {
+  width: 100%;
+  max-width: var(--maks, 1120px);
+  margin: 0 auto;
+  padding: 0 24px;
 }

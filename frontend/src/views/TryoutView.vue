@@ -158,7 +158,7 @@ onBeforeUnmount(() => {
 
 <template>
   <!-- layar pembuka -->
-  <div v-if="!to" class="split">
+  <div v-if="!to" class="split split-tryout">
     <section class="panel-gelap">
       <RouterLink to="/" class="kembali"><i class="pi pi-arrow-left" /> Balik ke beranda</RouterLink>
       <div>
@@ -211,8 +211,10 @@ onBeforeUnmount(() => {
           <li><span><b>Pakai keyboard:</b> <kbd>A</kbd>–<kbd>E</kbd> buat jawab, <kbd>←</kbd> <kbd>→</kbd> pindah soal.</span></li>
         </ol>
 
+        <div class="aksi">
         <button class="btn btn-primary mulai" @click="mulai">Mulai {{ pilihan ? `paket ${pilihan}` : 'paket acak' }} <i class="pi pi-arrow-right" /></button>
         <p class="muted catatan">Progres tersimpan di perangkat ini, jadi aman kalau halaman ke-refresh.</p>
+        </div>
       </div>
     </section>
   </div>
@@ -409,9 +411,17 @@ onBeforeUnmount(() => {
   color: var(--muted);
 }
 
+.aksi {
+  position: sticky;
+  bottom: 0;
+  margin-top: 20px;
+  padding: 14px 0 16px;
+  background: var(--bg);
+  box-shadow: 0 -14px 14px -6px var(--bg);
+}
+
 .mulai {
   width: 100%;
-  margin-top: 28px;
   padding: 15px;
   font-size: 1rem;
 }
