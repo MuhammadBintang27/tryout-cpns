@@ -21,6 +21,8 @@ def main():
         bank = json.load(fh)
     baru = []
     for kode, judul, mod, n in MATERI:
+        if len(sys.argv) > 1 and kode not in sys.argv[1:]:
+            continue
         shutil.rmtree(os.path.join(IMG, kode), ignore_errors=True)
         baru.append(kit.buat_materi(kode, judul, mod.buat(n), PDF, IMG))
         print(kode, judul, len(baru[-1]['soal']))

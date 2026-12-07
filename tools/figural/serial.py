@@ -60,13 +60,13 @@ def buat_atribut(rng, kunci, bentuk_tetap, sulit=False):
         return Atribut('arah', 'Arah garis', f'Susunan garis berputar {abs(st)} derajat {arah} jarum jam setiap langkah.',
                        lambda i: (a0 + st * i) % 360, lambda v: f'putar {v} derajat')
     if kunci == 'banyak':
-        k0, d = rng.randrange(3), rng.choice([1, -1])
-        return Atribut('banyak', 'Banyak garis', f'Banyak garis {"bertambah" if d > 0 else "berkurang"} 1 setiap langkah (1, 2, 3 lalu kembali ke awal).',
-                       lambda i: (k0 + d * i) % 3 + 1, lambda v: f'{v} garis')
+        p0, gel = rng.randrange(4), [1, 2, 3, 2]
+        return Atribut('banyak', 'Banyak garis', 'Banyak garis naik lalu turun berulang: 1, 2, 3, 2, 1, 2, 3, ...',
+                       lambda i: gel[(p0 + i) % 4], lambda v: f'{v} garis')
     if kunci == 'n':
-        k0, d = rng.randrange(3), rng.choice([1, -1])
-        return Atribut('n', 'Banyak titik', f'Banyak titik {"bertambah" if d > 0 else "berkurang"} 1 setiap langkah (1, 2, 3 lalu kembali ke awal).',
-                       lambda i: (k0 + d * i) % 3 + 1, lambda v: f'{v} titik')
+        naik = rng.random() < 0.5
+        return Atribut('n', 'Banyak titik', f'Banyak titik {"bertambah" if naik else "berkurang"} 1 setiap langkah.',
+                       (lambda i: 1 + i) if naik else (lambda i: 5 - i), lambda v: f'{v} titik')
     if kunci == 'sisi':
         s0, st = rng.randrange(4), rng.choice([1, -1, 2])
         arah = 'searah' if st > 0 else 'berlawanan arah'
@@ -77,7 +77,11 @@ def buat_atribut(rng, kunci, bentuk_tetap, sulit=False):
 
 def figur(state):
     if state.get('glyph'):
-        return tuple(sorted([('F', state.get('banyak', 2), state.get('arah', 0)), ('T', state.get('n', 2), state.get('sisi', 0))]))
+        pr = [('F', state.get('banyak', 2), state.get('arah', 0))]
+        n = state.get('n', 2 if 'sisi' in state else 0)      # titik hanya digambar bila ikut pola
+        if n:
+            pr.append(('T', n, state.get('sisi', 0)))
+        return tuple(sorted(pr))
     pr = []
     if 'dot' in state:
         pr += [('R',), ('D', state['dot'])]
@@ -111,7 +115,7 @@ def buat_spec(rng, kunci_huruf, sulit=False, glyph=False):
         for i, sebab in ((3, 'masih sama dengan gambar ke-4 (pola tidak dijalankan)'),
                          (5, 'terlalu maju satu langkah (itu pola gambar ke-6)'),
                          (2, 'mundur (itu pola gambar ke-3)')):
-            if a.v(i) != a.v(4):
+            if a.v(i) != a.v(4) and not (a.kunci == 'n' and not 1 <= a.v(i) <= 5):
                 kandidat.append((state(4, {k: a.v(i)}), a, a.v(i), sebab))
     pasangan = [(x, y) for x, y in itertools.combinations(kandidat, 2) if x[1] is not y[1]]
     rng.shuffle(kandidat)

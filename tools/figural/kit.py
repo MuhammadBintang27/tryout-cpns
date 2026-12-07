@@ -208,10 +208,10 @@ def gambar_ikon(page, cx, cy, half, pr):
     elif t == 'T':                      # n titik berjajar di sisi 0 atas, 1 kanan, 2 bawah, 3 kiri
         _, n, sisi = pr
         for i in range(n):
-            u = (i - (n - 1) / 2) * 0.5
+            u = (i - (n - 1) / 2) * 0.32
             dx, dy = [(u, -0.72), (0.72, u), (-u, 0.72), (-0.72, -u)][sisi]
             sh = page.new_shape()
-            sh.draw_circle((cx + dx * half, cy + dy * half), 0.09 * half)
+            sh.draw_circle((cx + dx * half, cy + dy * half), 0.08 * half)
             sh.finish(color=INK, fill=INK)
             sh.commit()
     elif t == 'N':                      # bangun bersusun: luar berpola, dalam berputar, titik pengiring
