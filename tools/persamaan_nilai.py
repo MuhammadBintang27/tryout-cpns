@@ -636,8 +636,21 @@ def potong(kiri, kanan, silang=False):
 
     tulis('kali silang' if silang else '')
     satu_ = lambda xs: math.prod(x % 10 for x in xs) % 10
+    langsung = False
+
+    def mudah():
+        """Sisa gampang dihitung di kepala: tiap ruas satu angka, atau dua faktor dengan faktor kecil (79 × 5)."""
+        for xs in (L, R):
+            f = [x for x in xs if x != 1]
+            if len(f) > 2 or (len(f) == 2 and (min(f) > 10 or math.prod(f) > 2000)):
+                return False
+        return True
+
     while not sama():
         if len(rantai) > 1 and satu_(L) != satu_(R):  # satuan sudah beda setelah dikecilkan: tidak perlu dicoret sampai habis
+            break
+        if len(rantai) > 1 and mudah():  # mis. 395 = 79 × 5: langsung dihitung, tidak perlu dicoret lagi
+            langsung = True
             break
         # 1. kelipatan yang kelihatan: sama persis, dobel, tiga kali, empat kali
         jelas = [(i, j) for i, x in enumerate(L) for j, y in enumerate(R)
@@ -687,6 +700,9 @@ def potong(kiri, kanan, silang=False):
     sisa = f'Sisa {kali_teks(L)} dan {kali_teks(R)}'
     if sama():
         return NL.join(rantai) + NL + sisa + hasil(True)
+    if langsung:
+        hit = '; '.join(f'{kali_teks(xs)} = {n(math.prod(xs))}' for xs in (L, R) if len([x for x in xs if x != 1]) > 1)
+        return NL.join(rantai) + NL + sisa + (f', tinggal dihitung: {hit}' if hit else '') + hasil(math.prod(L) == math.prod(R))
     ujung = None
     # satuan lagi setelah dikecilkan: angka 0 dan 5 sudah hilang, jadi saringan satuan berguna kembali
     sl, sr = math.prod(x % 10 for x in L) % 10, math.prod(x % 10 for x in R) % 10
