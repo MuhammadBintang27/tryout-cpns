@@ -1,0 +1,34 @@
+"""Buat ulang soal TIU bergambar (figural) sepenuhnya baru lewat kode: PDF -> WebP terpotong -> bank.json.
+
+Jalankan dari d:/CPNS:  python tools/figural/buat.py
+Materi: tiu07 Serial Gambar (50), tiu08 Ketidaksamaan Gambar (50), tiu09 Figural 9 Kotak (50), tiu11 Figural Abstrak (60).
+PDF hasil render ditulis ke Soal/TIU Baru (tidak ikut repo); gambar ke backend/data/img. Materi lain di bank tidak disentuh.
+"""
+import json, os, shutil, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import kit, serial, beda, matriks, abstrak
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+BANK = os.path.join(ROOT, 'backend', 'data', 'bank.json')
+IMG = os.path.join(ROOT, 'backend', 'data', 'img')
+PDF = os.path.join(ROOT, 'Soal', 'TIU Baru')
+MATERI = [('tiu07', 'Serial Gambar', serial, 50), ('tiu08', 'Ketidaksamaan Gambar', beda, 50),
+          ('tiu09', 'Figural 9 Kotak', matriks, 50), ('tiu11', 'Figural Abstrak', abstrak, 60)]
+
+
+def main():
+    with open(BANK, encoding='utf-8') as fh:
+        bank = json.load(fh)
+    baru = []
+    for kode, judul, mod, n in MATERI:
+        shutil.rmtree(os.path.join(IMG, kode), ignore_errors=True)
+        baru.append(kit.buat_materi(kode, judul, mod.buat(n), PDF, IMG))
+        print(kode, judul, len(baru[-1]['soal']))
+    ids = {m['id'] for m in baru}
+    bank['TIU'] = sorted([m for m in bank['TIU'] if m['id'] not in ids] + baru, key=lambda m: m['id'])
+    with open(BANK, 'w', encoding='utf-8') as fh:
+        json.dump(bank, fh, ensure_ascii=False, separators=(',', ':'))
+
+
+if __name__ == '__main__':
+    main()

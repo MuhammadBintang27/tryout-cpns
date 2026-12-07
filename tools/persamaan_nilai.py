@@ -1,4 +1,4 @@
-"""Buat materi TIU "Persamaan Nilai (Part 2)" (soal teks, tanpa gambar) lalu sisipkan ke backend/data/bank.json.
+"""Buat materi TIU "Persamaan Nilai" (soal teks, tanpa gambar) lalu sisipkan ke backend/data/bank.json.
 
 Jalankan dari d:/CPNS (setelah tools/extract.py, karena extract menulis ulang bank.json):
     python tools/persamaan_nilai.py

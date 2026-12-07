@@ -38,9 +38,14 @@ ADMIN_PASSWORD=<password admin pertama>
 
 ```bash
 pip install pymupdf pillow
+# CATATAN: soal gambar dari PDF sudah dihapus dari bank.json (backup: git cabang backup/berrel). Jangan jalankan extract.py
+# kecuali ingin memulihkannya; ia menulis ulang bank.json dari PDF. Tanpa extract, generator di bawah dapat dijalankan langsung.
 python tools/extract.py
 python tools/soal_cerita.py   # wajib setelah extract: menambah materi TIU soal cerita numerik (soal teks)
 python tools/persamaan_nilai.py  # wajib setelah extract: menambah materi TIU Persamaan Nilai (Part 2), 480 soal teks
+python tools/twk_baru.py  # wajib setelah extract: menambah materi TWK soal teks (Pilar Negara Part 2, twk06)
+python tools/twk_md.py  # menambah materi TWK twk01-05 dan TKP tkp01-06 (soal teks) dari file .md di D:\Work\CPNS
+python tools/figural/buat.py  # membuat ulang TIU bergambar (tiu07/08/09/11: 50+50+50+60 soal) lewat kode; PDF ke Soal/TIU Baru
 ```
 
 Soal & pembahasan ditampilkan sebagai gambar potongan PDF (tabel, rumus, dan figural tetap utuh). Kunci TWK/TIU
