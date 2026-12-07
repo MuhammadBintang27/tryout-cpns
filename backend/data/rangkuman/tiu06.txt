@@ -1,18 +1,41 @@
 Apa yang diuji:
-- Memilih kombinasi paket atau kemasan supaya biaya minimum, biasanya boleh membeli melebihi kebutuhan.
+- Memilih kombinasi paket atau kemasan supaya biaya minimum. Biasanya boleh membeli melebihi kebutuhan.
+- Kadang kebalikannya: dengan anggaran tetap, berapa barang terbanyak yang bisa dibeli.
 
 Langkah mengerjakan:
 - Hitung harga per satuan tiap kemasan dan urutkan dari yang termurah.
 - Pakai kemasan termurah per satuan sebanyak mungkin.
-- Sisa kebutuhan dipenuhi dengan kombinasi kemasan lain, lalu bandingkan beberapa kombinasi.
-- Cek juga pilihan "beli lebih" karena kadang lebih murah daripada pas.
+- Penuhi sisa kebutuhan dengan kombinasi kemasan lain.
+- Bandingkan beberapa kombinasi secara sistematis: mulai dari jumlah kemasan besar terbanyak, lalu kurangi satu per satu.
+- Cek juga pilihan "beli lebih", karena kadang lebih murah daripada pas.
 
-Contoh:
+Rumus penting:
+- Harga per satuan = harga kemasan ÷ isi kemasan.
+- Total = jumlah (banyak kemasan × harga kemasan).
+- Syarat: total isi ≥ kebutuhan.
+
+Contoh soal 1:
 - Butuh 25 pensil. Pak isi 10 = Rp18.000 (Rp1.800/pensil), pak isi 4 = Rp8.000 (Rp2.000/pensil), satuan = Rp2.500.
+- 3 pak isi 10 = Rp54.000 (30 pensil).
+- 2 pak isi 10 + 2 pak isi 4 = Rp52.000 (28 pensil).
 - 2 pak isi 10 + 1 pak isi 4 + 1 satuan = 36.000 + 8.000 + 2.500 = Rp46.500 (pas 25).
-- 2 pak isi 10 + 2 pak isi 4 = Rp52.000 (28 pensil), 3 pak isi 10 = Rp54.000 (30 pensil).
+- 2 pak isi 10 + 5 satuan = 36.000 + 12.500 = Rp48.500.
 - Biaya minimum = Rp46.500.
 
-Tips: Setelah dapat satu kombinasi, ubah sedikit (ganti satu kemasan) dan lihat apakah totalnya turun. Biasanya 2–3 kali percobaan sudah cukup.
+Contoh soal 2 (termurah per satuan belum tentu menang):
+- Butuh 100 gelas. Pak isi 25 = Rp15.000 (Rp600/gelas), pak isi 40 = Rp22.000 (Rp550/gelas), pak isi 60 = Rp36.000 (Rp600/gelas).
+- 3 pak isi 40 = Rp66.000 (120 gelas).
+- 2 pak isi 40 + 1 pak isi 25 = Rp59.000 (105 gelas).
+- 4 pak isi 25 = Rp60.000 (100 gelas).
+- 1 pak isi 40 + 1 pak isi 60 = Rp58.000 (pas 100 gelas).
+- Biaya minimum = Rp58.000, padahal pak isi 60 per gelasnya lebih mahal dari pak isi 40.
 
-Jebakan: Kemasan termurah per satuan belum tentu menghasilkan total termurah jika sisanya harus dibeli dengan harga satuan yang mahal.
+Contoh soal 3 (anggaran tetap):
+- Anggaran Rp100.000. Pak isi 6 = Rp27.000 (Rp4.500/buah), satuan = Rp5.000. Berapa barang terbanyak?
+- 3 pak = Rp81.000 (18 buah), sisa Rp19.000 → 3 satuan (Rp15.000). Total 21 buah.
+- 2 pak = Rp54.000 (12 buah), sisa Rp46.000 → 9 satuan (Rp45.000). Total juga 21 buah.
+- Jadi maksimal 21 buah.
+
+Tips: Setelah dapat satu kombinasi, ubah sedikit (ganti satu kemasan) dan lihat apakah totalnya turun. Biasanya 3–4 percobaan sudah cukup.
+
+Jebakan: Kemasan termurah per satuan belum tentu menghasilkan total termurah, karena sisanya bisa terpaksa dibeli dengan kemasan yang mahal atau kelebihan terlalu banyak.

@@ -1,16 +1,35 @@
 Apa yang diuji:
-- Melanjutkan deret gambar yang berubah mengikuti pola tertentu.
+- Melanjutkan deret gambar (biasanya 4–5 gambar) yang berubah mengikuti aturan tertentu.
 
 Pola yang sering muncul:
-- Rotasi: berputar 45°, 90°, atau 180° searah atau berlawanan arah jarum jam.
-- Perpindahan posisi: elemen bergeser satu kotak atau satu sudut tiap langkah.
-- Tambah atau kurang elemen: jumlah garis, titik, atau sisi bertambah tetap.
+- Rotasi: berputar 45°, 90°, atau 180° per langkah, searah atau berlawanan arah jarum jam.
+- Perpindahan posisi: elemen bergeser satu sudut atau satu kotak per langkah (kiri atas → kanan atas → kanan bawah → kiri bawah untuk searah jarum jam).
+- Langkah bertambah: bergeser 1, lalu 2, lalu 3 posisi.
+- Tambah atau kurang elemen: jumlah garis, titik, atau sisi bertambah tetap (segitiga → segi empat → segi lima).
 - Warna atau arsiran: hitam-putih bergantian, atau bagian yang diarsir berpindah.
-- Pola gabungan: dua elemen berubah dengan aturan berbeda dalam satu gambar.
+- Pola gabungan: dua elemen dalam satu gambar berubah dengan aturan yang berbeda.
+
+Rumus penting:
+- Rotasi 90° per langkah kembali ke posisi awal setelah 4 langkah (360 ÷ 90 = 4).
+- Rotasi 45° per langkah kembali ke posisi awal setelah 8 langkah.
+- Pada persegi ada 4 sudut; bergeser 1 sudut per langkah kembali ke awal setelah 4 langkah.
+
+Contoh 1 (rotasi):
+- Gambar 1: panah ke atas. Gambar 2: panah ke kanan. Gambar 3: panah ke bawah.
+- Aturan: berputar 90° searah jarum jam. Gambar 4: panah ke kiri.
+
+Contoh 2 (dua aturan sekaligus):
+- Titik hitam berpindah: kiri atas → kanan atas → kanan bawah. Segitiga di tengah: hitam → putih → hitam.
+- Gambar 4: titik di kiri bawah dan segitiga putih.
+
+Contoh 3 (langkah bertambah):
+- Bintang di posisi 1 dari 8 titik melingkar, lalu posisi 2, lalu posisi 4 (maju 1, lalu 2).
+- Berikutnya maju 3: posisi 7.
 
 Langkah mengerjakan:
-- Amati SATU elemen saja dari gambar ke-1 sampai terakhir dan tentukan aturannya.
+- Amati SATU elemen saja dari gambar pertama sampai terakhir dan tentukan aturannya.
 - Ulangi untuk elemen lain.
-- Gabungkan aturan untuk menebak gambar berikutnya, lalu eliminasi opsi yang tidak cocok.
+- Gabungkan semua aturan untuk menebak gambar berikutnya.
+- Coret opsi yang melanggar salah satu aturan.
 
-Tips: Coret opsi yang melanggar satu aturan saja. Biasanya tersisa satu opsi tanpa perlu mencocokkan semua detail.
+Tips: Opsi biasanya hanya berbeda pada satu detail (arah, warna, atau posisi). Cari detail yang berbeda antaropsi, lalu fokus memeriksa detail itu saja.

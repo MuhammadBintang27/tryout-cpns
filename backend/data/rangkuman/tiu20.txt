@@ -1,19 +1,40 @@
 Apa yang diuji:
-- Menarik simpulan yang paling mungkin dari data, tabel, atau beberapa fakta.
+- Menarik simpulan yang PALING MUNGKIN dari data, tabel, atau sekumpulan fakta.
 
 Jenis penalaran induktif:
-- Generalisasi: dari beberapa kasus ke simpulan umum.
-- Analogi: dua hal mirip, jadi sifatnya diduga mirip.
-- Sebab-akibat: dari pola kejadian ke dugaan penyebab.
+- Generalisasi: dari beberapa kasus ke simpulan umum. Kuat jika sampelnya banyak dan mewakili.
+- Analogi: dua hal mirip dalam banyak ciri, maka diduga mirip juga dalam ciri lain.
+- Sebab-akibat: dari pola kejadian ke dugaan penyebab (sebab → akibat, akibat → sebab, atau akibat → akibat).
 - Tren: membaca naik-turun data untuk memperkirakan nilai berikutnya.
 
-Langkah mengerjakan:
-- Baca pola data: naik terus, turun terus, naik lalu turun, atau berulang.
-- Pilih simpulan yang paling didukung data dan tidak berlebihan.
-- Buang opsi yang memakai alasan di luar data.
+Ciri opsi yang benar:
+- Didukung langsung oleh data atau fakta di soal.
+- Memakai kata yang tidak berlebihan: "cenderung", "kemungkinan", "sebagian besar".
+- Tidak menambahkan alasan atau informasi baru di luar soal.
 
-Contoh:
-- Data 4 bulan: 300, 280, 260, 240. Simpulan paling mungkin: bulan berikutnya cenderung turun lagi.
+Ciri opsi yang salah:
+- Angka atau kepastian mutlak ("tepat 300", "pasti naik").
+- Memakai alasan di luar data ("karena ada buku baru", "karena petugas malas").
+- Generalisasi terlalu luas ("semua kota", "selalu").
+
+Contoh soal 1 (tren):
+- Data peminjam 4 bulan: 300, 280, 260, 240.
+- Simpulan paling mungkin: bulan berikutnya jumlah peminjam cenderung turun lagi.
 - Opsi "tepat 220" terlalu pasti; opsi "naik karena ada promo" memakai alasan yang tidak ada di data.
 
-Tips: Kata seperti "kemungkinan", "cenderung", dan "paling mungkin" biasanya lebih tepat daripada angka atau kepastian mutlak.
+Contoh soal 2 (generalisasi):
+- Lima kantor cabang yang memakai sistem antrean daring mengalami penurunan keluhan pelanggan.
+- Simpulan paling mungkin: sistem antrean daring cenderung mengurangi keluhan pelanggan.
+- Opsi "sistem antrean daring pasti menghilangkan semua keluhan" berlebihan.
+
+Contoh soal 3 (sebab-akibat):
+- Setelah lampu jalan dipasang, angka kecelakaan malam hari di jalan itu menurun.
+- Simpulan paling mungkin: penerangan jalan berperan menurunkan kecelakaan malam hari.
+
+Contoh soal 4 (pola musiman):
+- Penjualan per triwulan: tinggi, rendah, tinggi, rendah.
+- Simpulan paling mungkin: triwulan berikutnya penjualan cenderung tinggi.
+
+Tips: Kata seperti "kemungkinan", "cenderung", dan "paling mungkin" biasanya lebih tepat daripada angka pasti atau kepastian mutlak.
+
+Jebakan: Opsi yang terdengar masuk akal di dunia nyata tetapi tidak didukung data di soal tetap salah.

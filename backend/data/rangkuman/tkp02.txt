@@ -1,20 +1,42 @@
 Apa yang dinilai:
-- Kemauan dan kemampuan memanfaatkan teknologi informasi untuk bekerja lebih efektif dan aman.
+- Kemauan belajar dan memanfaatkan teknologi informasi untuk bekerja lebih efektif.
+- Kesadaran menjaga keamanan data dan etika di dunia digital.
 
-Ciri jawaban bernilai tinggi:
-- Antusias mempelajari aplikasi atau sistem baru, lalu mau mengajari rekan kerja.
-- Memakai teknologi untuk mempercepat dan merapikan layanan.
-- Menjaga keamanan data: tidak membagikan kata sandi, waspada tautan phishing, dan melindungi data pribadi warga.
-- Menyaring informasi: mengecek sumber resmi sebelum membagikan, dan tidak ikut menyebarkan hoaks.
-- Beretika di media sosial dan tetap menjaga nama baik instansi.
-
-Dasar hukum yang perlu diketahui:
-- UU tentang Informasi dan Transaksi Elektronik (UU ITE).
+Dasar hukum dan kebijakan:
+- UU No. 11 Tahun 2008 tentang Informasi dan Transaksi Elektronik (UU ITE), beserta perubahannya.
 - UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi.
+- Perpres No. 95 Tahun 2018 tentang Sistem Pemerintahan Berbasis Elektronik (SPBE).
 
-Ciri jawaban bernilai rendah:
-- Menolak teknologi baru dan tetap memakai cara lama.
-- Menyerahkan pekerjaan teknis sepenuhnya kepada orang lain.
-- Memakai perangkat atau data kantor untuk kepentingan pribadi.
+Keamanan digital yang perlu dipahami:
+- Kata sandi kuat dan berbeda untuk tiap akun; aktifkan verifikasi dua langkah.
+- Jangan membagikan kata sandi atau kode OTP kepada siapa pun, termasuk yang mengaku petugas.
+- Ciri phishing: tautan aneh, pengirim tidak resmi, mendesak, meminta data pribadi.
+- Hindari memakai wifi publik untuk data sensitif; cadangkan (backup) data penting.
+
+Menyaring informasi (anti-hoaks):
+- Cek sumber: situs resmi atau media terpercaya.
+- Cek tanggal dan konteks: berita lama sering diedarkan ulang.
+- Gunakan situs cek fakta sebelum membagikan.
+
+Tangga skor:
+- 5: antusias mempelajari teknologi baru, memakainya untuk meningkatkan layanan, dan membantu rekan.
+- 4: mau mempelajari sesuai panduan dan bertanya jika kesulitan.
+- 3: menunggu pelatihan resmi sebelum mau memakai.
+- 2: meminta orang lain mengerjakan bagian yang memakai teknologi.
+- 1: menolak dan tetap memakai cara lama.
+
+Contoh soal:
+- Kantor menerapkan aplikasi persuratan elektronik baru yang belum pernah Anda pakai. Sikap Anda ...
+A. Mempelajari panduan, mencobanya, lalu membantu rekan yang kesulitan (skor 5)
+B. Mempelajari sesuai panduan dan bertanya kepada admin jika ada kendala (skor 4)
+C. Menunggu pelatihan resmi dari kantor sebelum memakainya (skor 3)
+D. Meminta rekan yang sudah paham untuk mengerjakan surat Anda (skor 2)
+E. Tetap memakai surat manual karena lebih terbiasa (skor 1)
+
+Kata kunci skor tinggi:
+- Mempelajari, mencoba, berbagi ilmu, efisien, aman, memverifikasi sumber.
+
+Kata kunci skor rendah:
+- Menolak, malas belajar, membagikan tanpa memeriksa, meminjamkan akun, memakai fasilitas kantor untuk urusan pribadi.
 
 Tips: Pilih opsi yang menggabungkan "mau belajar" dengan "tetap aman dan sesuai aturan".

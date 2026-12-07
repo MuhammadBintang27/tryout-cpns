@@ -1,15 +1,25 @@
 Apa yang diuji:
-- Melengkapi matriks berisi simbol-simbol abstrak (bintang, bulan, petir, awan, dan lainnya) yang muncul, hilang, atau berganti warna.
+- Melengkapi matriks berisi simbol abstrak (bintang, bulan, petir, awan, gelombang, dan lainnya) yang muncul, hilang, berpindah, atau berganti warna.
 
 Pola yang sering muncul:
-- Setiap simbol muncul dengan jumlah tertentu per baris atau kolom.
-- Simbol berganti versi: hitam ↔ putih, atau versi terisi ↔ versi garis.
-- Simbol berpindah posisi (sudut kiri atas, kanan bawah, dan seterusnya) secara teratur.
-- Gabungan dua kotak menghasilkan kotak ketiga; simbol yang sama saling meniadakan.
+- Kuota: setiap simbol muncul dengan jumlah tertentu di setiap baris atau kolom (misalnya tiap simbol tepat dua kali per baris).
+- Ganti versi: simbol berganti antara hitam dan putih (terisi dan garis), dan setiap versi muncul dengan jumlah tertentu.
+- Pindah posisi: simbol bergeser sudut secara teratur (kiri atas, kanan atas, kanan bawah, kiri bawah).
+- Gabungan: kotak 1 + kotak 2 = kotak 3, simbol yang sama saling meniadakan atau bergabung.
+
+Metode tabel cacah:
+- Buat tabel: baris = simbol, kolom = kotak.
+- Isi jumlah dan versi (hitam atau putih) setiap simbol di setiap kotak pada baris 1 dan 2.
+- Temukan aturan jumlahnya, lalu tentukan simbol apa yang masih "kurang" di baris 3.
+
+Contoh:
+- Baris 1 dan 2 masing-masing memuat bulan, bintang, dan petir tepat dua kali, satu versi hitam dan satu versi putih.
+- Di baris 3, dua kotak pertama sudah memuat bulan hitam, bulan putih, bintang putih, dan petir hitam.
+- Maka kotak ketiga harus memuat bintang hitam dan petir putih.
 
 Langkah mengerjakan:
-- Buat daftar simbol yang ada di setiap baris beserta warnanya.
-- Cari simbol yang "kurang" di baris terakhir dibanding baris lain.
-- Cocokkan jumlah dan warna simbol dengan opsi.
+- Kerjakan satu simbol per satu waktu.
+- Catat jumlah DAN warnanya; banyak opsi hanya berbeda di warna.
+- Gunakan opsi untuk mengeliminasi: coret opsi yang memuat simbol yang sudah "habis kuotanya".
 
-Tips: Kerjakan satu simbol per satu waktu, misalnya "bulan muncul di mana saja dan warnanya apa". Pola satu simbol biasanya cukup untuk mengeliminasi 2–3 opsi.
+Tips: Pola satu simbol biasanya cukup untuk mengeliminasi 2–3 opsi. Sisanya dibedakan dengan memeriksa warna simbol kedua.

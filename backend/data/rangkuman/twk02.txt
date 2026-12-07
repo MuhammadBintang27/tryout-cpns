@@ -1,23 +1,50 @@
+Pengertian:
+- Bela negara (UU 23/2019 Pasal 1 angka 11) adalah tekad, sikap, dan perilaku serta tindakan warga negara, baik secara perseorangan maupun kolektif, dalam menjaga kedaulatan negara, keutuhan wilayah, dan keselamatan bangsa dan negara yang dijiwai oleh kecintaannya kepada NKRI yang berdasarkan Pancasila dan UUD 1945 dalam menjamin kelangsungan hidup bangsa Indonesia dan negara dari berbagai ancaman.
+- Hari Bela Negara: 19 Desember, mengenang berdirinya Pemerintahan Darurat Republik Indonesia (PDRI) tahun 1948 di Sumatra Barat.
+
 Dasar hukum:
 - UUD 1945 Pasal 27 ayat (3): setiap warga negara berhak dan wajib ikut serta dalam upaya pembelaan negara.
-- UUD 1945 Pasal 30 ayat (1): hak dan kewajiban ikut serta dalam usaha pertahanan dan keamanan negara.
-- UUD 1945 Pasal 30 ayat (2): pertahanan dan keamanan dilaksanakan melalui sistem pertahanan dan keamanan rakyat semesta (Sishankamrata), dengan TNI dan Polri sebagai kekuatan utama dan rakyat sebagai kekuatan pendukung.
+- UUD 1945 Pasal 30 ayat (1): tiap-tiap warga negara berhak dan wajib ikut serta dalam usaha pertahanan dan keamanan negara.
+- UUD 1945 Pasal 30 ayat (2): usaha pertahanan dan keamanan negara dilaksanakan melalui sistem pertahanan dan keamanan rakyat semesta (Sishankamrata) oleh TNI dan Polri sebagai kekuatan utama, dan rakyat sebagai kekuatan pendukung.
 - UU No. 3 Tahun 2002 tentang Pertahanan Negara.
-- UU No. 23 Tahun 2019 tentang Pengelolaan Sumber Daya Nasional untuk Pertahanan Negara.
+- UU No. 23 Tahun 2019 tentang Pengelolaan Sumber Daya Nasional untuk Pertahanan Negara (PSDN).
 
-Lima nilai dasar bela negara (UU 23/2019):
-- Cinta tanah air.
-- Sadar berbangsa dan bernegara.
-- Setia pada Pancasila sebagai ideologi negara.
-- Rela berkorban untuk bangsa dan negara.
-- Kemampuan awal bela negara.
+Lima nilai dasar bela negara (UU 23/2019 Pasal 7 ayat 3):
+- Cinta tanah air: mengenal dan mencintai wilayah nasional, menjaga lingkungan, bangga memakai produk dalam negeri.
+- Sadar berbangsa dan bernegara: menghargai perbedaan, menjaga persatuan, aktif dalam kegiatan masyarakat, menggunakan hak pilih.
+- Setia pada Pancasila sebagai ideologi negara: mengamalkan Pancasila, menolak ideologi yang bertentangan.
+- Rela berkorban untuk bangsa dan negara: mendahulukan kepentingan umum, rela menyumbangkan tenaga, waktu, dan pikiran.
+- Kemampuan awal bela negara: menjaga kesehatan jasmani dan rohani, disiplin, ulet, punya keterampilan dan kecerdasan.
+
+Bentuk keikutsertaan warga negara (UU 3/2002 Pasal 9 ayat 2):
+- Pendidikan kewarganegaraan.
+- Pelatihan dasar kemiliteran secara wajib.
+- Pengabdian sebagai prajurit TNI secara sukarela atau secara wajib.
+- Pengabdian sesuai dengan profesi.
+
+Komponen pertahanan negara (UU 23/2019; Komponen Cadangan di Pasal 28 ayat 1):
+- Komponen Utama: TNI.
+- Komponen Cadangan: warga negara, sumber daya alam, sumber daya buatan, serta sarana dan prasarana nasional yang disiapkan untuk memperkuat Komponen Utama.
+- Komponen Pendukung: sumber daya nasional yang dapat meningkatkan kekuatan dan kemampuan Komponen Utama dan Komponen Cadangan.
 
 Bentuk ancaman:
-- Militer: agresi, pelanggaran wilayah, pemberontakan bersenjata, terorisme bersenjata.
-- Nonmiliter: ideologi, politik, ekonomi, sosial budaya, teknologi informasi, keselamatan umum (misalnya narkoba, hoaks, pandemi).
-- Hibrida: gabungan ancaman militer dan nonmiliter.
+- Jenis ancaman menurut UU 23/2019 Pasal 4 ayat (2): militer, nonmiliter, dan hibrida.
+- Wujudnya (Pasal 4 ayat 3): agresi, terorisme, komunisme, separatisme, pemberontakan bersenjata, bencana alam, kerusakan lingkungan, pelanggaran wilayah perbatasan, perompakan dan pencurian sumber daya alam, wabah penyakit, peredaran dan penyalahgunaan narkoba, serangan siber, serangan nuklir, serangan biologi, dan serangan kimia.
+- Militer: agresi, pelanggaran wilayah, pemberontakan bersenjata, sabotase, spionase, terorisme bersenjata, ancaman keamanan laut dan udara.
+- Nonmiliter: ideologi (radikalisme, separatisme), politik, ekonomi, sosial budaya (narkoba, konflik SARA), teknologi informasi (hoaks, serangan siber), keselamatan umum (bencana, pandemi).
+- Hibrida: gabungan ancaman militer dan nonmiliter, misalnya perang informasi yang disertai gerakan bersenjata.
 
-Bela negara sehari-hari:
-- Bela negara tidak selalu angkat senjata: belajar dan bekerja sungguh-sungguh, taat hukum, membayar pajak, menjaga lingkungan, memakai produk dalam negeri, dan menangkal hoaks termasuk di dalamnya.
+Wujud bela negara sehari-hari sesuai peran:
+- Pelajar dan mahasiswa: belajar sungguh-sungguh, menolak tawuran dan narkoba, berprestasi.
+- ASN: bekerja profesional, melayani masyarakat dengan baik, menolak korupsi.
+- Masyarakat: taat hukum dan pajak, ikut ronda atau siskamling, menjaga kebersihan lingkungan, tidak menyebarkan hoaks.
+- Di dunia digital: menyaring informasi, melaporkan konten provokatif, mempromosikan budaya Indonesia.
 
-Tips: Pilih tindakan nyata dan konstruktif yang sesuai peran tokoh dalam soal, bukan sekadar slogan.
+Contoh soal:
+- Soal: Sebagai pegawai, Anda melihat rekan kantor membagikan berita yang belum jelas sumbernya tentang konflik antarsuku di grup percakapan. Sikap yang paling mencerminkan bela negara adalah ...
+- Pilih opsi yang mengingatkan rekan secara baik, mengecek kebenaran ke sumber resmi, dan mencegah penyebaran lebih lanjut.
+- Opsi "membiarkan karena bukan urusan Anda" atau "ikut membagikan supaya orang waspada" bernilai rendah.
+
+Tips: Pilih tindakan nyata, konstruktif, dan sesuai peran tokoh dalam soal. Bela negara bukan hanya mengangkat senjata.
+
+Jebakan: Opsi yang berlebihan (misalnya langsung main hakim sendiri) atau yang hanya slogan tanpa tindakan bukan jawaban terbaik.

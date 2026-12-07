@@ -2,16 +2,29 @@ Apa yang diuji:
 - Melengkapi matriks gambar 3 × 3 berdasarkan pola baris dan kolom.
 
 Pola yang sering muncul:
-- Setiap baris dan kolom berisi set gambar yang sama dengan urutan berbeda (seperti sudoku).
-- Penjumlahan: gambar kolom 1 + kolom 2 = kolom 3 (digabung atau ditumpuk).
-- Pengurangan atau XOR: elemen yang sama di dua gambar hilang, yang berbeda tetap.
-- Perubahan bertahap: jumlah, ukuran, atau rotasi berubah tetap dari kiri ke kanan.
+- Set yang sama (seperti sudoku): setiap baris dan kolom berisi tiga bentuk yang sama dengan urutan berbeda.
+- Penjumlahan (tumpuk): gambar kolom 1 + kolom 2 = kolom 3.
+- Pengurangan atau XOR: elemen yang muncul di kedua gambar hilang, yang hanya ada di salah satu tetap muncul.
+- Perubahan bertahap: jumlah, ukuran, rotasi, atau arsiran berubah tetap dari kiri ke kanan.
+- Atribut terpisah: bentuk mengikuti pola baris, sedangkan warna mengikuti pola kolom.
+
+Contoh 1 (set yang sama):
+- Baris 1: segitiga, persegi, lingkaran. Baris 2: persegi, lingkaran, segitiga. Baris 3: lingkaran, segitiga, ?
+- Bentuk yang belum ada di baris 3 adalah persegi. Ukurannya mengikuti gambar lain (sama besar).
+
+Contoh 2 (XOR):
+- Kotak 1: garis tegak + garis mendatar. Kotak 2: garis tegak + garis miring.
+- Garis tegak ada di keduanya, jadi hilang. Kotak 3: garis mendatar + garis miring.
+
+Contoh 3 (bertahap):
+- Kolom 1 berisi 1 titik, kolom 2 berisi 2 titik, kolom 3 berisi 3 titik. Baris 1 putih, baris 2 abu-abu, baris 3 hitam.
+- Kotak kosong di baris 3 kolom 3: 3 titik hitam.
 
 Langkah mengerjakan:
-- Cek pola pada baris 1 dan 2 dulu, lalu terapkan ke baris 3.
-- Kalau baris tidak berpola, cek kolom, lalu diagonal.
-- Perhatikan juga ukuran dan warna, bukan hanya bentuk.
+- Cek pola baris 1 dan 2, lalu terapkan ke baris 3.
+- Jika baris tidak berpola, cek kolom, lalu diagonal.
+- Periksa semua atribut: bentuk, jumlah, ukuran, warna, posisi, arah.
 
 Tips: Pada pola "set yang sama", cukup cari gambar yang belum muncul di baris dan kolom tanda tanya.
 
-Jebakan: Opsi yang bentuknya benar tetapi ukuran atau warnanya berbeda biasanya dipasang sebagai pengecoh.
+Jebakan: Opsi yang bentuknya benar tetapi ukuran, warna, atau arahnya berbeda biasanya dipasang sebagai pengecoh.

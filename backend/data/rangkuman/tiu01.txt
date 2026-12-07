@@ -1,27 +1,58 @@
-Bentuk penarikan kesimpulan:
+Apa yang diuji:
+- Menarik kesimpulan yang PASTI benar dari dua atau lebih premis.
+- Menentukan ingkaran (negasi) dan pernyataan yang setara (ekuivalen).
+
+Pola implikasi (jika ... maka ...):
 - Modus ponens: Jika p maka q; p terjadi → q terjadi.
 - Modus tollens: Jika p maka q; q tidak terjadi → p tidak terjadi.
-- Silogisme: Jika p maka q; jika q maka r → jika p maka r.
-- Disjungsi: p atau q; bukan p → q.
+- Silogisme hipotetis: Jika p maka q; jika q maka r → jika p maka r.
+- Silogisme disjungtif: p atau q; bukan p → q.
 
-Kuantor (semua dan sebagian):
+Pola kuantor (semua, sebagian, tidak ada):
 - Semua A adalah B; semua B adalah C → semua A adalah C.
+- Semua A adalah B; X adalah A → X adalah B.
 - Sebagian A adalah B; semua B adalah C → sebagian A adalah C.
 - Semua A adalah B; sebagian C bukan B → sebagian C bukan A.
 - Semua A adalah B; tidak ada B yang C → tidak ada A yang C.
+- Tidak ada A yang B; sebagian C adalah A → sebagian C bukan B.
 
-Rumus penting:
-- Kontraposisi: (p → q) setara dengan (bukan q → bukan p).
-- Ingkaran "semua A adalah B" = "ada/sebagian A yang bukan B".
+Rumus setara (ekuivalensi):
+- Kontraposisi: (jika p maka q) setara dengan (jika bukan q maka bukan p).
+- (jika p maka q) setara dengan (bukan p atau q).
+- Konvers (jika q maka p) dan invers (jika bukan p maka bukan q) TIDAK setara dengan pernyataan awal.
+
+Rumus ingkaran (negasi):
+- Ingkaran "semua A adalah B" = "ada (beberapa) A yang bukan B".
+- Ingkaran "ada/beberapa A adalah B" = "semua A bukan B" atau "tidak ada A yang B".
 - Ingkaran (p dan q) = bukan p atau bukan q.
 - Ingkaran (p atau q) = bukan p dan bukan q.
 - Ingkaran (jika p maka q) = p dan bukan q.
 
-Contoh:
-- Premis 1: Semua pegawai yang disiplin mendapat bonus.
-- Premis 2: Rina tidak mendapat bonus.
-- Kesimpulan (modus tollens): Rina bukan pegawai yang disiplin.
+Contoh soal 1 (modus tollens):
+- Premis 1: Jika hujan turun, jalan menjadi licin.
+- Premis 2: Jalan tidak licin.
+- Kesimpulan: Hujan tidak turun.
+
+Contoh soal 2 (kuantor sebagian):
+- Premis 1: Semua ASN wajib mengikuti apel pagi.
+- Premis 2: Sebagian pegawai kantor X adalah ASN.
+- Kesimpulan: Sebagian pegawai kantor X wajib mengikuti apel pagi.
+
+Contoh soal 3 (silogisme berantai dan kontraposisi):
+- Premis 1: Jika rajin belajar, Andi lulus ujian.
+- Premis 2: Jika lulus ujian, Andi diterima bekerja.
+- Kesimpulan: Jika rajin belajar, Andi diterima bekerja.
+- Bentuk setaranya: Jika Andi tidak diterima bekerja, ia tidak rajin belajar.
+
+Contoh soal 4 (ingkaran):
+- Pernyataan: Semua peserta lulus ujian dan mendapat sertifikat.
+- Ingkaran: Ada peserta yang tidak lulus ujian atau tidak mendapat sertifikat.
+
+Contoh soal 5 (tidak dapat disimpulkan):
+- Premis 1: Semua dokter memakai jas putih.
+- Premis 2: Budi memakai jas putih.
+- Kesimpulan: tidak dapat disimpulkan bahwa Budi dokter (kesalahan "membenarkan akibat").
 
 Jebakan: "Jika p maka q; q terjadi" TIDAK bisa disimpulkan p. "Jika p maka q; bukan p" juga TIDAK bisa disimpulkan bukan q. Dua premis "sebagian" atau dua premis negatif tidak menghasilkan kesimpulan pasti.
 
-Tips: Ubah kalimat ke simbol (p, q, A, B), lalu cocokkan dengan pola di atas. Jika tidak ada pola yang cocok, jawabannya biasanya "tidak dapat disimpulkan".
+Tips: Ubah kalimat ke simbol (p, q, A, B), lalu cocokkan dengan pola di atas. Jika tidak ada pola yang cocok, jawabannya biasanya "tidak dapat disimpulkan". Gambar diagram lingkaran (Venn) membantu untuk soal kuantor.

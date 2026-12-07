@@ -1,20 +1,44 @@
-Penilaian TKP:
-- Setiap opsi bernilai 1–5; tidak ada jawaban yang nilainya 0.
-- Nilai 5 biasanya diberikan pada sikap yang proaktif, solutif, sesuai aturan, dan mengutamakan kepentingan publik.
+Cara penilaian TKP:
+- Setiap opsi bernilai 1 sampai 5; tidak ada opsi bernilai 0, jadi semua soal sebaiknya dijawab.
+- Passing grade TKP 166 dari 225 (45 soal), artinya rata-rata skor per soal harus sekitar 3,7.
+- Skor 5 diberikan pada sikap yang paling ideal untuk seorang ASN: proaktif, solutif, sesuai aturan, dan mengutamakan kepentingan publik.
 
-Dasar pelayanan publik:
+Dasar hukum pelayanan publik:
 - UU No. 25 Tahun 2009 tentang Pelayanan Publik.
-- Asas: kepentingan umum, kepastian hukum, kesamaan hak, keprofesionalan, partisipatif, tidak diskriminatif, keterbukaan, akuntabilitas, perlakuan khusus bagi kelompok rentan, ketepatan waktu, serta kecepatan, kemudahan, dan keterjangkauan.
+- Pengaduan masyarakat secara nasional dapat disampaikan lewat SP4N-LAPOR!.
+- Penyelenggara wajib memiliki standar pelayanan dan maklumat pelayanan (janji layanan yang diumumkan).
 
-Ciri jawaban bernilai tinggi:
-- Melayani dengan ramah dan sigap, meski sedang sibuk atau menghadapi warga yang marah.
-- Memberi solusi atau mengarahkan ke pihak yang tepat, bukan sekadar menolak.
-- Tetap mengikuti prosedur dan tidak menerima imbalan.
-- Mendahulukan kelompok rentan (lansia, disabilitas, ibu hamil) sesuai aturan.
+Asas pelayanan publik (UU 25/2009):
+- Kepentingan umum, kepastian hukum, kesamaan hak, keseimbangan hak dan kewajiban.
+- Keprofesionalan, partisipatif, persamaan perlakuan (tidak diskriminatif), keterbukaan, akuntabilitas.
+- Fasilitas dan perlakuan khusus bagi kelompok rentan, ketepatan waktu, serta kecepatan, kemudahan, dan keterjangkauan.
 
-Ciri jawaban bernilai rendah:
-- Menunda, melempar tanggung jawab, atau mengabaikan keluhan.
-- Membalas dengan emosi.
-- Melanggar prosedur demi mempercepat layanan atau karena kenal dengan pemohon.
+Pelayanan prima:
+- Sikap (attitude): ramah, sopan, sabar, tidak membeda-bedakan.
+- Perhatian (attention): mendengarkan kebutuhan dan keluhan dengan sungguh-sungguh.
+- Tindakan (action): sigap menyelesaikan masalah sesuai prosedur.
+
+Tangga skor (dari tertinggi ke terendah):
+- 5: melayani dengan sigap dan memberi solusi tuntas sesuai aturan, bahkan melampaui harapan.
+- 4: melayani dengan baik sesuai prosedur, tetapi kurang proaktif.
+- 3: melayani seadanya atau menunda dengan alasan yang wajar.
+- 2: melempar ke orang lain atau hanya memberi informasi minimal.
+- 1: menolak, mengabaikan, membalas dengan emosi, atau melanggar aturan.
+
+Contoh soal:
+- Menjelang jam tutup layanan, seorang lansia datang dengan berkas yang kurang lengkap. Sikap Anda ...
+A. Meminta beliau datang lagi besok karena layanan sudah hampir tutup (skor 2)
+B. Melayani, menjelaskan kekurangan berkas, dan membantu mencari solusi yang diizinkan prosedur agar beliau tidak perlu bolak-balik (skor 5)
+C. Menerima berkas apa adanya tanpa memeriksa supaya cepat selesai (skor 1)
+D. Menjelaskan kekurangan berkas dengan ramah dan memberi daftar tertulis persyaratannya (skor 4)
+E. Menyerahkan beliau kepada rekan yang masih bertugas (skor 3)
+
+Kata kunci skor tinggi:
+- Segera, membantu, menjelaskan dengan ramah, mencari solusi, sesuai prosedur, mendahulukan kelompok rentan.
+
+Kata kunci skor rendah:
+- Menolak, menunda tanpa alasan, membiarkan, menyerahkan ke orang lain, menerima imbalan, melanggar prosedur karena kenal.
 
 Tips: Bila ragu, pilih opsi yang menyelesaikan masalah warga hari itu juga dengan cara yang tetap sesuai aturan.
+
+Jebakan: Opsi yang "cepat" tetapi melanggar prosedur (misalnya meloloskan berkas tidak lengkap) justru bernilai rendah.

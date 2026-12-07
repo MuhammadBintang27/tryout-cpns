@@ -1,20 +1,41 @@
 Apa yang diuji:
-- Harga bertingkat atau grosir, promo, dan memilih cara beli termurah.
+- Harga bertingkat (grosir), promo, diskon, dan ongkos kirim.
+- Memilih cara beli atau toko yang paling murah.
 
 Langkah mengerjakan:
 - Hitung biaya jika membeli pas sesuai kebutuhan.
 - Hitung biaya jika membeli sampai batas harga grosir terdekat (meski melebihi kebutuhan).
+- Masukkan semua biaya tambahan (ongkos kirim, biaya admin) dan potongan (diskon, gratis).
 - Bandingkan, lalu pilih yang termurah.
 
-Contoh:
-- Butuh 9 buku. Harga kurang dari 10 buku Rp6.000/buku; 10 buku atau lebih Rp5.000/buku.
-- Beli 9: 9 × 6.000 = Rp54.000.
-- Beli 10: 10 × 5.000 = Rp50.000 → lebih hemat Rp4.000.
-
 Rumus penting:
+- Harga setelah diskon d% = (100 − d)% × harga awal.
+- Diskon bertingkat 20% + 10%: 0,8 × 0,9 = 0,72 → total diskon 28%, bukan 30%.
 - Promo "beli n gratis 1": setiap n + 1 barang cukup membayar n.
-- Diskon bertingkat 20% + 10% = 0,8 × 0,9 = 0,72 → total diskon 28%, bukan 30%.
 
-Tips: Selalu cek batas harga di atas kebutuhan. Membeli sedikit lebih banyak sering justru lebih murah.
+Contoh soal 1 (harga grosir lebih murah):
+- Butuh 9 buku. Kurang dari 10 buku Rp6.000/buku; 10 buku atau lebih Rp5.000/buku.
+9 × 6.000 = 54.000
+10 × 5.000 = 50.000
+- Membeli 10 buku lebih hemat Rp4.000.
 
-Jebakan: Pastikan syarat harga grosir dibaca teliti: "lebih dari 10" berarti minimal 11, sedangkan "10 atau lebih" berarti minimal 10.
+Contoh soal 2 (beli lebih tidak selalu murah):
+- Beras: 1–10 kg Rp12.000/kg; 11–20 kg Rp11.000/kg; lebih dari 20 kg Rp10.000/kg. Butuh 19 kg.
+19 × 11.000 = 209.000
+21 × 10.000 = 210.000
+- Membeli pas 19 kg lebih murah Rp1.000.
+
+Contoh soal 3 (promo beli 3 gratis 1):
+- Harga Rp8.000/botol, promo beli 3 gratis 1. Butuh 6 botol.
+- 1 paket promo (4 botol, bayar 3) = Rp24.000, ditambah 2 botol = Rp16.000. Total Rp40.000.
+- 2 paket promo (8 botol) = Rp48.000, lebih mahal.
+
+Contoh soal 4 (membandingkan toko):
+- Toko A: Rp50.000 diskon 20%, gratis ongkir. Toko B: Rp45.000 diskon 10%, ongkir Rp2.000.
+A = 0,8 × 50.000 = 40.000
+B = 0,9 × 45.000 + 2.000 = 42.500
+- Toko A lebih murah Rp2.500.
+
+Tips: Selalu cek batas harga di atas kebutuhan, lalu bandingkan. Kadang membeli lebih banyak lebih murah, kadang tidak.
+
+Jebakan: Baca syarat dengan teliti. "Lebih dari 10" berarti minimal 11, sedangkan "10 atau lebih" berarti minimal 10. Diskon bertingkat tidak boleh dijumlahkan langsung.

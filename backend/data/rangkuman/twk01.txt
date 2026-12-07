@@ -1,19 +1,64 @@
 Apa yang diuji:
-- Kedudukan dan fungsi bahasa Indonesia.
-- Pemahaman bacaan: ide pokok, simpulan, makna kata, dan kalimat efektif.
+- Kedudukan, fungsi, dan dasar hukum bahasa Indonesia.
+- Ejaan dan kata baku (EYD Edisi V).
+- Kalimat efektif.
+- Pemahaman bacaan: ide pokok, gagasan utama, simpulan, tujuan penulis, makna kata, dan jenis paragraf.
 
-Kedudukan bahasa Indonesia:
-- Bahasa nasional sejak Sumpah Pemuda, 28 Oktober 1928 (butir ketiga: menjunjung bahasa persatuan, bahasa Indonesia).
-- Bahasa negara menurut UUD 1945 Pasal 36, diatur lebih lanjut dalam UU No. 24 Tahun 2009.
-- Fungsi sebagai bahasa nasional: lambang kebanggaan dan identitas nasional, alat pemersatu, alat komunikasi antardaerah dan antarbudaya.
-- Fungsi sebagai bahasa negara: bahasa resmi kenegaraan, pengantar pendidikan, komunikasi tingkat nasional, serta pengembangan ilmu dan teknologi.
+Kedudukan dan dasar hukum:
+- Bahasa nasional: sejak Sumpah Pemuda, 28 Oktober 1928 (butir ketiga: "menjunjung bahasa persatuan, bahasa Indonesia").
+- Bahasa negara: UUD 1945 Pasal 36 ("Bahasa Negara ialah Bahasa Indonesia").
+- UU No. 24 Tahun 2009 tentang Bendera, Bahasa, dan Lambang Negara, serta Lagu Kebangsaan.
+- Kongres Bahasa Indonesia I diadakan di Solo, 25–27 Juni 1938.
+- Oktober diperingati sebagai Bulan Bahasa dan Sastra.
 
-Membaca paragraf:
-- Ide pokok = gagasan yang dijelaskan oleh seluruh kalimat lain. Biasanya ada di kalimat pertama (deduktif) atau terakhir (induktif).
-- Kata penanda kesimpulan: "jadi", "oleh karena itu", "dengan demikian", "karena itu".
-- Simpulan harus mencakup seluruh isi paragraf, bukan hanya satu detail.
-- Kalimat efektif: hemat kata, tidak rancu, tidak memakai kata bermakna jamak dua kali (misalnya "para guru-guru"), dan subjek tidak didahului kata depan.
+Fungsi bahasa Indonesia:
+- Sebagai bahasa nasional (UU 24/2009 Pasal 25 ayat 2): jati diri bangsa, kebanggaan nasional, sarana pemersatu berbagai suku bangsa, serta sarana komunikasi antardaerah dan antarbudaya daerah.
+- Sebagai bahasa resmi negara (UU 24/2009 Pasal 25 ayat 3): bahasa resmi kenegaraan, pengantar pendidikan, komunikasi tingkat nasional, pengembangan kebudayaan nasional, transaksi dan dokumentasi niaga, serta sarana pengembangan dan pemanfaatan ilmu pengetahuan, teknologi, seni, dan bahasa media massa.
+
+Kata baku yang sering keluar:
+- Baku: praktik, risiko, kualitas, analisis, jadwal, sistem, apotek, nasihat, izin, objek, hakikat, efektif, kategori, cendekiawan, ijazah, karier, sekadar, silakan, napas, zaman.
+- Tidak baku: praktek, resiko, kwalitas, analisa, jadual, sistim, apotik, nasehat, ijin, obyek, hakekat, efektip, katagori, cendikiawan, ijasah, karir, sekedar, silahkan, nafas, jaman.
+
+Ejaan (EYD Edisi V):
+- Huruf kapital: awal kalimat, nama orang, nama geografi (Sungai Musi), nama instansi, nama hari dan bulan, judul buku (kecuali kata tugas seperti "dan", "di", "untuk" yang tidak di awal).
+- Kata depan "di" dan "ke" dipisah jika menunjuk tempat (di rumah, ke pasar). Awalan "di-" disambung jika kata kerja pasif (ditulis, dibaca).
+- "Pun" dipisah (jika pun, apa pun), kecuali yang sudah padu: adapun, meskipun, walaupun, sekalipun (berarti meskipun), bagaimanapun, kendatipun.
+- Gabungan kata yang mendapat awalan dan akhiran sekaligus ditulis serangkai: menyebarluaskan, pertanggungjawaban. Hanya awalan atau akhiran saja ditulis terpisah: bertanggung jawab, tanda tangani.
+- Unsur terikat ditulis serangkai: antarnegara, pascasarjana, nonformal, subbagian, multiguna. Diberi tanda hubung jika diikuti huruf kapital: non-Indonesia, non-ASEAN, pro-Barat.
+
+Ciri kalimat efektif:
+- Kesepadanan: punya subjek dan predikat yang jelas; subjek tidak didahului kata depan seperti "bagi", "di", "dalam", "kepada" ("Bagi semua peserta harap hadir" salah → "Semua peserta harap hadir").
+- Keparalelan: bentuk kata dalam rincian sejajar ("pengecatan, pemasangan, dan perbaikan", bukan "pengecatan, memasang, dan diperbaiki").
+- Kehematan: tidak ada kata berlebih ("naik ke atas", "para hadirin", "sangat indah sekali", "agar supaya", "demi untuk" semuanya tidak hemat).
+- Kecermatan: tidak bermakna ganda ("mahasiswa perguruan tinggi yang terkenal" — yang terkenal mahasiswanya atau kampusnya?).
+- Kelogisan: masuk akal ("Waktu dan tempat kami persilakan" tidak logis).
+- Kepaduan: tidak ada kata yang menyela antara predikat dan objek ("Kami mendengar tentang berita itu" → "Kami mendengar berita itu").
+
+Jenis paragraf berdasarkan letak gagasan utama:
+- Deduktif: gagasan utama di awal, lalu penjelasan.
+- Induktif: penjelasan dulu, gagasan utama di akhir (sering diawali "jadi", "dengan demikian").
+- Campuran: gagasan utama di awal dan ditegaskan lagi di akhir.
+- Ineratif: gagasan utama di tengah paragraf.
+
+Jenis paragraf berdasarkan tujuan:
+- Narasi: menceritakan peristiwa berurutan waktu.
+- Deskripsi: menggambarkan objek seolah pembaca melihat atau merasakan sendiri.
+- Eksposisi: menjelaskan atau menginformasikan, sering dengan data atau langkah.
+- Argumentasi: berisi pendapat yang didukung bukti dan alasan, diakhiri simpulan.
+- Persuasi: membujuk pembaca melakukan sesuatu (ajakan).
+
+Contoh soal ide pokok:
+- Paragraf: "Banyak sungai di kota tercemar limbah rumah tangga. Sampah plastik menyumbat saluran air. Akibatnya, banjir datang setiap musim hujan. Kesadaran warga mengelola sampah menjadi kunci mencegah banjir."
+- Kalimat 1–3 adalah sebab-akibat yang menjelaskan, kalimat 4 adalah gagasan yang dijelaskan.
+- Jawaban: Kesadaran warga mengelola sampah menjadi kunci pencegahan banjir (paragraf induktif).
+
+Langkah menjawab soal bacaan:
+- Baca pertanyaannya dulu, baru teksnya, supaya tahu informasi apa yang dicari.
+- Ide pokok: cari kalimat yang paling umum dan dijelaskan kalimat lain.
+- Simpulan: harus mencakup seluruh isi, tidak menambah informasi baru.
+- Makna kata: ganti kata di teks dengan setiap opsi, lalu pilih yang maknanya tetap sama dalam konteks kalimat itu.
+- Tujuan penulis: lihat jenis paragrafnya (menginformasikan, meyakinkan, mengajak, atau menceritakan).
 
 Tips: Untuk ide pokok, pilih opsi yang paling umum tapi tetap sesuai isi. Opsi yang hanya menyebut satu contoh atau detail biasanya salah.
 
-Jebakan: Opsi yang benar secara fakta tetapi tidak dibahas di paragraf bukan jawaban.
+Jebakan: Opsi yang benar secara fakta umum tetapi tidak dibahas di paragraf bukan jawaban. Jawaban harus berasal dari teks.

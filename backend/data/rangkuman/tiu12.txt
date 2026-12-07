@@ -1,22 +1,50 @@
 Apa yang diuji:
-- Menemukan hubungan antara dua kata, lalu mencari pasangan dengan hubungan yang sama.
+- Analogi: menemukan hubungan dua kata, lalu mencari pasangan dengan hubungan yang sama.
+- Sinonim (persamaan kata) dan antonim (lawan kata).
 
-Jenis hubungan:
+Jenis hubungan analogi:
 - Sinonim: pandai : cerdas.
 - Antonim: terang : gelap.
-- Fungsi atau alat: kompas : navigasi (kompas digunakan untuk bernavigasi).
-- Bagian dan keseluruhan: roda : mobil.
-- Bahan dan hasil: kapas : benang.
-- Pelaku dan pekerjaan: hakim : mengadili.
-- Sebab dan akibat: hujan : banjir.
-- Tingkatan: desa : kecamatan.
-- Tempat: dokter : rumah sakit.
+- Alat dan fungsi: pena : menulis, gunting : memotong.
+- Alat dan pemakai: kuas : pelukis, stetoskop : dokter.
+- Bagian dan keseluruhan: roda : mobil, bab : buku.
+- Bahan dan hasil: kapas : benang, tepung : roti.
+- Pelaku dan pekerjaan: hakim : mengadili, nelayan : melaut.
+- Pelaku dan tempat kerja: dokter : rumah sakit, guru : sekolah.
+- Sebab dan akibat: hujan : banjir, rajin : pandai.
+- Tingkatan atau urutan: detik : menit, desa : kecamatan.
+- Kebutuhan dan pemenuh: haus : air, lapar : makanan.
+- Jenis dan golongan: mawar : bunga, kucing : mamalia.
+- Ukuran dan satuan: suhu : derajat, panjang : meter.
+
+Contoh soal 1:
+- PENA : MENULIS = GUNTING : ...
+- Kalimat penghubung: "pena digunakan untuk menulis" → "gunting digunakan untuk memotong".
+
+Contoh soal 2:
+- DETIK : MENIT = MENIT : ...
+- Hubungan tingkatan: 60 detik = 1 menit → 60 menit = 1 jam. Jawaban: JAM.
+
+Contoh soal 3 (urutan dibalik):
+- HAUS : AIR = ... : ...
+- Pilihan "makanan : lapar" salah urutan; yang benar "lapar : makanan".
+
+Sinonim yang sering keluar:
+- Absurd = mustahil; adaptasi = penyesuaian; ambigu = bermakna ganda; deviasi = penyimpangan.
+- Eksplisit = tersurat; implisit = tersirat; fiktif = khayalan; konklusi = simpulan.
+- Kontradiksi = pertentangan; mutakhir = terbaru; prematur = sebelum waktunya; relevan = berkaitan.
+- Signifikan = berarti; valid = sahih; kendala = hambatan; nirlaba = tidak mencari laba.
+
+Antonim yang sering keluar:
+- Eksplisit >< implisit; ofensif >< defensif; prolog >< epilog; mayor >< minor.
+- Konkret >< abstrak; statis >< dinamis; optimis >< pesimis; eksklusif >< inklusif.
+- Sinonim >< antonim; makro >< mikro; ekspor >< impor; amatir >< profesional.
 
 Langkah mengerjakan:
-- Buat kalimat penghubung yang spesifik, misalnya "A digunakan untuk B".
+- Buat kalimat penghubung yang spesifik, misalnya "A digunakan untuk B" atau "A adalah bahan pembuat B".
 - Uji kalimat yang sama ke setiap opsi.
-- Kalau lebih dari satu opsi cocok, buat kalimatnya lebih spesifik.
+- Jika lebih dari satu opsi cocok, buat kalimatnya lebih spesifik.
 
-Ingat: Urutan harus sama. Kalau soalnya "alat : fungsi", opsinya juga harus "alat : fungsi", bukan dibalik.
+Ingat: Urutan harus sama. Jika soal "alat : fungsi", opsinya juga harus "alat : fungsi", bukan dibalik.
 
-Tips: Untuk soal yang meminta melengkapi (A : B = C : ...), pilih kata yang hubungannya paling dekat dan paling spesifik dengan C.
+Tips: Untuk soal melengkapi (A : B = C : ...), pilih kata yang hubungannya paling dekat dan paling spesifik dengan C.

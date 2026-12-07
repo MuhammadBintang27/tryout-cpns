@@ -1,16 +1,51 @@
 Apa yang diuji:
-- Mencari pasangan perkalian, pembagian, atau pecahan yang nilainya sama tanpa menghitung panjang.
+- Mencari pasangan bentuk hitung yang nilainya sama (perkalian, pembagian, persen, pecahan, pangkat) dengan cepat, tanpa menghitung panjang.
 
 Rumus penting:
 - a × b = (a × k) × (b ÷ k): satu faktor dikali k, faktor lain dibagi k, hasilnya tetap.
-- a ÷ b = (a × k) ÷ (b × k).
+- a ÷ b = (a × k) ÷ (b × k): pembilang dan penyebut dikali bilangan yang sama.
+- a² − b² = (a + b) × (a − b).
+- (aᵐ)ⁿ = aᵐˣⁿ, misalnya 4⁵ = (2²)⁵ = 2¹⁰.
+
+Hafalan persen ↔ pecahan:
 - 12,5% = 1/8; 25% = 1/4; 37,5% = 3/8; 50% = 1/2; 62,5% = 5/8; 75% = 3/4; 87,5% = 7/8.
-- 0,2 = 1/5; 0,4 = 2/5; 33,3% ≈ 1/3; 16,7% ≈ 1/6.
+- 20% = 1/5; 40% = 2/5; 60% = 3/5; 80% = 4/5.
+- 33⅓% = 1/3; 66⅔% = 2/3; 16⅔% = 1/6; 83⅓% = 5/6.
 
-Contoh:
-- 36 × 25 dan 18 × 50: 18 = 36 ÷ 2 dan 50 = 25 × 2, jadi nilainya sama (900).
-- 48 × 15 dan 24 × 32: 24 = 48 ÷ 2, tetapi 32 bukan 15 × 2 (30), jadi tidak sama.
+Hafalan kuadrat dan pangkat tiga:
+- 11² = 121, 12² = 144, 13² = 169, 14² = 196, 15² = 225, 16² = 256, 17² = 289, 18² = 324, 19² = 361, 20² = 400.
+- 21² = 441, 22² = 484, 23² = 529, 24² = 576, 25² = 625.
+- 2³ = 8, 3³ = 27, 4³ = 64, 5³ = 125, 6³ = 216, 7³ = 343, 8³ = 512, 9³ = 729, 10³ = 1.000.
+- 2¹⁰ = 1.024.
 
-Tips: Bandingkan faktor yang mirip dulu (48 dengan 24). Hitung berapa kali lipatnya, lalu cek apakah faktor lainnya berubah dengan kebalikan yang sama.
+Ciri habis dibagi:
+- 2: angka terakhir genap. 5: angka terakhir 0 atau 5. 10: angka terakhir 0.
+- 3: jumlah angkanya habis dibagi 3. 9: jumlah angkanya habis dibagi 9.
+- 4: dua angka terakhir habis dibagi 4. 8: tiga angka terakhir habis dibagi 8.
+- 6: habis dibagi 2 dan 3.
 
-Tips: Cek cepat dengan angka satuan. Kalau angka satuan hasil kedua perkalian berbeda, pasti tidak sama.
+Contoh soal 1 (perkalian):
+- Apakah 45 × 28 sama dengan 15 × 84?
+- 15 = 45 ÷ 3 dan 84 = 28 × 3. Satu dibagi 3, satu dikali 3, jadi nilainya sama (1.260).
+
+Contoh soal 2 (perkalian tidak sama):
+- Apakah 72 × 25 sama dengan 36 × 48?
+- 36 = 72 ÷ 2, maka pasangan seharusnya 25 × 2 = 50. Karena 48 ≠ 50, nilainya tidak sama.
+
+Contoh soal 3 (persen dan pecahan):
+37,5% × 64 = 3/8 × 64 = 24
+60% × 40 = 24
+- Jadi kedua bentuk bernilai sama.
+
+Contoh soal 4 (desimal):
+4,8 ÷ 0,06 = 480 ÷ 6 = 80
+- Geser koma pembilang dan penyebut sebanyak tempat yang sama, lalu bagi biasa.
+
+Contoh soal 5 (pangkat):
+4⁵ = (2²)⁵ = 2¹⁰ = 1.024
+8³ = 512
+- Jadi 4⁵ sama dengan 2¹⁰, tetapi tidak sama dengan 8³.
+
+Tips: Bandingkan faktor yang mirip dulu (45 dengan 15). Hitung berapa kali lipatnya, lalu cek apakah faktor lainnya berubah dengan kebalikan yang sama.
+
+Tips: Cek cepat dengan angka satuan. 45 × 28 berakhiran 0 (5 × 8 = 40), 15 × 84 juga berakhiran 0 (5 × 4 = 20). Kalau angka satuannya berbeda, pasti tidak sama.

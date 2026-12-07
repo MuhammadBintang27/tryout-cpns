@@ -1,22 +1,40 @@
 Jenis soal:
-- Urutan atau jadwal (hari, antrean, peringkat).
+- Urutan atau peringkat (tinggi badan, nilai, antrean, hari).
 - Posisi duduk berjajar atau melingkar.
-- Pasangan atau pengelompokan (siapa dengan siapa, siapa memegang apa).
+- Tabel silang: siapa bekerja di mana, siapa memegang apa.
+- Pemilihan anggota dengan syarat (jika X dipilih maka Y dipilih).
 
 Langkah mengerjakan:
-- Buat tabel atau garis kosong sesuai jumlah posisi.
-- Isi dulu informasi yang pasti, misalnya "C pada hari Jumat".
-- Lanjut ke informasi berantai yang menempel pada info pasti, misalnya "D sehari sebelum C".
-- Informasi "lebih awal" atau "di antara" dipakai terakhir untuk menyaring kemungkinan.
-- Kalau masih ada beberapa kemungkinan, tulis semuanya lalu uji dengan opsi jawaban.
+- Buat tabel, garis, atau lingkaran kosong sesuai jumlah posisi.
+- Isi dulu informasi yang pasti (misalnya "C pada hari Jumat").
+- Lanjutkan dengan informasi berantai yang menempel pada info pasti ("D sehari sebelum C").
+- Informasi "lebih awal", "tidak bersebelahan", atau "di antara" dipakai terakhir untuk menyaring kemungkinan.
+- Jika masih ada beberapa kemungkinan, tulis semuanya lalu uji opsi satu per satu.
 
-Contoh:
-- Empat orang P, Q, R, S antre. S paling depan. Q tepat di belakang S. R tidak paling belakang.
-- Urutan: S, Q, lalu R (karena R tidak paling belakang), terakhir P.
-- Jadi yang paling belakang adalah P.
+Contoh soal 1 (urutan):
+- Lima orang diukur tinggi badannya. A lebih tinggi dari B. C lebih rendah dari B. D paling tinggi. E lebih tinggi dari A.
+- Dari D paling tinggi dan E > A > B > C, urutannya: D, E, A, B, C.
+- Yang tertinggi ketiga adalah A.
 
-Ingat: "Tepat sebelum/sesudah" berarti bersebelahan. "Sebelum/sesudah" saja berarti boleh berjarak.
+Contoh soal 2 (posisi dan "pasti vs mungkin"):
+- P, Q, R, S, T duduk di kursi 1–5 berjajar. P di kursi 1. Q tepat di kiri R (nomor Q satu lebih kecil). S tidak duduk di sebelah P. T tidak di kursi 5.
+- Kemungkinan 1: P, Q, R, T, S.
+- Kemungkinan 2: P, T, Q, R, S.
+- Kemungkinan 3: P, T, S, Q, R.
+- Pasti benar: Q tidak pernah duduk di kursi 5 (benar di ketiga kemungkinan).
+- Mungkin benar tetapi tidak pasti: S di kursi 5 (salah pada kemungkinan 3).
 
-Tips: Pada posisi melingkar, tetapkan satu orang di satu titik dulu sebagai patokan, lalu tentukan kanan dan kiri dari sudut pandang orang yang menghadap ke pusat lingkaran.
+Contoh soal 3 (tabel silang):
+- Ani, Beni, dan Citra masing-masing bertugas di bagian Keuangan, Umum, atau Humas. Ani tidak di Keuangan. Beni di Humas.
+- Sisa bagian untuk Ani dan Citra: Keuangan dan Umum. Karena Ani tidak di Keuangan, Ani di Umum dan Citra di Keuangan.
 
-Jebakan: Pertanyaan "yang PASTI benar" berbeda dengan "yang MUNGKIN benar". Untuk "pasti", opsinya harus benar di semua kemungkinan susunan.
+Contoh soal 4 (pemilihan dengan syarat):
+- Dari K, L, M, N, O dipilih tepat 3 orang. Jika K dipilih, L juga dipilih. M dan N tidak boleh dipilih bersama. O pasti dipilih.
+- Jika K dipilih: K, L, dan O sudah 3 orang. Jadi timnya K, L, O.
+- Jika K tidak dipilih: O ditambah dua dari L, M, N (tanpa M dan N bersama) → O, L, M atau O, L, N.
+
+Ingat: "Tepat sebelum/sesudah" berarti bersebelahan. "Sebelum/sesudah" saja berarti boleh berjarak. "Di antara A dan B" berarti posisinya di sela keduanya, belum tentu tepat di tengah.
+
+Tips: Pada posisi melingkar, tetapkan satu orang di satu titik sebagai patokan. Kanan dan kiri ditentukan dari sudut pandang orang yang menghadap ke pusat lingkaran. Untuk duduk berjajar, cek apakah soal menyebut arah hadap.
+
+Jebakan: Pertanyaan "yang PASTI benar" berbeda dengan "yang MUNGKIN benar". Untuk "pasti", opsinya harus benar di semua kemungkinan susunan. Untuk "tidak mungkin", opsinya harus salah di semua kemungkinan.

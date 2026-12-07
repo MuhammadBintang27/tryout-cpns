@@ -1,17 +1,32 @@
 Apa yang dinilai:
-- Kemampuan membangun, menjaga, dan memanfaatkan relasi kerja untuk kepentingan organisasi.
+- Kemampuan membangun, memelihara, dan memanfaatkan relasi kerja untuk mencapai tujuan organisasi.
 
-Ciri jawaban bernilai tinggi:
-- Berinisiatif berkenalan dan menjalin komunikasi dengan rekan, unit lain, atau mitra.
-- Terbuka berbagi informasi dan sumber daya.
-- Berkolaborasi lintas unit untuk menyelesaikan masalah bersama.
-- Menjaga hubungan baik jangka panjang, termasuk setelah proyek selesai.
-- Memanfaatkan jaringan untuk tujuan organisasi, bukan kepentingan pribadi.
+Aspek jejaring kerja:
+- Membangun relasi: berinisiatif berkenalan dan berkomunikasi dengan rekan, unit lain, atau mitra.
+- Memelihara relasi: menjaga hubungan baik jangka panjang, termasuk setelah kerja sama selesai.
+- Kolaborasi: bekerja sama lintas unit atau instansi untuk menyelesaikan masalah bersama.
+- Komunikasi efektif: jelas, terbuka, menghargai pendapat, dan mendengarkan.
+- Sinergi: memanfaatkan kekuatan masing-masing pihak agar hasilnya saling menguntungkan.
 
-Ciri jawaban bernilai rendah:
-- Menunggu didekati orang lain.
-- Hanya mau bekerja dengan orang yang dikenal.
-- Menyimpan informasi untuk diri sendiri.
-- Memakai relasi untuk jalan pintas yang melanggar aturan.
+Tangga skor:
+- 5: proaktif menjalin dan menjaga hubungan, membuka kolaborasi yang saling menguntungkan.
+- 4: menjalin kerja sama sesuai prosedur formal.
+- 3: memanfaatkan relasi yang sudah ada tanpa membangun yang baru.
+- 2: menyerahkan urusan relasi kepada orang lain.
+- 1: pasif menunggu atau menutup diri.
+
+Contoh soal:
+- Anda baru dipindahkan ke unit yang membutuhkan data rutin dari instansi lain. Sikap Anda ...
+A. Menghubungi pihak instansi tersebut, memperkenalkan diri, dan membangun komunikasi yang baik untuk kerja sama rutin (skor 5)
+B. Meminta data melalui surat resmi sesuai prosedur (skor 4)
+C. Meminta bantuan rekan lama yang mengenal pegawai di instansi tersebut (skor 3)
+D. Meminta atasan yang menghubungi instansi tersebut (skor 2)
+E. Menunggu data dikirim dengan sendirinya (skor 1)
+
+Kata kunci skor tinggi:
+- Berinisiatif, berkenalan, berdiskusi, berbagi informasi, kolaborasi, saling menguntungkan.
+
+Kata kunci skor rendah:
+- Menunggu, menutup diri, hanya dengan orang yang dikenal, menyimpan informasi, relasi untuk jalan pintas.
 
 Tips: Pilih opsi yang aktif dan saling menguntungkan, seperti "mengajak berdiskusi" atau "menawarkan bantuan", bukan yang pasif atau hanya menguntungkan satu pihak.

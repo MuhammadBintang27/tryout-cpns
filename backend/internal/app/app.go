@@ -159,7 +159,9 @@ func (s *server) detailMateri(c *fiber.Ctx) error {
 		}
 	}
 	rangkuman, _ := os.ReadFile(filepath.Join(s.cfg.DataDir, "rangkuman", id+".txt")) // belum ada = kosong
-	return ok(c, fiber.Map{"id": m.ID, "judul": m.Judul, "kategori": k, "soal": m.Soal, "rangkuman": string(rangkuman)})
+	// checkout git di Windows bisa mengubah akhir baris jadi CRLF; frontend memecah paragraf per "\n\n"
+	teks := strings.ReplaceAll(string(rangkuman), "\r\n", "\n")
+	return ok(c, fiber.Map{"id": m.ID, "judul": m.Judul, "kategori": k, "soal": m.Soal, "rangkuman": teks})
 }
 
 func (s *server) nilaiTryout(c *fiber.Ctx) error {

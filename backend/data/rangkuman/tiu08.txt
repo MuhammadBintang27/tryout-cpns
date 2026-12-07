@@ -4,11 +4,27 @@ Apa yang diuji:
 Ciri pembeda yang sering dipakai:
 - Rotasi vs pencerminan: gambar lain hasil diputar, satu gambar hasil dicerminkan (tidak bisa didapat dengan memutar).
 - Jumlah: sisi, sudut, garis, titik potong, atau elemen berwarna berbeda sendiri.
+- Ganjil-genap: semua gambar punya jumlah sisi genap, satu ganjil.
 - Arah: panah atau ujung elemen menunjuk arah yang tidak sesuai pola.
 - Posisi relatif: urutan elemen searah jarum jam berbeda sendiri.
+- Simetri: semua simetris, satu tidak (atau sebaliknya).
+- Bangun ruang: semua bisa dibentuk dari jaring-jaring yang sama, satu tidak.
+
+Contoh 1 (cermin):
+- Lima huruf F dalam berbagai posisi. Empat di antaranya hasil diputar, satu tampak seperti F terbalik (cermin).
+- Gambar yang berbeda adalah F cermin, karena tidak bisa didapat hanya dengan memutar.
+
+Contoh 2 (jumlah):
+- Empat bangun punya jumlah sisi genap (persegi, segi enam, segi delapan, persegi panjang), satu segi lima.
+- Yang berbeda adalah segi lima.
+
+Contoh 3 (posisi relatif):
+- Lingkaran hitam, segitiga, dan kotak tersusun melingkar. Pada empat gambar urutannya searah jarum jam: lingkaran → segitiga → kotak. Pada satu gambar urutannya terbalik.
+- Gambar dengan urutan terbalik adalah hasil cermin, jadi itulah yang berbeda.
 
 Langkah mengerjakan:
-- Hitung dulu hal yang mudah dihitung, seperti jumlah sisi dan elemen.
-- Kalau semua sama, cek rotasi atau cermin dengan memperhatikan satu ciri yang asimetris.
+- Hitung dulu hal yang mudah dihitung: sisi, garis, titik, elemen hitam.
+- Jika jumlahnya sama semua, cek arah dan posisi relatif.
+- Untuk rotasi atau cermin, pilih satu ciri yang tidak simetris (misalnya titik di salah satu ujung) dan ikuti posisinya.
 
-Tips: Untuk membedakan rotasi dan cermin, lihat urutan tiga ciri searah jarum jam. Diputar urutannya tetap; dicerminkan urutannya terbalik.
+Tips: Untuk membedakan rotasi dan cermin, lihat urutan tiga ciri searah jarum jam. Jika diputar, urutannya tetap; jika dicerminkan, urutannya terbalik.

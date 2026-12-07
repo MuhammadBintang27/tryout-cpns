@@ -6,21 +6,46 @@ Arti opsi jawaban:
 - E: (1) dan (2) bersama-sama pun tidak cukup.
 
 Langkah mengerjakan:
-- Uji pernyataan (1) sendirian, lalu (2) sendirian.
-- Kalau keduanya tidak cukup, baru uji gabungan.
-- Tidak perlu menghitung sampai angka akhir; cukup pastikan jawabannya bisa ditentukan dengan tepat satu nilai.
+- Uji pernyataan (1) sendirian, lalu (2) sendirian. Jangan bawa informasi (1) saat menguji (2).
+- Jika keduanya tidak cukup, baru uji gabungan.
+- Tidak perlu menghitung sampai angka akhir; cukup pastikan jawabannya bisa ditentukan dengan tepat SATU nilai.
 
 Rumus penting:
 - Untung = harga jual − harga beli; persen untung = untung ÷ harga beli × 100%.
+- Harga jual dengan untung u% = (100 + u)% × harga beli. Rugi r% = (100 − r)% × harga beli.
 - Harga setelah diskon d% = (100 − d)% × harga label.
-- Dua variabel tidak diketahui butuh dua persamaan yang berbeda.
+- Bunga tunggal = modal × persen bunga per tahun × lama (tahun).
+- Jarak = kecepatan × waktu.
+- Jumlah data = rata-rata × banyak data.
 - Keliling persegi panjang = 2 × (p + l); luas = p × l.
+- Dua variabel yang tidak diketahui butuh dua persamaan yang berbeda (tidak saling kelipatan).
 
-Contoh:
-- Pertanyaan: berapa umur Andi sekarang?
-- (1) Umur Andi dua kali umur Budi. (2) Jumlah umur mereka 36 tahun.
-- (1) saja tidak cukup, (2) saja tidak cukup, gabungan: 2B + B = 36 → B = 12, Andi = 24. Jawaban C.
+Contoh soal 1 (jawaban C):
+- Berapa umur Andi sekarang? (1) Umur Andi dua kali umur Budi. (2) Jumlah umur mereka 36 tahun.
+- (1) saja: satu persamaan dua variabel, tidak cukup. (2) saja: juga tidak cukup.
+- Gabungan: 2B + B = 36 → B = 12, Andi = 24. Jawaban C.
 
-Jebakan: Dua pernyataan yang sebenarnya sama (misalnya x + y = 10 dan 2x + 2y = 20) tidak menambah informasi.
+Contoh soal 2 (jawaban A):
+- Berapa harga beli sebuah barang? (1) Barang dijual Rp120.000 dengan untung 20%. (2) Untungnya Rp20.000.
+- (1): harga beli = 120.000 ÷ 1,2 = Rp100.000 → cukup.
+- (2): untung saja tanpa harga jual, tidak cukup. Jawaban A.
 
-Ingat: Untuk pertanyaan ya/tidak, jawaban yang pasti "tidak" juga berarti datanya cukup.
+Contoh soal 3 (jawaban C):
+- Berapa luas persegi panjang? (1) Kelilingnya 30 cm. (2) Panjangnya dua kali lebar.
+- Gabungan: 2 × (2l + l) = 30 → l = 5 cm, p = 10 cm, luas = 50 cm². Jawaban C.
+
+Contoh soal 4 (jawaban D):
+- Berapa nilai x? (1) 3x + 5 = 20. (2) x² = 25 dan x positif.
+- (1): x = 5 → cukup. (2): x = 5 → cukup. Jawaban D.
+
+Contoh soal 5 (jawaban E):
+- Berapa harga sebatang pensil? (1) 2 pensil dan 1 buku harganya Rp10.000. (2) 4 pensil dan 2 buku harganya Rp20.000.
+- Pernyataan (2) hanya kelipatan dua dari (1), jadi tetap satu persamaan dua variabel. Jawaban E.
+
+Contoh soal 6 (pertanyaan ya/tidak):
+- Apakah x > 10? (1) x > 12. (2) x > 8.
+- (1): pasti ya → cukup. (2): x bisa 9 (tidak) atau 11 (ya) → tidak cukup. Jawaban A.
+
+Jebakan: Dua pernyataan yang sebenarnya sama atau kelipatan (misalnya x + y = 10 dan 2x + 2y = 20) tidak menambah informasi.
+
+Ingat: Untuk pertanyaan ya/tidak, jawaban yang pasti "tidak" juga berarti datanya cukup. Yang tidak cukup adalah jika bisa "ya" dan bisa "tidak".

@@ -1,19 +1,52 @@
-Inti integritas:
-- Kesesuaian antara ucapan, tindakan, dan nilai/aturan, termasuk saat tidak ada yang mengawasi.
-- Ciri: jujur, konsisten, bertanggung jawab, berani menolak hal yang salah, dan tidak menyalahgunakan wewenang.
+Pengertian integritas:
+- Konsistensi antara ucapan, tindakan, dan nilai atau aturan, termasuk ketika tidak ada yang mengawasi.
+- Orang berintegritas: jujur, konsisten, bertanggung jawab, berani menolak hal yang salah, dan tidak menyalahgunakan wewenang.
 
 Sembilan nilai antikorupsi (KPK):
-- Jujur, peduli, mandiri, disiplin, tanggung jawab.
-- Kerja keras, sederhana, berani, adil.
+- Inti: jujur, disiplin, tanggung jawab.
+- Etos kerja: kerja keras, sederhana, mandiri.
+- Sikap: adil, berani, peduli.
 
-Nilai dasar ASN (BerAKHLAK):
-- Berorientasi pelayanan, Akuntabel, Kompeten, Harmonis, Loyal, Adaptif, Kolaboratif.
+Nilai dasar ASN "BerAKHLAK":
+- Berorientasi pelayanan: memahami dan memenuhi kebutuhan masyarakat dengan ramah, cekatan, solutif.
+- Akuntabel: jujur, bertanggung jawab, cermat, disiplin, tidak menyalahgunakan wewenang.
+- Kompeten: terus belajar dan mengembangkan kemampuan.
+- Harmonis: menghargai perbedaan, suka menolong, membangun lingkungan kerja yang kondusif.
+- Loyal: setia pada Pancasila, UUD 1945, NKRI, dan pemerintahan yang sah; menjaga nama baik instansi dan rahasia jabatan.
+- Adaptif: cepat menyesuaikan diri, kreatif, proaktif menghadapi perubahan.
+- Kolaboratif: mau bekerja sama dan terbuka terhadap kontribusi orang lain.
 
-Gratifikasi dan konflik kepentingan:
-- Gratifikasi = pemberian dalam arti luas (uang, barang, diskon, tiket, fasilitas) yang berhubungan dengan jabatan.
-- Gratifikasi yang terkait jabatan wajib dilaporkan ke KPK paling lambat 30 hari kerja sejak diterima.
-- Konflik kepentingan: ketika kepentingan pribadi, keluarga, atau teman dapat memengaruhi keputusan jabatan. Sikap yang benar adalah menyatakan dan menghindarinya.
+Tujuh kelompok tindak pidana korupsi (UU 31/1999 jo. UU 20/2001):
+- Merugikan keuangan negara.
+- Suap-menyuap.
+- Penggelapan dalam jabatan.
+- Pemerasan.
+- Perbuatan curang.
+- Benturan kepentingan dalam pengadaan.
+- Gratifikasi.
 
-Tips: Jawaban terbaik biasanya menolak dengan sopan dan melapor atau menyelesaikan sesuai prosedur resmi, bukan sekadar menolak lalu diam.
+Gratifikasi:
+- Pemberian dalam arti luas: uang, barang, rabat atau diskon, komisi, pinjaman tanpa bunga, tiket perjalanan, fasilitas penginapan, pengobatan cuma-cuma, dan fasilitas lainnya.
+- Gratifikasi kepada pegawai negeri dianggap suap apabila berhubungan dengan jabatan dan berlawanan dengan kewajiban atau tugasnya (UU 20/2001 Pasal 12B).
+- Wajib dilaporkan ke KPK paling lambat 30 hari kerja sejak diterima (Pasal 12C). Jika dilaporkan, penerima tidak dipidana.
 
-Jebakan: Opsi "menerima lalu disumbangkan" atau "menerima karena tidak meminta" tetap salah.
+Penyebab korupsi:
+- Teori GONE: Greed (keserakahan), Opportunity (kesempatan), Need (kebutuhan), Exposure (pengungkapan atau hukuman yang rendah).
+- Fraud triangle: Pressure (tekanan), Opportunity (kesempatan), Rationalization (pembenaran).
+
+Konflik kepentingan:
+- Keadaan ketika kepentingan pribadi, keluarga, atau kelompok dapat memengaruhi objektivitas keputusan jabatan.
+- Contoh: menilai tender yang diikuti perusahaan saudara, menerima titipan nilai dari kenalan.
+- Sikap yang benar: menyatakan adanya konflik kepentingan kepada atasan dan mengundurkan diri dari proses keputusan tersebut.
+
+Whistleblowing:
+- Melaporkan pelanggaran melalui saluran resmi (Whistleblowing System instansi atau KPK).
+- Pelapor dilindungi; laporan disertai bukti dan tidak disebarkan ke media sosial.
+
+Contoh soal:
+- Soal: Setelah urusan izinnya selesai, seorang warga datang membawa parsel sebagai "ucapan terima kasih" kepada Anda. Sikap yang tepat adalah ...
+- Jawaban terbaik: menolak dengan sopan sambil menjelaskan aturan. Jika terlanjur diterima, laporkan ke KPK atau UPG (Unit Pengendalian Gratifikasi) instansi dalam 30 hari kerja.
+
+Tips: Jawaban terbaik biasanya menolak dengan sopan dan menyelesaikan sesuai prosedur resmi, bukan sekadar menolak lalu diam.
+
+Jebakan: Opsi "menerima lalu disumbangkan", "menerima karena tidak meminta", atau "menerima karena urusan sudah selesai" tetap salah.

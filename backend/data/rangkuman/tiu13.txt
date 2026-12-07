@@ -1,20 +1,53 @@
 Apa yang diuji:
-- Operasi campuran pecahan, desimal, dan persen.
+- Operasi campuran pecahan, desimal, dan persen, termasuk pecahan campuran dan pecahan bertingkat.
 
 Urutan operasi:
 - Kurung dulu, lalu pangkat atau akar, lalu kali dan bagi dari kiri, terakhir tambah dan kurang dari kiri.
 
 Rumus penting:
 - Pecahan campuran ke biasa: 2 1/3 = (2 × 3 + 1)/3 = 7/3.
-- Membagi pecahan = mengali dengan kebalikannya: a/b ÷ c/d = a/b × d/c.
-- 0,5 = 1/2; 0,25 = 1/4; 0,75 = 3/4; 0,2 = 1/5; 0,125 = 1/8.
+- Menjumlahkan pecahan: samakan penyebut dengan KPK.
+- Membagi pecahan = mengalikan dengan kebalikannya: a/b ÷ c/d = a/b × d/c.
+- Membandingkan a/b dan c/d: bandingkan a × d dengan b × c (perkalian silang).
+- Persen dari persen: 25% dari 40% dari 300 = 0,25 × 0,4 × 300.
 
-Contoh:
-- (2/5 ÷ 0,2) + (1/4 × 0,8)
+Hafalan desimal ↔ pecahan:
+- 0,5 = 1/2; 0,25 = 1/4; 0,75 = 3/4; 0,2 = 1/5; 0,125 = 1/8; 0,375 = 3/8; 0,625 = 5/8.
+- 0,333... = 1/3; 0,1666... = 1/6; 0,111... = 1/9.
+
+Contoh soal 1:
+(2/5 ÷ 0,2) + (1/4 × 0,8)
 2/5 ÷ 1/5 = 2
 1/4 × 4/5 = 1/5
 2 + 1/5 = 2 1/5
 
-Tips: Ubah semua desimal ke pecahan dulu, baru dihitung. Sederhanakan sebelum mengalikan supaya angkanya kecil.
+Contoh soal 2 (pecahan campuran):
+1 1/2 + 2 2/3 − 1 5/6
+3/2 + 8/3 − 11/6 = 9/6 + 16/6 − 11/6 = 14/6
+14/6 = 7/3 = 2 1/3
 
-Jebakan: Hati-hati dengan tanda kurang di depan kurung. Semua isi kurung ikut berubah tanda.
+Contoh soal 3 (desimal dan persen):
+0,125 × 64 + 37,5% × 16
+1/8 × 64 + 3/8 × 16 = 8 + 6 = 14
+
+Contoh soal 4:
+(3/4 − 0,5) ÷ 1/8
+(3/4 − 2/4) × 8 = 1/4 × 8 = 2
+
+Contoh soal 5 (persen bertingkat):
+25% × 40% × 300 = 0,25 × 0,4 × 300 = 30
+
+Contoh soal 6 (pecahan bertingkat):
+1 ÷ (1 + 1 ÷ (1 + 1/2))
+1 + 1/2 = 3/2, lalu 1 ÷ 3/2 = 2/3
+1 + 2/3 = 5/3, lalu 1 ÷ 5/3 = 3/5
+- Kerjakan dari bagian paling dalam.
+
+Contoh soal 7 (mengurutkan pecahan):
+- Urutkan 3/5, 5/8, 7/12 dari yang terkecil.
+- Ubah ke desimal: 0,6; 0,625; 0,583.
+- Urutan: 7/12, 3/5, 5/8.
+
+Tips: Ubah semua desimal ke pecahan dulu, baru dihitung. Sederhanakan (coret) sebelum mengalikan supaya angkanya kecil.
+
+Jebakan: Hati-hati dengan tanda kurang di depan kurung; semua isi kurung ikut berubah tanda. Pecahan campuran 2 1/3 artinya 2 + 1/3, bukan 2 × 1/3.

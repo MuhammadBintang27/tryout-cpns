@@ -1,22 +1,47 @@
 Apa yang diuji:
-- Menghitung tiga kuantitas (P, Q, R) lalu menentukan hubungan besar-kecilnya.
+- Menghitung beberapa kuantitas (biasanya P, Q, R) lalu menentukan hubungan besar-kecilnya.
 
 Langkah mengerjakan:
 - Hitung P, Q, dan R satu per satu sampai angka akhir.
-- Urutkan, lalu cocokkan dengan opsi.
-- Perhatikan tanda: <, >, dan = harus semuanya benar dalam satu opsi.
+- Urutkan dari terkecil ke terbesar.
+- Cocokkan dengan opsi: semua tanda (<, >, =) dalam satu opsi harus benar.
 
 Rumus penting:
-- a% × b = a/100 × b; 25% × 80 = 20.
-- 0,5 × x = x/2.
-- Kerjakan kurung dulu, lalu kali dan bagi, lalu tambah dan kurang.
+- a% × b = a/100 × b, misalnya 15% × 240 = 36.
+- 0,5 × x = x/2; 0,25 × x = x/4.
+- Pangkat: 2⁵ = 32, 3⁴ = 81, 5³ = 125.
+- Akar kuadrat: √1.296 = 36 karena 36² = 1.296.
+- Rata-rata = jumlah data ÷ banyak data.
+- Urutan operasi: kurung, pangkat atau akar, kali dan bagi, lalu tambah dan kurang.
 
-Contoh:
+Contoh soal 1:
 P = 25% × 80 = 20
 Q = 3² + 2 = 11
 R = 60 ÷ 3 = 20
 - Hubungan: Q < P = R.
 
-Tips: Opsi biasanya hanya berbeda pada satu tanda. Setelah tahu kuantitas mana yang terbesar, langsung eliminasi opsi yang salah.
+Contoh soal 2:
+P = 15% × 240 = 36
+Q = √1.296 = 36
+R = 2⁵ + 5 = 37
+- Hubungan: P = Q < R.
 
-Jebakan: "P > Q > R" berarti P juga lebih besar dari R. Cek semua pasangan, bukan hanya yang bersebelahan.
+Contoh soal 3:
+P = 3/8 × 96 = 36
+Q = 0,45 × 80 = 36
+R = 125 ÷ 4 = 31,25
+- Hubungan: R < P = Q.
+
+Contoh soal 4 (tanpa hitung panjang):
+- P = 7/9, Q = 0,78, R = 78%.
+- 7/9 = 0,777..., sedikit lebih kecil dari 0,78. Q dan R sama-sama 0,78.
+- Hubungan: P < Q = R.
+
+Contoh soal 5 (bentuk aljabar):
+- x > 0. P = x², Q = 2x.
+- Jika x = 1: P = 1, Q = 2 (P < Q). Jika x = 3: P = 9, Q = 6 (P > Q).
+- Hubungan tidak dapat ditentukan, karena bergantung pada nilai x.
+
+Tips: Opsi biasanya hanya berbeda pada satu tanda. Setelah tahu kuantitas terbesar dan terkecil, langsung eliminasi opsi yang salah.
+
+Jebakan: "P > Q > R" berarti P juga lebih besar dari R. Cek semua pasangan, bukan hanya yang bersebelahan. Untuk bentuk aljabar, coba dua nilai yang berbeda sebelum menyimpulkan.

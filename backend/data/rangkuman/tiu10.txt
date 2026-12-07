@@ -1,21 +1,38 @@
 Apa yang diuji:
-- Memperkuat atau memperlemah argumen, menemukan asumsi, dan menarik simpulan dari teks pendek.
+- Memperkuat atau memperlemah argumen.
+- Menemukan asumsi (anggapan tersembunyi).
+- Menarik simpulan yang paling tepat dari teks pendek.
 
 Bagian argumen:
-- Premis: data atau fakta yang diberikan.
-- Kesimpulan: klaim yang ditarik dari premis.
-- Asumsi: anggapan tersembunyi yang menghubungkan premis dan kesimpulan.
+- Premis: data, fakta, atau alasan yang diberikan.
+- Kesimpulan: klaim yang ditarik dari premis (sering diawali "maka", "oleh karena itu", "sehingga").
+- Asumsi: anggapan tersembunyi yang harus benar agar premis bisa menghasilkan kesimpulan.
 
-Memperkuat argumen:
-- Bukti langsung hubungan sebab-akibat, misalnya eksperimen terkontrol dengan kondisi awal setara.
-- Data yang menutup kemungkinan penyebab lain.
+Cara memperkuat argumen:
+- Memberi bukti langsung hubungan sebab-akibat, misalnya eksperimen terkontrol dengan kondisi awal setara.
+- Menutup kemungkinan penyebab lain.
+- Menunjukkan bahwa sampel mewakili.
 
-Memperlemah argumen:
-- Ada penyebab lain yang lebih masuk akal.
-- Hubungan hanya kebetulan (korelasi bukan kausalitas).
-- Sampel kecil atau tidak mewakili.
-- Kesimpulan terlalu luas dibanding datanya.
+Cara memperlemah argumen:
+- Menunjukkan penyebab lain yang lebih masuk akal.
+- Menunjukkan hubungan hanya kebetulan (korelasi bukan kausalitas).
+- Menunjukkan sampel kecil, tidak acak, atau tidak mewakili.
+- Menunjukkan kesimpulan terlalu luas dibanding datanya.
 
-Tips: Tentukan dulu kesimpulan yang diserang atau didukung. Opsi yang benar harus menyentuh hubungan premis ke kesimpulan, bukan sekadar topik yang sama.
+Contoh soal 1 (memperlemah):
+- Argumen: Penjualan es krim naik bersamaan dengan naiknya kasus tenggelam di pantai. Maka es krim menyebabkan orang tenggelam.
+- Paling memperlemah: Keduanya naik pada musim liburan ketika pengunjung pantai jauh lebih banyak (penyebab lain).
 
-Jebakan: Opsi yang membahas hal menarik tetapi di luar inti argumen (harga, tampilan, popularitas) hampir selalu salah.
+Contoh soal 2 (memperkuat dan memperlemah):
+- Argumen: Setelah kota A menerapkan aturan ganjil-genap, tingkat polusi turun 15%. Jadi aturan ganjil-genap menurunkan polusi.
+- Memperkuat: Pada periode yang sama, kota tetangga yang tidak menerapkan aturan tersebut tidak mengalami penurunan polusi.
+- Memperlemah: Pada periode yang sama terjadi musim hujan panjang yang biasanya menurunkan polusi.
+- Asumsi: Pengendara tidak beralih ke kendaraan lain yang polusinya sama atau lebih besar.
+
+Contoh soal 3 (simpulan):
+- Teks: Semua peserta yang lulus seleksi mengikuti pelatihan dasar. Rina tidak mengikuti pelatihan dasar.
+- Simpulan yang tepat: Rina tidak lulus seleksi (modus tollens).
+
+Tips: Tentukan dulu kesimpulan yang diserang atau didukung. Opsi yang benar harus menyentuh hubungan premis ke kesimpulan, bukan sekadar membahas topik yang sama.
+
+Jebakan: Opsi yang membahas hal menarik tetapi di luar inti argumen (harga, tampilan, popularitas, kemudahan mengunduh) hampir selalu salah. Waspadai juga kata mutlak seperti "semua" dan "pasti".

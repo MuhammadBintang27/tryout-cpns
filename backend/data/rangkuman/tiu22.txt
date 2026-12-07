@@ -3,22 +3,63 @@ Rumus umum (rencana = jumlah semua tahap):
 - Rencana = jumlah pekerjaan di setiap tahap yang benar-benar terjadi; tahap berhenti dihitung 0.
 P × H = P₁ × h₁ + P₂ × h₂ + ...
 
-Contoh:
-- 20 pekerja, rencana 25 hari. Sudah bekerja 13 hari, lalu berhenti 2 hari. Berapa tambahan pekerja agar tepat waktu?
+Tipe 1, ingin lebih cepat:
+- 15 pekerja selesai 24 hari. Ingin selesai 12 hari, berapa tambahan pekerja?
+15 × 24 = (15 + x) × 12
+360 = 180 + 12x → x = 15
+- Cara cepat: tambahan = pekerja × selisih hari ÷ hari baru = 15 × 12 ÷ 12 = 15.
+
+Tipe 2, mulai terlambat:
+- 40 pekerja, rencana 22 hari, tetapi baru mulai 2 hari setelah jadwal.
+40 × 22 = 0 × 2 + (40 + x) × 20
+880 = 800 + 20x → x = 4
+- Cara cepat: tambahan = pekerja × hari tertunda ÷ sisa hari = 40 × 2 ÷ 20 = 4.
+
+Tipe 3, berhenti di tengah:
+- 20 pekerja, rencana 25 hari. Bekerja 13 hari, lalu berhenti 2 hari.
 20 × 25 = 20 × 13 + 0 × 2 + (20 + x) × 10
-500 = 260 + 200 + 10x
-x = 4
+500 = 260 + 200 + 10x → x = 4
+- Cara cepat: tambahan = pekerja × hari berhenti ÷ sisa hari kerja = 20 × 2 ÷ 10 = 4.
 
-Cara cepat per tipe:
-- Mau lebih cepat: tambahan = pekerja × selisih hari ÷ hari baru.
-- Berhenti atau mulai telat: tambahan = pekerja × hari berhenti ÷ sisa hari kerja.
-- Pekerja keluar: terlambat = pekerja keluar × sisa hari rencana ÷ pekerja tersisa.
-- Pekerja ditambah: lebih cepat = pekerja tambahan × sisa hari rencana ÷ pekerja baru.
-- Jam kerja berubah: P₁ × J₁ × H₁ = P₂ × J₂ × H₂.
+Tipe 4, pekerja keluar:
+- 40 pekerja, rencana 29 hari. Setelah 23 hari, 16 pekerja keluar.
+40 × 29 = 40 × 23 + 24 × h
+1.160 = 920 + 24h → h = 10
+- Selesai dalam 23 + 10 = 33 hari, terlambat 4 hari.
+- Cara cepat: terlambat = pekerja keluar × sisa hari rencana ÷ pekerja tersisa = 16 × 6 ÷ 24 = 4.
 
-Kerja sama dan keran:
-- Misalkan total pekerjaan = KPK dari semua waktu, supaya kecepatan tiap orang bulat.
-- Dua orang bersama: waktu = (x × y) ÷ (x + y).
-- Saluran pembuangan dihitung sebagai kecepatan negatif.
+Tipe 5, pekerja ditambah di tengah:
+- 25 pekerja, rencana 53 hari. Setelah 41 hari, ditambah 5 pekerja.
+25 × 53 = 25 × 41 + 30 × h
+1.325 = 1.025 + 30h → h = 10
+- Selesai dalam 41 + 10 = 51 hari, lebih cepat 2 hari.
+- Cara cepat: lebih cepat = pekerja tambahan × sisa hari rencana ÷ pekerja baru = 5 × 12 ÷ 30 = 2.
+
+Tipe 6, berhenti lalu ditambah pekerja:
+- 27 pekerja, rencana 18 hari. Setelah 7 hari berhenti 2 hari, lalu ditambah 6 pekerja.
+27 × 18 = 27 × 7 + 0 × 2 + 33 × h
+486 = 189 + 33h → h = 9
+- Total waktu = 7 + 2 + 9 = 18 hari.
+
+Tipe 7, jam kerja berubah:
+- 30 pekerja, 8 jam sehari, selesai 17 hari. Jika 34 pekerja bekerja 6 jam sehari?
+30 × 8 × 17 = 34 × 6 × h
+4.080 = 204h → h = 20
+
+Tipe 8, kerja sama:
+- A sendiri 3 hari, B sendiri 6 hari. Misalkan pekerjaan = KPK(3, 6) = 6 unit → A 2 unit/hari, B 1 unit/hari.
+6 = (2 + 1) × t → t = 2 hari
+- Cara cepat: (x × y) ÷ (x + y) = 18 ÷ 9 = 2.
+
+Tipe 9, kerja sama lalu satu berhenti:
+- A sendiri 4 hari, B sendiri 28 hari. Bersama 3 hari, lalu A berhenti. Pekerjaan = KPK(4, 28) = 28 unit → A 7, B 1 unit/hari.
+28 = (7 + 1) × 3 + 1 × h → h = 4 hari
+
+Tipe 10, keran dan saluran pembuangan:
+- Keran A mengisi 4 jam, keran B 6 jam, saluran C mengosongkan 12 jam. Isi = KPK = 12 liter → A 3, B 2, C −1 liter/jam.
+12 = (3 + 2 − 1) × T → T = 3 jam
+- Cara cepat: T = xyz ÷ (yz + xz − xy) = 288 ÷ 96 = 3.
 
 Tips: Hari ketika pekerjaan berhenti tidak dihitung sebagai hari kerja, tetapi tetap mengurangi sisa waktu.
+
+Jebakan: Pada tipe "pekerja keluar", yang ditanyakan bisa keterlambatan ATAU total waktu. Baca pertanyaannya sampai akhir.
