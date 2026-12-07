@@ -9,12 +9,12 @@ const props = defineProps({ teks: String, gambar: String, alt: String })
 
 // teks dipecah per paragraf kosong; baris pertama berakhiran ":" jadi judul bagian
 const LABEL = /^(Konsep|Tahap|Rencana|Cara cepat|Jawaban|Contoh|Tips|Ingat|Jebakan):\s*/
-// teks biasa di-escape; potongan $...$ (LaTeX: pecahan, akar, pangkat) dirender KaTeX
+// teks biasa di-escape (~~x~~ = coretan); potongan $...$ (LaTeX: pecahan, akar, pangkat) dirender KaTeX
 const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 const htm = (t) =>
   t
     .split(/\$([^$]+)\$/)
-    .map((x, i) => (i % 2 ? katex.renderToString(x, { throwOnError: false, output: 'html' }) : esc(x)))
+    .map((x, i) => (i % 2 ? katex.renderToString(x, { throwOnError: false, output: 'html' }) : esc(x).replace(/~~(.+?)~~/g, '<s>$1</s>')))
     .join('')
 
 // baris berawalan "|" (tabel markdown) digabung jadi satu tabel; baris pemisah "|:-:|" dibuang
@@ -148,6 +148,12 @@ h4 {
   font-size: 1.05rem;
   padding-top: 12px;
   border-top: 1px solid var(--line);
+}
+
+.soal-teks :deep(s) {
+  text-decoration-thickness: 2px;
+  text-decoration-color: var(--accent);
+  color: var(--ink-3, inherit);
 }
 
 .tabel {

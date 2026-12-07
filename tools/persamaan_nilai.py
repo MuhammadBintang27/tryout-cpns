@@ -625,13 +625,20 @@ def potong(kiri, kanan, silang=False):
 
     def coret(g, i, j, ket, ex):
         """Satu baris: bentuk terurai → bentuk setelah faktor g dicoret, penjelasan di kurung."""
+        cg = n(g)  # faktor yang dicoret diberi ~~...~~ (frontend menampilkannya sebagai coretan)
+        ex = {k: '~~' + cg + '~~' + v[len(cg):] for k, v in ex.items()}
+        for k in ((0, i), (1, j)):
+            ex.setdefault(k, '~~' + cg + '~~')
         terurai = bentuk(ex)
         L[i] //= g
         R[j] //= g
         rantai.append(f'{terurai} → {bentuk()} ({ket}, coret {n(g)})')
 
     tulis('kali silang' if silang else '')
+    satu_ = lambda xs: math.prod(x % 10 for x in xs) % 10
     while not sama():
+        if len(rantai) > 1 and satu_(L) != satu_(R):  # satuan sudah beda setelah dikecilkan: tidak perlu dicoret sampai habis
+            break
         # 1. kelipatan yang kelihatan: sama persis, dobel, tiga kali, empat kali
         jelas = [(i, j) for i, x in enumerate(L) for j, y in enumerate(R)
                  if x > 1 and y > 1 and max(x, y) % min(x, y) == 0 and max(x, y) // min(x, y) <= 4]
