@@ -79,8 +79,15 @@ func New(db *sql.DB, b *bank.Bank, cfg Config) *fiber.App {
 	authed.Put("/auth/password", s.gantiPassword)
 	authed.Get("/materi", s.daftarMateri)
 	authed.Get("/materi/:id", s.detailMateri)
+	authed.Get("/tryout/paket", func(c *fiber.Ctx) error { return ok(c, fiber.Map{"jumlah": b.JumlahPaket()}) })
 	authed.Post("/tryout", func(c *fiber.Ctx) error {
-		return ok(c, fiber.Map{"soal": b.SusunTryout(), "durasiMenit": bank.DurasiMenit, "passingGrade": bank.PassingGrade})
+		var req struct {
+			Paket int `json:"paket"`
+		}
+		if err := c.BodyParser(&req); err != nil || req.Paket < 0 || req.Paket > b.JumlahPaket() {
+			return gagal(c, 400, "Paket try out tidak ditemukan")
+		}
+		return ok(c, fiber.Map{"soal": b.SusunTryout(req.Paket), "paket": req.Paket, "durasiMenit": bank.DurasiMenit, "passingGrade": bank.PassingGrade})
 	})
 	authed.Post("/tryout/nilai", s.nilaiTryout)
 	authed.Get("/hasil", s.daftarHasil)
@@ -149,8 +156,9 @@ func (s *server) nilaiTryout(c *fiber.Ctx) error {
 	var req struct {
 		Soal  []string          `json:"soal"`
 		Jawab map[string]string `json:"jawab"`
+		Paket int               `json:"paket"` // hanya label riwayat; 0 = acak
 	}
-	if err := c.BodyParser(&req); err != nil || len(req.Soal) == 0 || len(req.Soal) > 200 {
+	if err := c.BodyParser(&req); err != nil || len(req.Soal) == 0 || len(req.Soal) > 200 || req.Paket < 0 || req.Paket > s.bank.JumlahPaket() {
 		return gagal(c, 400, "Data jawaban tidak valid")
 	}
 	for _, j := range req.Jawab {
@@ -162,7 +170,7 @@ func (s *server) nilaiTryout(c *fiber.Ctx) error {
 	if err != nil {
 		return gagal(c, 400, err.Error())
 	}
-	isi, _ := json.Marshal(fiber.Map{"hasil": h, "passingGrade": bank.PassingGrade})
+	isi, _ := json.Marshal(fiber.Map{"hasil": h, "paket": req.Paket, "passingGrade": bank.PassingGrade})
 	lulus := h.Lulus["TWK"] && h.Lulus["TIU"] && h.Lulus["TKP"]
 	res, err := s.db.Exec(`INSERT INTO tryout_hasil (user_id, total, lulus, hasil) VALUES (?, ?, ?, ?)`, saya(c).ID, h.Total, lulus, isi)
 	if err != nil {
@@ -175,7 +183,7 @@ func (s *server) nilaiTryout(c *fiber.Ctx) error {
 func (s *server) daftarHasil(c *fiber.Ctx) error {
 	// ringkasan saja (tanpa detail 110 soal) untuk riwayat di beranda
 	rows, err := s.db.Query(`
-		SELECT id, dibuat, JSON_EXTRACT(hasil, '$.hasil.nilai'), JSON_EXTRACT(hasil, '$.hasil.lulus'), total
+		SELECT id, dibuat, JSON_EXTRACT(hasil, '$.hasil.nilai'), JSON_EXTRACT(hasil, '$.hasil.lulus'), JSON_EXTRACT(hasil, '$.paket'), total
 		FROM tryout_hasil WHERE user_id = ? ORDER BY id DESC LIMIT 100`, saya(c).ID)
 	if err != nil {
 		return err
@@ -186,16 +194,17 @@ func (s *server) daftarHasil(c *fiber.Ctx) error {
 		Tanggal time.Time       `json:"tanggal"`
 		Nilai   json.RawMessage `json:"nilai"`
 		Lulus   json.RawMessage `json:"lulus"`
+		Paket   json.RawMessage `json:"paket"` // null untuk hasil lama sebelum ada paket
 		Total   int             `json:"total"`
 	}
 	out := []ringkas{}
 	for rows.Next() {
 		var r ringkas
-		var nilai, lulus []byte
-		if err := rows.Scan(&r.ID, &r.Tanggal, &nilai, &lulus, &r.Total); err != nil {
+		var nilai, lulus, paket []byte
+		if err := rows.Scan(&r.ID, &r.Tanggal, &nilai, &lulus, &paket, &r.Total); err != nil {
 			return err
 		}
-		r.Nilai, r.Lulus = nilai, lulus
+		r.Nilai, r.Lulus, r.Paket = nilai, lulus, paket
 		out = append(out, r)
 	}
 	return ok(c, out)

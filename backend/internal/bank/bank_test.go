@@ -22,7 +22,30 @@ func contoh() *Bank {
 }
 
 func TestSusunTryout(t *testing.T) {
-	to := contoh().SusunTryout()
+	b := contoh()
+	if b.JumlahPaket() != 2 { // TKP: 90 soal / 45
+		t.Fatalf("jumlah paket %d, harus 2", b.JumlahPaket())
+	}
+	cek(t, b.SusunTryout(0))
+	p1, p2 := b.SusunTryout(1), b.SusunTryout(2)
+	cek(t, p1)
+	cek(t, p2)
+	if p1[0].ID != b.SusunTryout(1)[0].ID {
+		t.Fatal("paket tetap harus sama setiap disusun")
+	}
+	seen := map[string]bool{}
+	for _, s := range p1 {
+		seen[s.ID] = true
+	}
+	for _, s := range p2 {
+		if seen[s.ID] {
+			t.Fatalf("soal %s ada di paket 1 dan 2", s.ID)
+		}
+	}
+}
+
+func cek(t *testing.T, to []SoalTO) {
+	t.Helper()
 	if len(to) != 110 {
 		t.Fatalf("jumlah soal %d, harus 110", len(to))
 	}

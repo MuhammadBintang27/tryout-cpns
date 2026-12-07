@@ -3,7 +3,7 @@ import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { useToast } from 'primevue/usetoast'
 import { useConfirm } from 'primevue/useconfirm'
-import { errMsg, img, post } from '@/api/http'
+import { errMsg, get, img, post } from '@/api/http'
 import { load, remove, save } from '@/api/storage'
 import { KAT, URUT, katStyle } from '@/utils/kategori'
 import { auth } from '@/stores/auth'
@@ -18,7 +18,16 @@ const KUNCI = `tryout:aktif:${auth.user.id}`
 const to = ref(load(KUNCI, null))
 const sekarang = ref(Date.now())
 const kirim = ref(false)
+const jumlahPaket = ref(0)
+const riwayat = ref([])
+const pilihan = ref(1)
 let timer
+
+// rekap per paket dari riwayat: berapa kali dikerjakan & nilai terbaik (0 = paket acak)
+const rekap = (p) => {
+  const t = riwayat.value.filter((r) => (r.paket ?? 0) === p).map((r) => r.total)
+  return t.length ? `${t.length}× · terbaik ${Math.max(...t)}` : 'Belum dikerjakan'
+}
 
 watch(to, (v) => v && save(KUNCI, v), { deep: true })
 
@@ -44,7 +53,7 @@ async function selesai() {
   if (kirim.value) return
   kirim.value = true
   try {
-    const r = await post('/tryout/nilai', { soal: to.value.soal.map((s) => s.id), jawab: to.value.jawab })
+    const r = await post('/tryout/nilai', { soal: to.value.soal.map((s) => s.id), jawab: to.value.jawab, paket: to.value.paket || 0 })
     remove(KUNCI)
     to.value = null
     router.replace(`/hasil/${r.id}`)
@@ -80,8 +89,8 @@ const batalkan = () =>
 
 async function mulai() {
   try {
-    const r = await post('/tryout')
-    to.value = { soal: r.soal, jawab: {}, ragu: {}, idx: 0, selesaiPada: Date.now() + r.durasiMenit * 60000 }
+    const r = await post('/tryout', { paket: pilihan.value })
+    to.value = { soal: r.soal, paket: r.paket, jawab: {}, ragu: {}, idx: 0, selesaiPada: Date.now() + r.durasiMenit * 60000 }
   } catch (e) {
     toast.add({ severity: 'error', summary: errMsg(e), life: 4000 })
   }
@@ -113,6 +122,10 @@ const tombol = (e) => {
 }
 
 onMounted(() => {
+  if (!to.value) {
+    get('/tryout/paket').then((r) => (jumlahPaket.value = r.jumlah)).catch(() => {})
+    get('/hasil').then((h) => (riwayat.value = h)).catch(() => {})
+  }
   timer = setInterval(() => (sekarang.value = Date.now()), 1000)
   window.addEventListener('keydown', tombol)
 })
@@ -153,6 +166,21 @@ onBeforeUnmount(() => {
           </div>
         </div>
 
+        <h2 style="margin-top: 34px">Pilih paket</h2>
+        <div class="paket" role="radiogroup" aria-label="Paket try out">
+          <button
+            v-for="p in [...Array.from({ length: jumlahPaket }, (_, i) => i + 1), 0]"
+            :key="p"
+            role="radio"
+            :aria-checked="pilihan === p"
+            :class="{ on: pilihan === p }"
+            @click="pilihan = p"
+          >
+            <b>{{ p ? `Paket ${p}` : 'Acak' }}</b>
+            <small>{{ p ? rekap(p) : 'Soal beda tiap kali' }}</small>
+          </button>
+        </div>
+
         <h2 style="margin-top: 34px">Aturan main</h2>
         <ol class="aturan">
           <li><span><b>Waktu habis = kumpul otomatis.</b> Jawaban yang sudah diisi tetap dinilai.</span></li>
@@ -161,7 +189,7 @@ onBeforeUnmount(() => {
           <li><span><b>Pakai keyboard:</b> <kbd>A</kbd>–<kbd>E</kbd> buat jawab, <kbd>←</kbd> <kbd>→</kbd> pindah soal.</span></li>
         </ol>
 
-        <button class="btn btn-primary mulai" @click="mulai">Mulai sekarang <i class="pi pi-arrow-right" /></button>
+        <button class="btn btn-primary mulai" @click="mulai">Mulai {{ pilihan ? `paket ${pilihan}` : 'paket acak' }} <i class="pi pi-arrow-right" /></button>
         <p class="muted catatan">Progres tersimpan di perangkat ini, jadi aman kalau halaman ke-refresh.</p>
       </div>
     </section>
@@ -172,7 +200,7 @@ onBeforeUnmount(() => {
     <header class="exam-bar">
       <div class="exam-bar-in">
         <div class="exam-title">
-          <b>Try Out SKD</b>
+          <b>Try Out SKD · {{ to.paket ? `Paket ${to.paket}` : 'Acak' }}</b>
           <span class="angka">{{ terjawab }}/{{ to.soal.length }} terjawab</span>
         </div>
         <div class="exam-progress"><div class="bar"><i :style="{ width: (terjawab / to.soal.length) * 100 + '%' }" /></div></div>
@@ -319,6 +347,37 @@ onBeforeUnmount(() => {
   font: 600 0.95rem var(--font-display);
   color: var(--accent);
   padding-top: 1px;
+}
+
+.paket {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 8px;
+}
+
+.paket button {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 12px;
+  text-align: left;
+  font: inherit;
+  color: var(--ink-2);
+  background: var(--card);
+  border: 1px solid var(--line-2);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.paket button.on {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+  color: var(--ink);
+}
+
+.paket small {
+  font-size: 0.76rem;
+  color: var(--muted);
 }
 
 .mulai {

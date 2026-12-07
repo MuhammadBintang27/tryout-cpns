@@ -79,29 +79,60 @@ type SoalTO struct {
 	Q        string `json:"q"`
 }
 
-// SusunTryout mengambil soal acak per kategori, merata ke semua materi supaya tiap topik ikut terwakili.
-func (b *Bank) SusunTryout() []SoalTO {
+// urut menyusun semua soal satu kategori bergiliran antar materi supaya tiap topik ikut terwakili.
+func (b *Bank) urut(k string, r *rand.Rand) []Soal {
+	pool := make([][]Soal, 0, len(b.Materi[k]))
+	for _, m := range b.Materi[k] {
+		s := append([]Soal(nil), m.Soal...)
+		r.Shuffle(len(s), func(i, j int) { s[i], s[j] = s[j], s[i] })
+		pool = append(pool, s)
+	}
+	r.Shuffle(len(pool), func(i, j int) { pool[i], pool[j] = pool[j], pool[i] })
+	var out []Soal
+	for ada := true; ada; {
+		ada = false
+		for i := range pool {
+			if len(pool[i]) > 0 {
+				out = append(out, pool[i][0])
+				pool[i] = pool[i][1:]
+				ada = true
+			}
+		}
+	}
+	return out
+}
+
+// JumlahPaket: banyaknya paket tetap yang bisa dibuat tanpa soal berulang antar paket.
+func (b *Bank) JumlahPaket() int {
+	n := -1
+	for _, k := range Kategori {
+		total := 0
+		for _, m := range b.Materi[k] {
+			total += len(m.Soal)
+		}
+		if p := total / Komposisi[k]; n < 0 || p < n {
+			n = p
+		}
+	}
+	return n
+}
+
+// SusunTryout: paket 0 = soal acak tiap kali; paket 1..JumlahPaket = paket tetap.
+// Paket tetap memakai seed konstan sehingga isinya sama setiap restart (berubah hanya jika bank.json berubah).
+func (b *Bank) SusunTryout(paket int) []SoalTO {
+	r := rand.New(rand.NewPCG(rand.Uint64(), rand.Uint64()))
+	if paket > 0 {
+		r = rand.New(rand.NewPCG(2026, 12))
+	}
 	var out []SoalTO
 	for _, k := range Kategori {
-		pool := make([][]Soal, 0, len(b.Materi[k]))
-		for _, m := range b.Materi[k] {
-			s := append([]Soal(nil), m.Soal...)
-			rand.Shuffle(len(s), func(i, j int) { s[i], s[j] = s[j], s[i] })
-			pool = append(pool, s)
+		u := b.urut(k, r)
+		awal := 0
+		if paket > 0 {
+			awal = (paket - 1) * Komposisi[k]
 		}
-		rand.Shuffle(len(pool), func(i, j int) { pool[i], pool[j] = pool[j], pool[i] })
-		for n, i := 0, 0; n < Komposisi[k]; i++ {
-			p := &pool[i%len(pool)]
-			if len(*p) == 0 {
-				if i > 10000 { // bank kosong
-					break
-				}
-				continue
-			}
-			s := (*p)[0]
-			*p = (*p)[1:]
+		for _, s := range u[min(awal, len(u)):min(awal+Komposisi[k], len(u))] {
 			out = append(out, SoalTO{s.ID, k, s.Q})
-			n++
 		}
 	}
 	return out

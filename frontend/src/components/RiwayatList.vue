@@ -10,7 +10,7 @@ const fmt = (t) => new Date(t).toLocaleString('id-ID', { day: 'numeric', month: 
   <div class="card riwayat">
     <RouterLink v-for="(r, i) in items" :key="r.id" :to="`/hasil/${r.id}`" class="riwayat-row">
       <div class="riwayat-tgl">
-        <b>Try Out #{{ nomorAwal - i }}</b>
+        <b>Try Out #{{ nomorAwal - i }} <span v-if="r.paket != null" class="muted" style="font-weight: 500">· {{ r.paket ? `Paket ${r.paket}` : 'Acak' }}</span></b>
         <span class="muted">{{ fmt(r.tanggal) }}</span>
       </div>
       <div class="riwayat-nilai">

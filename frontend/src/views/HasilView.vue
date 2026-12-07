@@ -38,7 +38,7 @@ onMounted(async () => {
   <template v-else>
     <section class="card hasil-total">
       <div class="hasil-teks">
-        <div class="eyebrow">Hasil try out · {{ new Date(r.tanggal).toLocaleString('id-ID', { dateStyle: 'long', timeStyle: 'short' }) }}</div>
+        <div class="eyebrow">Hasil try out{{ r.paket != null ? (r.paket ? ` paket ${r.paket}` : ' acak') : '' }} · {{ new Date(r.tanggal).toLocaleString('id-ID', { dateStyle: 'long', timeStyle: 'short' }) }}</div>
         <h1>{{ lulus ? 'Mamah bangga!' : 'Belum tembus, santai dulu.' }}</h1>
         <p class="muted">
           {{ lulus ? 'Semua kategori sudah lewat passing grade. Pertahankan, jangan kendor latihannya.' : 'Ada kategori yang belum lewat passing grade (yang merah di bawah). Cek pembahasannya, terus gas lagi.' }}
