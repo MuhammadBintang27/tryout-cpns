@@ -24,7 +24,7 @@ function susun(baris) {
   for (let t of baris) {
     if (t.startsWith('|')) {
       const c = sel(t).map(htm)
-      if (c.every((x) => /^:?-{2,}:?$/.test(x))) continue
+      if (c.every((x) => /^:?-+:?$/.test(x))) continue
       const akhir = out[out.length - 1]
       if (akhir?.tabel) akhir.tabel.push(c)
       else out.push({ tabel: [c] })
@@ -49,7 +49,7 @@ const blok = computed(() =>
   (props.teks || '').split(/\n\s*\n/).map((b) => {
     const baris = b.split('\n')
     const judul = baris[0].endsWith(':') ? baris.shift().slice(0, -1) : null
-    const jenis = /^(Rumus|Contoh)/.test(judul) ? 'rumus' : /^(Cara cepat|Tips|Jebakan):/.test(baris[0]) ? 'cepat' : baris[0].startsWith('Jawaban:') ? 'jawab' : ''
+    const jenis = /^(Rumus|Contoh)/.test(judul) ? 'rumus' : /^(Cara cepat|Tips|Jebakan):/.test(baris[0]) ? 'cepat' : baris[0]?.startsWith('Jawaban:') ? 'jawab' : ''
     return {
       judul,
       jenis,
