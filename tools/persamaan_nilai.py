@@ -751,6 +751,54 @@ def cek(L, R):
     return t
 
 
+def rasio(p, q):
+    """p/q sebagai "dikali 3", "dibagi 2", atau "dikali 4/3"."""
+    return f'dikali {p}' if q == 1 else f'dibagi {q}' if p == 1 else f'dikali {p}/{q}'
+
+
+def sederhana(a, c):
+    """Perbandingan c/a, kalau cukup sederhana untuk dilihat (pembilang dan penyebut paling besar 12) dan bukan 1."""
+    q = F(c, a)
+    return q if q != 1 and max(q.numerator, q.denominator) <= 12 else None
+
+
+def cepat_khusus(L, R):
+    """Cara cepat khusus pasangan yang sama nilainya (perkalian murni atau pembagian murni); None kalau tidak ada bentuk sederhana."""
+    bl, br = L['bk'], R['bk']
+    if not (bl and br and bl[0] == br[0] and bl[0] in ('kali', 'bagi')):
+        return None
+    a, b = bl[1:], br[1:]
+    if bl[0] == 'bagi':
+        if L['v'].denominator == 1:
+            return f'pasangan benar memiliki hasil bagi {n(L["v"])} pada kedua ruas. Uji dengan perkalian silang: a × d = c × b.'
+        q = sederhana(a[0], b[0])
+        if q and a[1] * q == b[1]:
+            return (f'{n(a[0])} menjadi {n(b[0])} ({rasio(q.numerator, q.denominator)}), maka {n(a[1])} harus '
+                    f'{rasio(q.numerator, q.denominator)} menjadi {n(b[1])}. Karena pembilang dan penyebut berubah dengan perbandingan sama, nilai bagi tetap sama.')
+        return None
+    if len(a) == 2 and len(b) == 2:
+        calon = [(sederhana(x, y), x, y, z, w) for x, y, z, w in ((a[0], b[0], a[1], b[1]), (a[0], b[1], a[1], b[0]))]
+        calon = [c for c in calon if c[0]]
+        if not calon:
+            return None
+        q, x, y, z, w = min(calon, key=lambda c: max(c[0].numerator, c[0].denominator))
+        return (f'{n(x)} menjadi {n(y)} ({rasio(q.numerator, q.denominator)}), maka {n(z)} harus '
+                f'{rasio(q.denominator, q.numerator)} menjadi {n(w)}. Karena faktor yang naik dan turun saling meniadakan, hasil kali tetap sama.')
+    if len(a) == 3 and len(b) == 3:
+        for u in a:
+            if u in b:
+                sa, sb = list(a), list(b)
+                sa.remove(u)
+                sb.remove(u)
+                calon = [((x, y), (z, w)) for (x, y), (z, w) in (((sa[0], sb[0]), (sa[1], sb[1])), ((sa[0], sb[1]), (sa[1], sb[0])))
+                         if x != y and z != w and sederhana(x, y) and sederhana(z, w)]
+                if calon:
+                    (x, y), (z, w) = min(calon, key=lambda c: max(sederhana(*c[0]).numerator, sederhana(*c[0]).denominator))
+                    return (f'faktor {n(x)} menjadi {n(y)} dan faktor {n(z)} menjadi {n(w)} saling meniadakan, '
+                            f'sedangkan faktor {n(u)} tidak berubah, sehingga hasil kali tetap sama.')
+    return None
+
+
 def bahas_dari(ops, ki, mode, lv, cepat, cara):
     """Pembahasan lengkap (saring digit satuan, cek cara cepat, jawaban) dari lima pasang ruas."""
     kunci = 'ABCDE'[ki]
@@ -776,6 +824,8 @@ def bahas_dari(ops, ki, mode, lv, cepat, cara):
     else:
         bahas = 'Cek kedua ruas setiap pilihan:\n' + '\n'.join(f'{h}. {cek(L, R)}{tanda(h)}' for h, (L, R) in zip('ABCDE', ops))
     L, R = ops[ki]
+    if L['v'] == R['v']:
+        cepat = cepat_khusus(L, R) or cepat
     bahas += (f'\n\nCara cepat: {cepat}\n\nJawaban: {kunci}. {L["t"]} '
               f'{"sama dengan" if L["v"] == R["v"] else "tidak sama dengan"} {R["t"]}')
     return tabelkan(bahas)
