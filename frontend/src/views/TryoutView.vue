@@ -3,7 +3,7 @@ import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { useToast } from 'primevue/usetoast'
 import { useConfirm } from 'primevue/useconfirm'
-import { errMsg, get, img, post } from '@/api/http'
+import { del, errMsg, get, img, post } from '@/api/http'
 import { load, remove, save } from '@/api/storage'
 import { KAT, URUT, katStyle } from '@/utils/kategori'
 import { auth } from '@/stores/auth'
@@ -85,6 +85,26 @@ const batalkan = () =>
       remove(KUNCI)
       to.value = null
       router.push('/')
+    },
+  })
+
+const adaRiwayat = computed(() => riwayat.value.some((r) => (r.paket ?? 0) === pilihan.value))
+const namaPaket = computed(() => (pilihan.value ? `Paket ${pilihan.value}` : 'paket Acak'))
+const resetPaket = () =>
+  confirm.require({
+    header: `Reset ${namaPaket.value}?`,
+    message: `Semua riwayat dan nilai ${namaPaket.value} akan dihapus permanen, jadi paket ini kembali "Belum dikerjakan".`,
+    acceptLabel: 'Reset',
+    rejectLabel: 'Batal',
+    acceptProps: { severity: 'danger' },
+    accept: async () => {
+      try {
+        await del(`/hasil?paket=${pilihan.value}`)
+        riwayat.value = riwayat.value.filter((r) => (r.paket ?? 0) !== pilihan.value)
+        toast.add({ severity: 'success', summary: `Riwayat ${namaPaket.value} direset`, life: 3000 })
+      } catch (e) {
+        toast.add({ severity: 'error', summary: errMsg(e), life: 4000 })
+      }
     },
   })
 
@@ -181,6 +201,7 @@ onBeforeUnmount(() => {
             <small>{{ p ? rekap(p) : 'Soal beda tiap kali' }}</small>
           </button>
         </div>
+        <button v-if="adaRiwayat" class="btn btn-text reset" @click="resetPaket"><i class="pi pi-refresh" /> Reset riwayat {{ namaPaket }}</button>
 
         <h2 style="margin-top: 34px">Aturan main</h2>
         <ol class="aturan">
@@ -281,6 +302,13 @@ onBeforeUnmount(() => {
 .intro {
   width: 100%;
   max-width: 480px;
+}
+
+.reset {
+  margin-top: 8px;
+  padding: 6px 0;
+  font-size: 0.84rem;
+  color: var(--bad);
 }
 
 .intro h2 {

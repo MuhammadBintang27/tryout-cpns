@@ -7,6 +7,7 @@ import (
 	"os"
 	"path"
 	"path/filepath"
+	"strconv"
 	"strings"
 	"time"
 
@@ -92,6 +93,7 @@ func New(db *sql.DB, b *bank.Bank, cfg Config) *fiber.App {
 	authed.Post("/tryout/nilai", s.nilaiTryout)
 	authed.Get("/hasil", s.daftarHasil)
 	authed.Get("/hasil/:id", s.detailHasil)
+	authed.Delete("/hasil", s.resetPaket)
 	authed.Get("/progres", s.semuaProgres)
 	authed.Get("/progres/:materi", s.ambilProgres)
 	authed.Put("/progres/:materi", s.simpanProgres)
@@ -220,6 +222,21 @@ func (s *server) daftarHasil(c *fiber.Ctx) error {
 		out = append(out, r)
 	}
 	return ok(c, out)
+}
+
+// resetPaket menghapus riwayat try out milik sendiri untuk satu paket (?paket=N, 0 = acak)
+func (s *server) resetPaket(c *fiber.Ctx) error {
+	p := c.QueryInt("paket", -1)
+	if p < 0 || p > s.bank.JumlahPaket() {
+		return gagal(c, 400, "Paket try out tidak ditemukan")
+	}
+	// hasil lama tanpa field paket dihitung sebagai acak, sama seperti di frontend
+	_, err := s.db.Exec(`DELETE FROM tryout_hasil WHERE user_id = ? AND IFNULL(JSON_UNQUOTE(JSON_EXTRACT(hasil, '$.paket')), '0') = ?`,
+		saya(c).ID, strconv.Itoa(p))
+	if err != nil {
+		return err
+	}
+	return ok(c, nil)
 }
 
 func (s *server) detailHasil(c *fiber.Ctx) error {
