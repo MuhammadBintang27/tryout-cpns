@@ -109,6 +109,9 @@ func TestBankAsli(t *testing.T) {
 	if m, _, ok := b.CariMateri("tiu22"); !ok || len(m.Soal) != 100 {
 		t.Fatal("materi soal cerita numerik (tiu22) harus berisi 100 soal")
 	}
+	if m, _, ok := b.CariMateri("tiu23"); !ok || len(m.Soal) != 480 {
+		t.Fatal("materi persamaan nilai part 2 (tiu23) harus berisi 480 soal")
+	}
 	if b.JumlahPaket() < 1 {
 		t.Fatal("bank harus cukup untuk minimal 1 paket")
 	}

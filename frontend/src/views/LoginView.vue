@@ -35,7 +35,7 @@ async function masuk() {
       <BrandMark />
       <div>
         <h1>Kata Mamah<br /><em>harus CPNS.</em></h1>
-        <p>Ya udah, latihan dulu yang santuy. Hampir 1.800 soal SKD lengkap sama pembahasannya, try out ala CAT, nilai langsung keluar.</p>
+        <p>Ya udah, latihan dulu yang santuy. Hampir 2.400 soal SKD lengkap sama pembahasannya, try out ala CAT, nilai langsung keluar.</p>
         <dl>
           <div><dt>110</dt><dd>soal per try out</dd></div>
           <div><dt>100</dt><dd>menit, kayak aslinya</dd></div>

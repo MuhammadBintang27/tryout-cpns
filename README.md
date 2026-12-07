@@ -40,6 +40,7 @@ ADMIN_PASSWORD=<password admin pertama>
 pip install pymupdf pillow
 python tools/extract.py
 python tools/soal_cerita.py   # wajib setelah extract: menambah materi TIU soal cerita numerik (soal teks)
+python tools/persamaan_nilai.py  # wajib setelah extract: menambah materi TIU Persamaan Nilai (Part 2), 480 soal teks
 ```
 
 Soal & pembahasan ditampilkan sebagai gambar potongan PDF (tabel, rumus, dan figural tetap utuh). Kunci TWK/TIU
