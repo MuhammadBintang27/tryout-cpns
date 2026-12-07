@@ -1,0 +1,26 @@
+Arti opsi jawaban:
+- A: pernyataan (1) SAJA cukup, (2) SAJA tidak cukup.
+- B: pernyataan (2) SAJA cukup, (1) SAJA tidak cukup.
+- C: (1) dan (2) BERSAMA-SAMA cukup, satu saja tidak cukup.
+- D: (1) SAJA cukup DAN (2) SAJA juga cukup.
+- E: (1) dan (2) bersama-sama pun tidak cukup.
+
+Langkah mengerjakan:
+- Uji pernyataan (1) sendirian, lalu (2) sendirian.
+- Kalau keduanya tidak cukup, baru uji gabungan.
+- Tidak perlu menghitung sampai angka akhir; cukup pastikan jawabannya bisa ditentukan dengan tepat satu nilai.
+
+Rumus penting:
+- Untung = harga jual − harga beli; persen untung = untung ÷ harga beli × 100%.
+- Harga setelah diskon d% = (100 − d)% × harga label.
+- Dua variabel tidak diketahui butuh dua persamaan yang berbeda.
+- Keliling persegi panjang = 2 × (p + l); luas = p × l.
+
+Contoh:
+- Pertanyaan: berapa umur Andi sekarang?
+- (1) Umur Andi dua kali umur Budi. (2) Jumlah umur mereka 36 tahun.
+- (1) saja tidak cukup, (2) saja tidak cukup, gabungan: 2B + B = 36 → B = 12, Andi = 24. Jawaban C.
+
+Jebakan: Dua pernyataan yang sebenarnya sama (misalnya x + y = 10 dan 2x + 2y = 20) tidak menambah informasi.
+
+Ingat: Untuk pertanyaan ya/tidak, jawaban yang pasti "tidak" juga berarti datanya cukup.

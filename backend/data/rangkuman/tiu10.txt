@@ -1,0 +1,21 @@
+Apa yang diuji:
+- Memperkuat atau memperlemah argumen, menemukan asumsi, dan menarik simpulan dari teks pendek.
+
+Bagian argumen:
+- Premis: data atau fakta yang diberikan.
+- Kesimpulan: klaim yang ditarik dari premis.
+- Asumsi: anggapan tersembunyi yang menghubungkan premis dan kesimpulan.
+
+Memperkuat argumen:
+- Bukti langsung hubungan sebab-akibat, misalnya eksperimen terkontrol dengan kondisi awal setara.
+- Data yang menutup kemungkinan penyebab lain.
+
+Memperlemah argumen:
+- Ada penyebab lain yang lebih masuk akal.
+- Hubungan hanya kebetulan (korelasi bukan kausalitas).
+- Sampel kecil atau tidak mewakili.
+- Kesimpulan terlalu luas dibanding datanya.
+
+Tips: Tentukan dulu kesimpulan yang diserang atau didukung. Opsi yang benar harus menyentuh hubungan premis ke kesimpulan, bukan sekadar topik yang sama.
+
+Jebakan: Opsi yang membahas hal menarik tetapi di luar inti argumen (harga, tampilan, popularitas) hampir selalu salah.

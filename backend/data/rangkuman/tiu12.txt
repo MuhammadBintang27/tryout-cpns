@@ -1,0 +1,22 @@
+Apa yang diuji:
+- Menemukan hubungan antara dua kata, lalu mencari pasangan dengan hubungan yang sama.
+
+Jenis hubungan:
+- Sinonim: pandai : cerdas.
+- Antonim: terang : gelap.
+- Fungsi atau alat: kompas : navigasi (kompas digunakan untuk bernavigasi).
+- Bagian dan keseluruhan: roda : mobil.
+- Bahan dan hasil: kapas : benang.
+- Pelaku dan pekerjaan: hakim : mengadili.
+- Sebab dan akibat: hujan : banjir.
+- Tingkatan: desa : kecamatan.
+- Tempat: dokter : rumah sakit.
+
+Langkah mengerjakan:
+- Buat kalimat penghubung yang spesifik, misalnya "A digunakan untuk B".
+- Uji kalimat yang sama ke setiap opsi.
+- Kalau lebih dari satu opsi cocok, buat kalimatnya lebih spesifik.
+
+Ingat: Urutan harus sama. Kalau soalnya "alat : fungsi", opsinya juga harus "alat : fungsi", bukan dibalik.
+
+Tips: Untuk soal yang meminta melengkapi (A : B = C : ...), pilih kata yang hubungannya paling dekat dan paling spesifik dengan C.

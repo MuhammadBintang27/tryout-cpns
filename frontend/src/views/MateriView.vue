@@ -14,6 +14,8 @@ const confirm = useConfirm()
 const materi = ref(null)
 // progres disimpan di server per materi: soal terakhir, jawaban, dan soal yang pembahasannya sudah dibuka
 const st = ref({ idx: 0, jawab: {}, buka: {} })
+// tab "rangkuman" dibuka dulu kalau materi belum pernah dikerjakan
+const tab = ref('soal')
 let tunda
 const simpan = () => put(`/progres/${route.params.id}`, st.value).catch(() => {})
 // dikirim 0,8 detik setelah perubahan terakhir supaya klik beruntun tidak jadi banyak request
@@ -54,7 +56,7 @@ const ulangi = () =>
 
 // pintasan keyboard: A-E pilih jawaban, ← → pindah soal, Enter buka pembahasan
 const tombol = (e) => {
-  if (!materi.value || e.target.closest('input, textarea') || e.ctrlKey || e.metaKey || e.altKey) return
+  if (!materi.value || tab.value !== 'soal' || e.target.closest('input, textarea') || e.ctrlKey || e.metaKey || e.altKey) return
   const h = e.key.toUpperCase()
   if ('ABCDE'.includes(h) && h.length === 1 && !dibuka.value) jawab.value = h
   else if (e.key === 'ArrowRight') ke(st.value.idx + 1)
@@ -68,6 +70,7 @@ onMounted(async () => {
     const [m, p] = await Promise.all([get(`/materi/${route.params.id}`), get(`/progres/${route.params.id}`)])
     if (p) st.value = { idx: 0, jawab: {}, buka: {}, ...p }
     if (st.value.idx >= m.soal.length) st.value.idx = 0
+    if (m.rangkuman && !Object.keys(st.value.jawab).length && !Object.keys(st.value.buka).length) tab.value = 'rangkuman'
     materi.value = m
     pantau()
   } catch (e) {
@@ -108,7 +111,24 @@ onBeforeUnmount(() => {
       </div>
     </div>
 
-    <div class="layout-soal" style="margin-top: 18px">
+    <div v-if="materi.rangkuman" class="tab" role="tablist">
+      <button role="tab" :aria-selected="tab === 'rangkuman'" :class="{ on: tab === 'rangkuman' }" @click="tab = 'rangkuman'">
+        <i class="pi pi-book" /> Rangkuman
+      </button>
+      <button role="tab" :aria-selected="tab === 'soal'" :class="{ on: tab === 'soal' }" @click="tab = 'soal'">
+        <i class="pi pi-pencil" /> Latihan soal <span class="muted">{{ materi.soal.length }}</span>
+      </button>
+    </div>
+
+    <div v-if="tab === 'rangkuman'" class="card rangkuman">
+      <SoalIsi :teks="materi.rangkuman" />
+      <div class="row" style="margin-top: 18px">
+        <span class="spacer" />
+        <button class="btn btn-primary" @click="tab = 'soal'">Lanjut latihan soal <i class="pi pi-arrow-right" /></button>
+      </div>
+    </div>
+
+    <div v-else class="layout-soal" style="margin-top: 18px">
       <div>
         <div class="card">
           <div class="row" style="margin-bottom: 14px">
@@ -174,6 +194,42 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped>
+.tab {
+  display: flex;
+  gap: 6px;
+  margin-top: 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+.tab button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  margin-bottom: -1px;
+  font: inherit;
+  font-weight: 600;
+  color: var(--muted);
+  background: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+}
+
+.tab button.on {
+  color: var(--ink);
+  border-bottom-color: var(--kat, var(--accent));
+}
+
+.rangkuman {
+  margin-top: 18px;
+}
+
+.rangkuman :deep(.soal-frame) {
+  border: 0;
+  padding: 0;
+}
+
 .crumb {
   display: flex;
   align-items: center;

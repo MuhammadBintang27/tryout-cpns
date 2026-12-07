@@ -1,0 +1,20 @@
+Pola yang sering keluar:
+- Tambah atau kurang tetap: 3, 7, 11, 15, ... (+4).
+- Selisih bertingkat: 2, 5, 10, 17, 26, ... (selisih 3, 5, 7, 9 → berikutnya +11 = 37).
+- Kali atau bagi: 3, 6, 12, 24, ... (×2).
+- Kuadrat atau kubik: 1, 4, 9, 16, ... dan 1, 8, 27, 64, ...
+- Fibonacci: 1, 1, 2, 3, 5, 8, ... (jumlah dua suku sebelumnya).
+- Selang-seling (dua barisan): 3, 10, 6, 20, 12, 40, ... → suku ganjil ×2 (3, 6, 12) dan suku genap ×2 (10, 20, 40).
+- Campuran: ×2 lalu +1 bergantian, dan sejenisnya.
+
+Pola huruf:
+- Ubah huruf ke angka: A = 1, B = 2, ..., Z = 26.
+- Patokan cepat "EJOTY": E = 5, J = 10, O = 15, T = 20, Y = 25.
+
+Langkah mengerjakan:
+- Tulis selisih antarsuku di bawah barisan.
+- Kalau selisihnya belum berpola, cari selisih tingkat kedua.
+- Kalau angkanya naik turun, cek pola selang-seling.
+- Kalau angkanya naik cepat, cek perkalian atau kuadrat.
+
+Tips: Barisan yang panjang (8 suku atau lebih) hampir selalu berpola selang-seling atau gabungan dua barisan.

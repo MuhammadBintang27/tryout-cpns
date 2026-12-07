@@ -2,27 +2,30 @@
 import { computed } from 'vue'
 import { img } from '@/api/http'
 
-// soal/pembahasan bisa berupa teks (soal buatan tools/soal_cerita.py) atau gambar (hasil potongan PDF)
+// soal/pembahasan/rangkuman bisa berupa teks (soal buatan tools/soal_cerita.py) atau gambar (hasil potongan PDF)
 const props = defineProps({ teks: String, gambar: String, alt: String })
 
 // teks dipecah per paragraf kosong; baris pertama berakhiran ":" jadi judul bagian
-const LABEL = /^(Konsep|Tahap|Rencana|Cara cepat|Jawaban):\s*/
+const LABEL = /^(Konsep|Tahap|Rencana|Cara cepat|Jawaban|Contoh|Tips|Ingat|Jebakan):\s*/
 const blok = computed(() =>
   (props.teks || '').split(/\n\s*\n/).map((b) => {
     const baris = b.split('\n')
     const judul = baris[0].endsWith(':') ? baris.shift().slice(0, -1) : null
-    const jenis = judul?.startsWith('Rumus') ? 'rumus' : baris[0].startsWith('Cara cepat:') ? 'cepat' : baris[0].startsWith('Jawaban:') ? 'jawab' : ''
+    const jenis = /^(Rumus|Contoh)/.test(judul) ? 'rumus' : /^(Cara cepat|Tips|Jebakan):/.test(baris[0]) ? 'cepat' : baris[0].startsWith('Jawaban:') ? 'jawab' : ''
     return {
       judul,
       jenis,
       baris: baris.map((t) => {
+        const poin = t.startsWith('- ')
+        if (poin) t = t.slice(2)
         const label = t.match(LABEL)
         return {
           label: label?.[1],
           isi: label ? t.slice(label[0].length) : t,
-          // persamaan: diawali angka, kurung, atau variabel tunggal ("h = ...")
-          rumus: t.includes('=') && /^(\d|\(|[a-zA-Z]\s*=)/.test(t),
+          // persamaan: diawali angka, kurung, atau variabel tunggal ("h = ...", "P × H = ...")
+          rumus: t.includes('=') && /^(\d|\(|[a-zA-Z]\s*[=×])/.test(t),
           opsi: /^[A-E]\. /.test(t),
+          poin,
         }
       }),
     }
@@ -34,7 +37,7 @@ const blok = computed(() =>
   <div v-if="teks" class="soal-frame soal-teks">
     <section v-for="(b, i) in blok" :key="i" :class="['blok', b.jenis]">
       <h4 v-if="b.judul">{{ b.judul }}</h4>
-      <p v-for="(l, j) in b.baris" :key="j" :class="{ rumus: l.rumus, opsi: l.opsi }">
+      <p v-for="(l, j) in b.baris" :key="j" :class="{ persamaan: l.rumus, opsi: l.opsi, poin: l.poin }">
         <b v-if="l.label">{{ l.label }}: </b><b v-if="l.opsi">{{ l.isi.slice(0, 2) }}</b>{{ l.opsi ? l.isi.slice(2) : l.isi }}
       </p>
     </section>
@@ -74,7 +77,7 @@ h4 {
   color: var(--accent);
 }
 
-.rumus {
+.persamaan {
   padding-left: 12px;
   border-left: 3px solid var(--line-2);
   font-weight: 600;
@@ -88,7 +91,7 @@ h4 {
   background: var(--sunken);
 }
 
-.blok.rumus .rumus {
+.blok.rumus .persamaan {
   border-left-color: var(--accent);
 }
 
@@ -111,6 +114,22 @@ h4 {
 
 .opsi {
   padding-left: 4px;
+}
+
+.poin {
+  position: relative;
+  padding-left: 18px;
+}
+
+.poin::before {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 0.68em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--kat, var(--accent));
 }
 
 .opsi b {

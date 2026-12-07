@@ -1,0 +1,20 @@
+Apa yang diuji:
+- Harga bertingkat atau grosir, promo, dan memilih cara beli termurah.
+
+Langkah mengerjakan:
+- Hitung biaya jika membeli pas sesuai kebutuhan.
+- Hitung biaya jika membeli sampai batas harga grosir terdekat (meski melebihi kebutuhan).
+- Bandingkan, lalu pilih yang termurah.
+
+Contoh:
+- Butuh 9 buku. Harga kurang dari 10 buku Rp6.000/buku; 10 buku atau lebih Rp5.000/buku.
+- Beli 9: 9 × 6.000 = Rp54.000.
+- Beli 10: 10 × 5.000 = Rp50.000 → lebih hemat Rp4.000.
+
+Rumus penting:
+- Promo "beli n gratis 1": setiap n + 1 barang cukup membayar n.
+- Diskon bertingkat 20% + 10% = 0,8 × 0,9 = 0,72 → total diskon 28%, bukan 30%.
+
+Tips: Selalu cek batas harga di atas kebutuhan. Membeli sedikit lebih banyak sering justru lebih murah.
+
+Jebakan: Pastikan syarat harga grosir dibaca teliti: "lebih dari 10" berarti minimal 11, sedangkan "10 atau lebih" berarti minimal 10.

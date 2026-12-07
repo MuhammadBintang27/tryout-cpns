@@ -149,7 +149,17 @@ func (s *server) detailMateri(c *fiber.Ctx) error {
 	if !found {
 		return gagal(c, 404, "Materi tidak ditemukan")
 	}
-	return ok(c, fiber.Map{"id": m.ID, "judul": m.Judul, "kategori": k, "soal": m.Soal})
+	// rangkuman di data/rangkuman/<id>.txt; materi "(Part 2)" memakai rangkuman materi utamanya
+	id := m.ID
+	if dasar, part2 := strings.CutSuffix(m.Judul, " (Part 2)"); part2 {
+		for _, x := range s.bank.Materi[k] {
+			if x.Judul == dasar {
+				id = x.ID
+			}
+		}
+	}
+	rangkuman, _ := os.ReadFile(filepath.Join(s.cfg.DataDir, "rangkuman", id+".txt")) // belum ada = kosong
+	return ok(c, fiber.Map{"id": m.ID, "judul": m.Judul, "kategori": k, "soal": m.Soal, "rangkuman": string(rangkuman)})
 }
 
 func (s *server) nilaiTryout(c *fiber.Ctx) error {

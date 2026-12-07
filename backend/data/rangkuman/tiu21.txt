@@ -1,0 +1,22 @@
+Apa yang diuji:
+- Menghitung tiga kuantitas (P, Q, R) lalu menentukan hubungan besar-kecilnya.
+
+Langkah mengerjakan:
+- Hitung P, Q, dan R satu per satu sampai angka akhir.
+- Urutkan, lalu cocokkan dengan opsi.
+- Perhatikan tanda: <, >, dan = harus semuanya benar dalam satu opsi.
+
+Rumus penting:
+- a% × b = a/100 × b; 25% × 80 = 20.
+- 0,5 × x = x/2.
+- Kerjakan kurung dulu, lalu kali dan bagi, lalu tambah dan kurang.
+
+Contoh:
+P = 25% × 80 = 20
+Q = 3² + 2 = 11
+R = 60 ÷ 3 = 20
+- Hubungan: Q < P = R.
+
+Tips: Opsi biasanya hanya berbeda pada satu tanda. Setelah tahu kuantitas mana yang terbesar, langsung eliminasi opsi yang salah.
+
+Jebakan: "P > Q > R" berarti P juga lebih besar dari R. Cek semua pasangan, bukan hanya yang bersebelahan.

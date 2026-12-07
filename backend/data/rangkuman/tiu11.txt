@@ -1,0 +1,15 @@
+Apa yang diuji:
+- Melengkapi matriks berisi simbol-simbol abstrak (bintang, bulan, petir, awan, dan lainnya) yang muncul, hilang, atau berganti warna.
+
+Pola yang sering muncul:
+- Setiap simbol muncul dengan jumlah tertentu per baris atau kolom.
+- Simbol berganti versi: hitam ↔ putih, atau versi terisi ↔ versi garis.
+- Simbol berpindah posisi (sudut kiri atas, kanan bawah, dan seterusnya) secara teratur.
+- Gabungan dua kotak menghasilkan kotak ketiga; simbol yang sama saling meniadakan.
+
+Langkah mengerjakan:
+- Buat daftar simbol yang ada di setiap baris beserta warnanya.
+- Cari simbol yang "kurang" di baris terakhir dibanding baris lain.
+- Cocokkan jumlah dan warna simbol dengan opsi.
+
+Tips: Kerjakan satu simbol per satu waktu, misalnya "bulan muncul di mana saja dan warnanya apa". Pola satu simbol biasanya cukup untuk mengeliminasi 2–3 opsi.

@@ -1,0 +1,18 @@
+Apa yang diuji:
+- Memilih kombinasi paket atau kemasan supaya biaya minimum, biasanya boleh membeli melebihi kebutuhan.
+
+Langkah mengerjakan:
+- Hitung harga per satuan tiap kemasan dan urutkan dari yang termurah.
+- Pakai kemasan termurah per satuan sebanyak mungkin.
+- Sisa kebutuhan dipenuhi dengan kombinasi kemasan lain, lalu bandingkan beberapa kombinasi.
+- Cek juga pilihan "beli lebih" karena kadang lebih murah daripada pas.
+
+Contoh:
+- Butuh 25 pensil. Pak isi 10 = Rp18.000 (Rp1.800/pensil), pak isi 4 = Rp8.000 (Rp2.000/pensil), satuan = Rp2.500.
+- 2 pak isi 10 + 1 pak isi 4 + 1 satuan = 36.000 + 8.000 + 2.500 = Rp46.500 (pas 25).
+- 2 pak isi 10 + 2 pak isi 4 = Rp52.000 (28 pensil), 3 pak isi 10 = Rp54.000 (30 pensil).
+- Biaya minimum = Rp46.500.
+
+Tips: Setelah dapat satu kombinasi, ubah sedikit (ganti satu kemasan) dan lihat apakah totalnya turun. Biasanya 2–3 kali percobaan sudah cukup.
+
+Jebakan: Kemasan termurah per satuan belum tentu menghasilkan total termurah jika sisanya harus dibeli dengan harga satuan yang mahal.

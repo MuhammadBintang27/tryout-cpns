@@ -1,0 +1,16 @@
+Apa yang diuji:
+- Mencari pasangan perkalian, pembagian, atau pecahan yang nilainya sama tanpa menghitung panjang.
+
+Rumus penting:
+- a × b = (a × k) × (b ÷ k): satu faktor dikali k, faktor lain dibagi k, hasilnya tetap.
+- a ÷ b = (a × k) ÷ (b × k).
+- 12,5% = 1/8; 25% = 1/4; 37,5% = 3/8; 50% = 1/2; 62,5% = 5/8; 75% = 3/4; 87,5% = 7/8.
+- 0,2 = 1/5; 0,4 = 2/5; 33,3% ≈ 1/3; 16,7% ≈ 1/6.
+
+Contoh:
+- 36 × 25 dan 18 × 50: 18 = 36 ÷ 2 dan 50 = 25 × 2, jadi nilainya sama (900).
+- 48 × 15 dan 24 × 32: 24 = 48 ÷ 2, tetapi 32 bukan 15 × 2 (30), jadi tidak sama.
+
+Tips: Bandingkan faktor yang mirip dulu (48 dengan 24). Hitung berapa kali lipatnya, lalu cek apakah faktor lainnya berubah dengan kebalikan yang sama.
+
+Tips: Cek cepat dengan angka satuan. Kalau angka satuan hasil kedua perkalian berbeda, pasti tidak sama.

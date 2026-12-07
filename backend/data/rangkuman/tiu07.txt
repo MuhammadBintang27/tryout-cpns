@@ -1,0 +1,16 @@
+Apa yang diuji:
+- Melanjutkan deret gambar yang berubah mengikuti pola tertentu.
+
+Pola yang sering muncul:
+- Rotasi: berputar 45°, 90°, atau 180° searah atau berlawanan arah jarum jam.
+- Perpindahan posisi: elemen bergeser satu kotak atau satu sudut tiap langkah.
+- Tambah atau kurang elemen: jumlah garis, titik, atau sisi bertambah tetap.
+- Warna atau arsiran: hitam-putih bergantian, atau bagian yang diarsir berpindah.
+- Pola gabungan: dua elemen berubah dengan aturan berbeda dalam satu gambar.
+
+Langkah mengerjakan:
+- Amati SATU elemen saja dari gambar ke-1 sampai terakhir dan tentukan aturannya.
+- Ulangi untuk elemen lain.
+- Gabungkan aturan untuk menebak gambar berikutnya, lalu eliminasi opsi yang tidak cocok.
+
+Tips: Coret opsi yang melanggar satu aturan saja. Biasanya tersisa satu opsi tanpa perlu mencocokkan semua detail.

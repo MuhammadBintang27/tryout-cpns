@@ -1,0 +1,24 @@
+Rumus umum (rencana = jumlah semua tahap):
+- Total pekerjaan selalu tetap, dalam satuan pekerja × hari (atau pekerja × jam × hari).
+- Rencana = jumlah pekerjaan di setiap tahap yang benar-benar terjadi; tahap berhenti dihitung 0.
+P × H = P₁ × h₁ + P₂ × h₂ + ...
+
+Contoh:
+- 20 pekerja, rencana 25 hari. Sudah bekerja 13 hari, lalu berhenti 2 hari. Berapa tambahan pekerja agar tepat waktu?
+20 × 25 = 20 × 13 + 0 × 2 + (20 + x) × 10
+500 = 260 + 200 + 10x
+x = 4
+
+Cara cepat per tipe:
+- Mau lebih cepat: tambahan = pekerja × selisih hari ÷ hari baru.
+- Berhenti atau mulai telat: tambahan = pekerja × hari berhenti ÷ sisa hari kerja.
+- Pekerja keluar: terlambat = pekerja keluar × sisa hari rencana ÷ pekerja tersisa.
+- Pekerja ditambah: lebih cepat = pekerja tambahan × sisa hari rencana ÷ pekerja baru.
+- Jam kerja berubah: P₁ × J₁ × H₁ = P₂ × J₂ × H₂.
+
+Kerja sama dan keran:
+- Misalkan total pekerjaan = KPK dari semua waktu, supaya kecepatan tiap orang bulat.
+- Dua orang bersama: waktu = (x × y) ÷ (x + y).
+- Saluran pembuangan dihitung sebagai kecepatan negatif.
+
+Tips: Hari ketika pekerjaan berhenti tidak dihitung sebagai hari kerja, tetapi tetap mengurangi sisa waktu.

@@ -1,0 +1,14 @@
+Apa yang diuji:
+- Mencari satu gambar yang berbeda dari gambar lainnya.
+
+Ciri pembeda yang sering dipakai:
+- Rotasi vs pencerminan: gambar lain hasil diputar, satu gambar hasil dicerminkan (tidak bisa didapat dengan memutar).
+- Jumlah: sisi, sudut, garis, titik potong, atau elemen berwarna berbeda sendiri.
+- Arah: panah atau ujung elemen menunjuk arah yang tidak sesuai pola.
+- Posisi relatif: urutan elemen searah jarum jam berbeda sendiri.
+
+Langkah mengerjakan:
+- Hitung dulu hal yang mudah dihitung, seperti jumlah sisi dan elemen.
+- Kalau semua sama, cek rotasi atau cermin dengan memperhatikan satu ciri yang asimetris.
+
+Tips: Untuk membedakan rotasi dan cermin, lihat urutan tiga ciri searah jarum jam. Diputar urutannya tetap; dicerminkan urutannya terbalik.

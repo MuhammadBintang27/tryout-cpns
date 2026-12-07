@@ -1,0 +1,27 @@
+Bentuk penarikan kesimpulan:
+- Modus ponens: Jika p maka q; p terjadi → q terjadi.
+- Modus tollens: Jika p maka q; q tidak terjadi → p tidak terjadi.
+- Silogisme: Jika p maka q; jika q maka r → jika p maka r.
+- Disjungsi: p atau q; bukan p → q.
+
+Kuantor (semua dan sebagian):
+- Semua A adalah B; semua B adalah C → semua A adalah C.
+- Sebagian A adalah B; semua B adalah C → sebagian A adalah C.
+- Semua A adalah B; sebagian C bukan B → sebagian C bukan A.
+- Semua A adalah B; tidak ada B yang C → tidak ada A yang C.
+
+Rumus penting:
+- Kontraposisi: (p → q) setara dengan (bukan q → bukan p).
+- Ingkaran "semua A adalah B" = "ada/sebagian A yang bukan B".
+- Ingkaran (p dan q) = bukan p atau bukan q.
+- Ingkaran (p atau q) = bukan p dan bukan q.
+- Ingkaran (jika p maka q) = p dan bukan q.
+
+Contoh:
+- Premis 1: Semua pegawai yang disiplin mendapat bonus.
+- Premis 2: Rina tidak mendapat bonus.
+- Kesimpulan (modus tollens): Rina bukan pegawai yang disiplin.
+
+Jebakan: "Jika p maka q; q terjadi" TIDAK bisa disimpulkan p. "Jika p maka q; bukan p" juga TIDAK bisa disimpulkan bukan q. Dua premis "sebagian" atau dua premis negatif tidak menghasilkan kesimpulan pasti.
+
+Tips: Ubah kalimat ke simbol (p, q, A, B), lalu cocokkan dengan pola di atas. Jika tidak ada pola yang cocok, jawabannya biasanya "tidak dapat disimpulkan".

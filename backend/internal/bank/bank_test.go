@@ -1,6 +1,10 @@
 package bank
 
-import "testing"
+import (
+	"os"
+	"strings"
+	"testing"
+)
 
 func contoh() *Bank {
 	b := &Bank{Materi: map[string][]Materi{}, byID: map[string]soalKat{}}
@@ -91,6 +95,14 @@ func TestBankAsli(t *testing.T) {
 				if (s.Q == "" && s.Teks == "") || (s.P == "" && s.Bahas == "") || (k != "TKP" && s.Kunci == "") || (k == "TKP" && len(s.Skor) == 0) {
 					t.Errorf("soal %s tidak lengkap", s.ID)
 				}
+			}
+		}
+	}
+	// tiap materi utama punya rangkuman; materi "(Part 2)" memakai rangkuman materi utamanya
+	for _, ms := range b.Materi {
+		for _, m := range ms {
+			if _, err := os.Stat("../../data/rangkuman/" + m.ID + ".txt"); err != nil && !strings.HasSuffix(m.Judul, " (Part 2)") {
+				t.Errorf("rangkuman %s (%s) belum ada", m.ID, m.Judul)
 			}
 		}
 	}

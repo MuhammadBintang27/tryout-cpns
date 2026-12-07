@@ -1,0 +1,17 @@
+Apa yang diuji:
+- Melengkapi matriks gambar 3 × 3 berdasarkan pola baris dan kolom.
+
+Pola yang sering muncul:
+- Setiap baris dan kolom berisi set gambar yang sama dengan urutan berbeda (seperti sudoku).
+- Penjumlahan: gambar kolom 1 + kolom 2 = kolom 3 (digabung atau ditumpuk).
+- Pengurangan atau XOR: elemen yang sama di dua gambar hilang, yang berbeda tetap.
+- Perubahan bertahap: jumlah, ukuran, atau rotasi berubah tetap dari kiri ke kanan.
+
+Langkah mengerjakan:
+- Cek pola pada baris 1 dan 2 dulu, lalu terapkan ke baris 3.
+- Kalau baris tidak berpola, cek kolom, lalu diagonal.
+- Perhatikan juga ukuran dan warna, bukan hanya bentuk.
+
+Tips: Pada pola "set yang sama", cukup cari gambar yang belum muncul di baris dan kolom tanda tanya.
+
+Jebakan: Opsi yang bentuknya benar tetapi ukuran atau warnanya berbeda biasanya dipasang sebagai pengecoh.

@@ -1,0 +1,22 @@
+Jenis soal:
+- Urutan atau jadwal (hari, antrean, peringkat).
+- Posisi duduk berjajar atau melingkar.
+- Pasangan atau pengelompokan (siapa dengan siapa, siapa memegang apa).
+
+Langkah mengerjakan:
+- Buat tabel atau garis kosong sesuai jumlah posisi.
+- Isi dulu informasi yang pasti, misalnya "C pada hari Jumat".
+- Lanjut ke informasi berantai yang menempel pada info pasti, misalnya "D sehari sebelum C".
+- Informasi "lebih awal" atau "di antara" dipakai terakhir untuk menyaring kemungkinan.
+- Kalau masih ada beberapa kemungkinan, tulis semuanya lalu uji dengan opsi jawaban.
+
+Contoh:
+- Empat orang P, Q, R, S antre. S paling depan. Q tepat di belakang S. R tidak paling belakang.
+- Urutan: S, Q, lalu R (karena R tidak paling belakang), terakhir P.
+- Jadi yang paling belakang adalah P.
+
+Ingat: "Tepat sebelum/sesudah" berarti bersebelahan. "Sebelum/sesudah" saja berarti boleh berjarak.
+
+Tips: Pada posisi melingkar, tetapkan satu orang di satu titik dulu sebagai patokan, lalu tentukan kanan dan kiri dari sudut pandang orang yang menghadap ke pusat lingkaran.
+
+Jebakan: Pertanyaan "yang PASTI benar" berbeda dengan "yang MUNGKIN benar". Untuk "pasti", opsinya harus benar di semua kemungkinan susunan.

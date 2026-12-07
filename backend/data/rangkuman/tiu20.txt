@@ -1,0 +1,19 @@
+Apa yang diuji:
+- Menarik simpulan yang paling mungkin dari data, tabel, atau beberapa fakta.
+
+Jenis penalaran induktif:
+- Generalisasi: dari beberapa kasus ke simpulan umum.
+- Analogi: dua hal mirip, jadi sifatnya diduga mirip.
+- Sebab-akibat: dari pola kejadian ke dugaan penyebab.
+- Tren: membaca naik-turun data untuk memperkirakan nilai berikutnya.
+
+Langkah mengerjakan:
+- Baca pola data: naik terus, turun terus, naik lalu turun, atau berulang.
+- Pilih simpulan yang paling didukung data dan tidak berlebihan.
+- Buang opsi yang memakai alasan di luar data.
+
+Contoh:
+- Data 4 bulan: 300, 280, 260, 240. Simpulan paling mungkin: bulan berikutnya cenderung turun lagi.
+- Opsi "tepat 220" terlalu pasti; opsi "naik karena ada promo" memakai alasan yang tidak ada di data.
+
+Tips: Kata seperti "kemungkinan", "cenderung", dan "paling mungkin" biasanya lebih tepat daripada angka atau kepastian mutlak.
