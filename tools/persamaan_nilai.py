@@ -862,10 +862,39 @@ TABEL = [(SARING, lambda m: [m[1], m[2], m[3], m[4].capitalize()]),
          (DUA_RUAS, lambda m: [m[1], m[2], m[3], m[4].capitalize() + (' ✓' if m[5] else '')])]
 
 
+KAND = re.compile(r'^[A-E]\. [^→;]+$')                    # judul satu pilihan: bentuk awal (tanpa panah)
+COR = re.compile(r'^([^→(]+?) → ([^(]+?) \((.+)\)$')       # "terurai → hasil (keterangan, coret g)"
+URAI = re.compile(r'^([^→(;:]+?) \(([^()]+)\)$')           # "bentuk (77 = 7 × 11)": angka diuraikan dulu
+
+
+def rantai_tabel(ls, i):
+    """Judul satu pilihan + langkah coretnya -> (banyak baris terpakai, baris tabel markdown), atau None kalau bukan rantai."""
+    if not KAND.match(ls[i]):
+        return None
+    j, baris = i + 1, []
+    while j < len(ls):
+        c, u = COR.match(ls[j]), URAI.match(ls[j])
+        if c:
+            baris.append([c[1], c[2], c[3]])
+        elif u and '=' in u[1] and '=' in u[2]:
+            baris.append([u[1], '–', u[2]])
+        else:
+            break
+        j += 1
+    if not any(b[1] != '–' for b in baris):
+        return None
+    return j - i, [ls[i], '| Sebelum dicoret | Sesudah dicoret | Keterangan |', '|:-:|:-:|:-:|'] + ['| ' + ' | '.join(b) + ' |' for b in baris]
+
+
 def tabelkan(bahas):
-    """Baris pilihan yang bentuknya seragam (minimal 2 berurutan) ditulis sebagai tabel markdown; rantai coret tetap teks."""
+    """Baris pilihan yang bentuknya seragam (minimal 2 berurutan) dan langkah coret ditulis sebagai tabel markdown."""
     ls, out, i = bahas.split(NL), [], 0
     while i < len(ls):
+        rt = rantai_tabel(ls, i)
+        if rt:
+            out += rt[1]
+            i += rt[0]
+            continue
         for pola, isi in TABEL:
             j, baris = i, []
             while j < len(ls) and pola.match(ls[j]):
