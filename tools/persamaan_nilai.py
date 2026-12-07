@@ -555,10 +555,12 @@ def silang(L, R):
     """Saringan digit satuan satu pilihan (pembagi dipindah ke ruas seberang = kali silang)."""
     if not (L['sat'] and R['sat']):
         return None
+    if min(L['v'], R['v']) > 0 and max(L['v'], R['v']) >= 5 * min(L['v'], R['v']):  # beda jauh: kelihatan tanpa menghitung
+        return L['t'], R['t'], False, f"ruas {'kiri' if L['v'] < R['v'] else 'kanan'} jauh lebih kecil"
     ta, da = tampil(L['sat'][0] + fk(*R['sat'][1]))
     tb, db = tampil(R['sat'][0] + fk(*L['sat'][1]))
     assert (da == db) == cocok(L, R), (L['t'], R['t'])
-    return ta, tb, da == db
+    return ta, tb, da == db, ''
 
 
 def hasil(ok):
@@ -634,6 +636,17 @@ def potong(kiri, kanan, silang=False):
         R[j] //= g
         rantai.append(f'{terurai} → {bentuk()} ({ket}, coret {n(g)})')
 
+    def timpang():
+        """Kedua ruas beda jauh (5 kali lipat atau lebih): kelihatan tidak sama tanpa menghitung."""
+        pl, pr = math.prod(L), math.prod(R)
+        return max(pl, pr) >= 5 * min(pl, pr)
+
+    def alasan_timpang():
+        kecil, besar = ('kiri', 'kanan') if math.prod(L) < math.prod(R) else ('kanan', 'kiri')
+        return f'ruas {kecil} jauh lebih kecil daripada ruas {besar}' + hasil(False)
+
+    if timpang():  # sudah timpang sebelum dicoret
+        return bentuk() + ': ' + alasan_timpang()
     tulis('kali silang' if silang else '')
     satu_ = lambda xs: math.prod(x % 10 for x in xs) % 10
     langsung = False
@@ -647,7 +660,7 @@ def potong(kiri, kanan, silang=False):
         return True
 
     while not sama():
-        if len(rantai) > 1 and satu_(L) != satu_(R):  # satuan sudah beda setelah dikecilkan: tidak perlu dicoret sampai habis
+        if len(rantai) > 1 and (timpang() or satu_(L) != satu_(R)):  # timpang atau satuan sudah beda setelah dikecilkan: tidak perlu dicoret sampai habis
             break
         if len(rantai) > 1 and mudah():  # mis. 395 = 79 × 5: langsung dihitung, tidak perlu dicoret lagi
             langsung = True
@@ -700,6 +713,8 @@ def potong(kiri, kanan, silang=False):
     sisa = f'Sisa {kali_teks(L)} dan {kali_teks(R)}'
     if sama():
         return NL.join(rantai) + NL + sisa + hasil(True)
+    if timpang():
+        return NL.join(rantai) + NL + sisa + ': ' + alasan_timpang()
     if langsung:
         hit = '; '.join(f'{kali_teks(xs)} = {n(math.prod(xs))}' for xs in (L, R) if len([x for x in xs if x != 1]) > 1)
         return NL.join(rantai) + NL + sisa + (f', tinggal dihitung: {hit}' if hit else '') + hasil(math.prod(L) == math.prod(R))
@@ -831,7 +846,7 @@ def bahas_dari(ops, ki, mode, lv, cepat, cara):
         gugur = [h for h, x in zip('ABCDE', sar) if not x[2]]
         sisa = [h for h in 'ABCDE' if h not in gugur]
         bahas = (f'Langkah 1, saring digit satuan:\nCaranya: {cara(lv)}.\n' +
-                 '\n'.join(f'{h}. {a} dan {b} → {"lolos" if ok else "gugur"}' for h, (a, b, ok) in zip('ABCDE', sar)))
+                 '\n'.join(f'{h}. {a} dan {b} → {"lolos" if ok else "gugur"}{" (" + ket + ")" if ket else ""}' for h, (a, b, ok, ket) in zip('ABCDE', sar)))
         if mode == 'tidak' and gugur:
             bahas += f'\nHanya {kunci} yang gugur, jadi {kunci} pasti tidak sama. Langsung ketemu, tidak perlu langkah 2.'
             cek_ini = []
@@ -872,9 +887,9 @@ def satu(nama, resep, lv, cepat, cara):
     return teks, bahas, kunci
 
 
-SARING = re.compile(r'^([A-E])\. (.+) dan (.+) → (gugur|lolos)$')
+SARING = re.compile(r'^([A-E])\. (.+) dan (.+) → (gugur|lolos)(?: \((.+)\))?$')
 DUA_RUAS = re.compile(r'^([A-E])\. ([^;]+); ([^;]+?) → (sama|tidak sama)( ✓)?$')
-TABEL = [(SARING, lambda m: [m[1], m[2], m[3], m[4].capitalize()]),
+TABEL = [(SARING, lambda m: [m[1], m[2], m[3], m[4].capitalize() + (f' ({m[5]})' if m[5] else '')]),
          (DUA_RUAS, lambda m: [m[1], m[2], m[3], m[4].capitalize() + (' ✓' if m[5] else '')])]
 
 
