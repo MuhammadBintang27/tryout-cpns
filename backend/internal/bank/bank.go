@@ -21,8 +21,10 @@ const DurasiMenit = 100
 
 type Soal struct {
 	ID    string         `json:"id"`
-	Q     string         `json:"q"`               // gambar soal
-	P     string         `json:"p"`               // gambar pembahasan
+	Q     string         `json:"q,omitempty"`     // gambar soal
+	P     string         `json:"p,omitempty"`     // gambar pembahasan
+	Teks  string         `json:"teks,omitempty"`  // soal teks (pengganti gambar), opsi A-E ikut di dalamnya
+	Bahas string         `json:"bahas,omitempty"` // pembahasan teks
 	Kunci string         `json:"kunci,omitempty"` // TWK & TIU
 	Skor  map[string]int `json:"skor,omitempty"`  // TKP: skor 1-5 per opsi
 }
@@ -76,7 +78,8 @@ func (b *Bank) CariMateri(id string) (Materi, string, bool) {
 type SoalTO struct {
 	ID       string `json:"id"`
 	Kategori string `json:"kategori"`
-	Q        string `json:"q"`
+	Q        string `json:"q,omitempty"`
+	Teks     string `json:"teks,omitempty"`
 }
 
 // urut menyusun semua soal satu kategori bergiliran antar materi supaya tiap topik ikut terwakili.
@@ -132,7 +135,7 @@ func (b *Bank) SusunTryout(paket int) []SoalTO {
 			awal = (paket - 1) * Komposisi[k]
 		}
 		for _, s := range u[min(awal, len(u)):min(awal+Komposisi[k], len(u))] {
-			out = append(out, SoalTO{s.ID, k, s.Q})
+			out = append(out, SoalTO{s.ID, k, s.Q, s.Teks})
 		}
 	}
 	return out
@@ -141,8 +144,10 @@ func (b *Bank) SusunTryout(paket int) []SoalTO {
 type Detail struct {
 	ID       string         `json:"id"`
 	Kategori string         `json:"kategori"`
-	Q        string         `json:"q"`
-	P        string         `json:"p"`
+	Q        string         `json:"q,omitempty"`
+	P        string         `json:"p,omitempty"`
+	Teks     string         `json:"teks,omitempty"`
+	Bahas    string         `json:"bahas,omitempty"`
 	Jawab    string         `json:"jawab"`
 	Kunci    string         `json:"kunci,omitempty"`
 	Skor     map[string]int `json:"skor,omitempty"`
@@ -166,7 +171,7 @@ func (b *Bank) Nilai(ids []string, jawab map[string]string) (Hasil, error) {
 			return h, fmt.Errorf("soal %q tidak ada", id)
 		}
 		j := jawab[id]
-		d := Detail{ID: id, Kategori: s.Kat, Q: s.Q, P: s.P, Jawab: j, Kunci: s.Kunci, Skor: s.Skor}
+		d := Detail{ID: id, Kategori: s.Kat, Q: s.Q, P: s.P, Teks: s.Teks, Bahas: s.Bahas, Jawab: j, Kunci: s.Kunci, Skor: s.Skor}
 		if s.Kat == "TKP" {
 			d.Nilai = s.Skor[j]
 		} else if j != "" && j == s.Kunci {

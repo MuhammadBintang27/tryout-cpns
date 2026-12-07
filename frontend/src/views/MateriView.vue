@@ -3,9 +3,10 @@ import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { useToast } from 'primevue/usetoast'
 import { useConfirm } from 'primevue/useconfirm'
-import { errMsg, get, img, put } from '@/api/http'
+import { errMsg, get, put } from '@/api/http'
 import { katStyle } from '@/utils/kategori'
 import OpsiJawaban from '@/components/OpsiJawaban.vue'
+import SoalIsi from '@/components/SoalIsi.vue'
 
 const route = useRoute()
 const toast = useToast()
@@ -116,7 +117,7 @@ onBeforeUnmount(() => {
             <span class="spacer" />
             <span v-if="tkp" class="chip">Tiap opsi bernilai 1–5</span>
           </div>
-          <div class="soal-frame"><img :src="img(soal.q)" :alt="`Soal nomor ${st.idx + 1}`" class="soal-img" /></div>
+          <SoalIsi :teks="soal.teks" :gambar="soal.q" :alt="`Soal nomor ${st.idx + 1}`" />
 
           <div class="label-kecil">Pilih jawaban</div>
           <OpsiJawaban v-model="jawab" :kunci="soal.kunci" :skor="soal.skor" :tampil="dibuka" />
@@ -143,7 +144,7 @@ onBeforeUnmount(() => {
             </div>
           </div>
           <div class="label-kecil">Pembahasan</div>
-          <div class="soal-frame"><img :src="img(soal.p)" :alt="`Pembahasan soal nomor ${st.idx + 1}`" class="soal-img" /></div>
+          <SoalIsi :teks="soal.bahas" :gambar="soal.p" :alt="`Pembahasan soal nomor ${st.idx + 1}`" />
         </div>
       </div>
 

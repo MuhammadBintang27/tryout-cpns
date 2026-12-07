@@ -2,9 +2,10 @@
 import { computed, onMounted, ref } from 'vue'
 import { useRoute } from 'vue-router'
 import { useToast } from 'primevue/usetoast'
-import { errMsg, get, img } from '@/api/http'
+import { errMsg, get } from '@/api/http'
 import { KAT, URUT, katStyle } from '@/utils/kategori'
 import OpsiJawaban from '@/components/OpsiJawaban.vue'
+import SoalIsi from '@/components/SoalIsi.vue'
 import ScoreRing from '@/components/ScoreRing.vue'
 import CapLulus from '@/components/CapLulus.vue'
 
@@ -90,10 +91,10 @@ onMounted(async () => {
           <span v-if="d.kategori === 'TKP'" :class="['chip', d.nilai === 5 ? 'ok' : '']">Skor {{ d.nilai }}</span>
           <span v-else :class="['chip', d.nilai ? 'ok' : 'bad']">{{ d.nilai ? 'Benar +5' : d.jawab ? 'Salah' : 'Tidak dijawab' }}</span>
         </div>
-        <div class="soal-frame"><img :src="img(d.q)" :alt="`Soal nomor ${idx + 1}`" class="soal-img" /></div>
+        <SoalIsi :teks="d.teks" :gambar="d.q" :alt="`Soal nomor ${idx + 1}`" />
         <div style="margin-top: 18px"><OpsiJawaban :model-value="d.jawab" :kunci="d.kunci" :skor="d.skor" tampil /></div>
         <div class="label-kecil" style="margin-top: 26px">Pembahasan</div>
-        <div class="soal-frame"><img :src="img(d.p)" :alt="`Pembahasan soal nomor ${idx + 1}`" class="soal-img" /></div>
+        <SoalIsi :teks="d.bahas" :gambar="d.p" :alt="`Pembahasan soal nomor ${idx + 1}`" />
         <div class="row" style="margin-top: 20px">
           <button class="btn btn-ghost" :disabled="idx === 0" @click="idx--"><i class="pi pi-arrow-left" /> Sebelumnya</button>
           <span class="spacer" />

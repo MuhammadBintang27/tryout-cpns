@@ -39,6 +39,7 @@ ADMIN_PASSWORD=<password admin pertama>
 ```bash
 pip install pymupdf pillow
 python tools/extract.py
+python tools/soal_cerita.py   # wajib setelah extract: menambah materi TIU soal cerita numerik (soal teks)
 ```
 
 Soal & pembahasan ditampilkan sebagai gambar potongan PDF (tabel, rumus, dan figural tetap utuh). Kunci TWK/TIU

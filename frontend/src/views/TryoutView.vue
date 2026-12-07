@@ -8,6 +8,7 @@ import { load, remove, save } from '@/api/storage'
 import { KAT, URUT, katStyle } from '@/utils/kategori'
 import { auth } from '@/stores/auth'
 import OpsiJawaban from '@/components/OpsiJawaban.vue'
+import SoalIsi from '@/components/SoalIsi.vue'
 import CapLulus from '@/components/CapLulus.vue'
 
 const router = useRouter()
@@ -101,7 +102,7 @@ watch(
   () => to.value?.idx,
   (i) => {
     const n = to.value?.soal[i + 1]
-    if (n) new Image().src = img(n.q)
+    if (n?.q) new Image().src = img(n.q)
   },
 )
 
@@ -216,7 +217,7 @@ onBeforeUnmount(() => {
           <span class="spacer" />
           <span v-if="to.ragu[soal.id]" class="chip ragu">Ragu-ragu</span>
         </div>
-        <div class="soal-frame"><img :src="img(soal.q)" :alt="`Soal nomor ${to.idx + 1}`" class="soal-img" /></div>
+        <SoalIsi :teks="soal.teks" :gambar="soal.q" :alt="`Soal nomor ${to.idx + 1}`" />
         <div class="label-kecil">Pilih jawaban</div>
         <OpsiJawaban v-model="jawab" />
         <div class="row actions">

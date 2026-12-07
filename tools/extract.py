@@ -1,6 +1,7 @@
 """Potong soal & pembahasan dari PDF menjadi gambar WebP + backend/data/bank.json.
 
 Jalankan dari d:/CPNS:  python tools/extract.py
+Setelah itu jalankan tools/soal_cerita.py (bank.json ditulis ulang, materi soal teks ikut hilang).
 Diagnosa tanpa render gambar:  NORENDER=1 python tools/extract.py TIU
 """
 import io, json, os, re, sys, glob

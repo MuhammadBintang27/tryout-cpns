@@ -78,3 +78,26 @@ func TestNilai(t *testing.T) {
 		t.Fatal("id palsu harus ditolak")
 	}
 }
+
+// bank.json asli: setiap soal punya isi (gambar atau teks), pembahasan, dan kunci/skor.
+func TestBankAsli(t *testing.T) {
+	b, err := Load("../../data/bank.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	for k, ms := range b.Materi {
+		for _, m := range ms {
+			for _, s := range m.Soal {
+				if (s.Q == "" && s.Teks == "") || (s.P == "" && s.Bahas == "") || (k != "TKP" && s.Kunci == "") || (k == "TKP" && len(s.Skor) == 0) {
+					t.Errorf("soal %s tidak lengkap", s.ID)
+				}
+			}
+		}
+	}
+	if m, _, ok := b.CariMateri("tiu22"); !ok || len(m.Soal) != 100 {
+		t.Fatal("materi soal cerita numerik (tiu22) harus berisi 100 soal")
+	}
+	if b.JumlahPaket() < 1 {
+		t.Fatal("bank harus cukup untuk minimal 1 paket")
+	}
+}
