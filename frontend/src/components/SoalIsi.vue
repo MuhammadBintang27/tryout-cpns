@@ -179,6 +179,8 @@ h4 {
 }
 
 .opsi {
+  display: grid;
+  grid-template-columns: 26px 1fr;
   padding-left: 4px;
 }
 
@@ -198,8 +200,4 @@ h4 {
   background: var(--kat, var(--accent));
 }
 
-.opsi b {
-  display: inline-block;
-  width: 26px;
-}
 </style>
