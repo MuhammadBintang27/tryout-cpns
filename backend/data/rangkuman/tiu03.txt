@@ -11,6 +11,7 @@ Urutan mengerjakan:
 Kapan saringan digit satuan tidak membantu:
 - Angka yang berakhiran 0 atau 5 (soal ratusan) hampir selalu menghasilkan digit satuan 0 atau 5 di kedua ruas.
 - Soal level susah sengaja dibuat dengan selisih kelipatan 10, jadi digit satuannya sama walaupun nilainya beda.
+- Solusinya: kecilkan dulu, lalu saring satuan lagi. Setelah dibagi faktor yang sama, angka 0 dan 5 hilang dan saringan satuan berguna kembali. Contoh: 720 × 30 dan 480 × 46 sama-sama berakhiran 0. Dibagi 240 jadi 3 × 30 (berakhiran 0) dan 2 × 46 (berakhiran 2), beda, jadi tidak sama.
 - Bentuk persen, desimal, dan akar tidak bisa disaring dengan digit satuan. Langsung pakai cara cepat.
 
 Rumus penting:

@@ -680,7 +680,12 @@ def potong(kiri, kanan, silang=False):
     if sama():
         return NL.join(rantai) + NL + sisa + hasil(True)
     ujung = None
-    for p in KECIL:
+    # satuan lagi setelah dikecilkan: angka 0 dan 5 sudah hilang, jadi saringan satuan berguna kembali
+    sl, sr = math.prod(x % 10 for x in L) % 10, math.prod(x % 10 for x in R) % 10
+    if sl != sr:
+        sat = lambda xs: ' × '.join(n(x) for x in xs if x != 1)
+        ujung = f'Cek satuan: {sat(L)} berakhiran {sl}, {sat(R)} berakhiran {sr}, beda' + hasil(False)
+    for p in ([] if ujung else KECIL):
         x = next((x for x in L + R if x % p == 0 and x <= MAKS.get(p, x)), None)
         if x and (all(y % p for y in R) if x in L else all(y % p for y in L)):
             ruas, lain = ('kiri', 'kanan') if x in L else ('kanan', 'kiri')
