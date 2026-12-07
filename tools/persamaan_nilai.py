@@ -4,6 +4,7 @@ Jalankan dari d:/CPNS (setelah tools/extract.py, karena extract menulis ulang ba
     python tools/persamaan_nilai.py
 8 tipe x 3 level (mudah, sedang, susah) x 20 soal = 480 soal. Tipe baru ditambah di belakang supaya nomor soal lama tetap. Seed tetap, jadi hasilnya selalu sama.
 Setiap ruas dihitung ulang dari teksnya (hitung) supaya angka yang tertulis pasti cocok dengan kunci.
+Pembahasan materi tiu03 (Persamaan Nilai dari .md, jalankan tools/tiu_md.py dulu) ikut diganti ke gaya yang sama.
 Rangkumannya memakai backend/data/rangkuman/tiu03.txt (materi "(Part 2)" ikut materi utamanya).
 """
 import json, math, os, random, re
@@ -750,20 +751,9 @@ def cek(L, R):
     return t
 
 
-def satu(nama, resep, lv, cepat, cara):
-    mode = r.choices(['sama', 'benar', 'tidak'], [6, 2, 2])[0]
-    ki, ops = r.randrange(5), []
-    for i in range(5):
-        jujur = (i == ki) != (mode == 'tidak')
-        while True:
-            L, R = pasangan(r.choice(resep), lv, jujur)
-            if all(L['t'] not in (a['t'], b['t']) and R['t'] not in (a['t'], b['t']) for a, b in ops):
-                break
-        assert not jujur or cocok(L, R) is not False, (L, R)
-        ops.append((L, R))
+def bahas_dari(ops, ki, mode, lv, cepat, cara):
+    """Pembahasan lengkap (saring digit satuan, cek cara cepat, jawaban) dari lima pasang ruas."""
     kunci = 'ABCDE'[ki]
-    teks = (f'{nama} · {LEVEL[lv]}:\n{r.choice(TANYA[mode])}\n\n' +
-            '\n'.join(f'{h}. {L["t"]} sama dengan {R["t"]}' for h, (L, R) in zip('ABCDE', ops)))
     sar = [silang(L, R) for L, R in ops]
     tanda = lambda h: ' ✓' if h == kunci else ''
     if cara and None not in sar:
@@ -788,7 +778,84 @@ def satu(nama, resep, lv, cepat, cara):
     L, R = ops[ki]
     bahas += (f'\n\nCara cepat: {cepat}\n\nJawaban: {kunci}. {L["t"]} '
               f'{"sama dengan" if L["v"] == R["v"] else "tidak sama dengan"} {R["t"]}')
+    return tabelkan(bahas)
+
+
+def satu(nama, resep, lv, cepat, cara):
+    mode = r.choices(['sama', 'benar', 'tidak'], [6, 2, 2])[0]
+    ki, ops = r.randrange(5), []
+    for i in range(5):
+        jujur = (i == ki) != (mode == 'tidak')
+        while True:
+            L, R = pasangan(r.choice(resep), lv, jujur)
+            if all(L['t'] not in (a['t'], b['t']) and R['t'] not in (a['t'], b['t']) for a, b in ops):
+                break
+        assert not jujur or cocok(L, R) is not False, (L, R)
+        ops.append((L, R))
+    kunci = 'ABCDE'[ki]
+    teks = (f'{nama} · {LEVEL[lv]}:\n{r.choice(TANYA[mode])}\n\n' +
+            '\n'.join(f'{h}. {L["t"]} sama dengan {R["t"]}' for h, (L, R) in zip('ABCDE', ops)))
+    bahas = bahas_dari(ops, ki, mode, lv, cepat, cara)
     return teks, bahas, kunci
+
+
+SARING = re.compile(r'^([A-E])\. (.+) dan (.+) → (gugur|lolos)$')
+DUA_RUAS = re.compile(r'^([A-E])\. ([^;]+); ([^;]+?) → (sama|tidak sama)( ✓)?$')
+TABEL = [(SARING, lambda m: [m[1], m[2], m[3], m[4].capitalize()]),
+         (DUA_RUAS, lambda m: [m[1], m[2], m[3], m[4].capitalize() + (' ✓' if m[5] else '')])]
+
+
+def tabelkan(bahas):
+    """Baris pilihan yang bentuknya seragam (minimal 2 berurutan) ditulis sebagai tabel markdown; rantai coret tetap teks."""
+    ls, out, i = bahas.split(NL), [], 0
+    while i < len(ls):
+        for pola, isi in TABEL:
+            j, baris = i, []
+            while j < len(ls) and pola.match(ls[j]):
+                baris.append(isi(pola.match(ls[j])))
+                j += 1
+            if len(baris) >= 2:
+                out += ['| Pilihan | Ruas kiri | Ruas kanan | Hasil |', '|:-:|:-:|:-:|:-:|'] + ['| ' + ' | '.join(b) + ' |' for b in baris]
+                i = j
+                break
+        else:
+            out.append(ls[i])
+            i += 1
+    return NL.join(out)
+
+
+def sisi(t):
+    """Satu ruas soal Persamaan Nilai dari .md (tiu03): "a × b", "a × b × c", atau "c ÷ d"."""
+    x = [int(v.replace('.', '')) for v in re.findall(r'\d[\d.]*', t)]
+    if ' ÷ ' in t:
+        v = F(x[0], x[1])
+        how = None if (v * 10000).denominator == 1 else f'{t} ≈ {n(F(round(float(v) * 1000), 1000))}'  # hasil bagi tidak habis
+        return S(t, v, how, nd=(x[0], x[1]), sat=(fk(x[0]), [x[1]]), bk=('bagi', x[0], x[1]))
+    return S(t, math.prod(x), nd=(math.prod(x), 1), sat=(fk(*x), []), bk=('kali', *x))
+
+
+def ganti_md(materi):
+    """Pembahasan materi tiu03 (dari .md) diganti gaya Part 2. Kunci dihitung ulang dan harus sama dengan kunci .md,
+    kalau tidak soalnya dilewati (pembahasan .md dipertahankan) dan idnya dilaporkan."""
+    ok, lain = 0, []
+    for s in materi['soal']:
+        opsi = re.findall(r'^[A-E]\. (.+)$', s['teks'], re.M)
+        ops = [tuple(sisi(x) for x in o.split(' sama dengan ')) for o in opsi]
+        sama = [i for i, (L, R) in enumerate(ops) if L['v'] == R['v']]
+        if len(sama) == 1:
+            mode, ki = 'sama', sama[0]
+        elif len(sama) == 4:
+            mode, ki = 'tidak', next(i for i in range(5) if i not in sama)
+        else:
+            lain.append(s['id'])
+            continue
+        if 'ABCDE'[ki] != s['kunci']:
+            lain.append(s['id'])
+            continue
+        tipe = TIPE[6 if any(' ÷ ' in o for o in opsi) else 5]
+        s['bahas'] = bahas_dari(ops, ki, mode, 1, tipe[2], tipe[3])
+        ok += 1
+    return ok, lain
 
 
 def buat():
@@ -853,6 +920,10 @@ def main():
     with open(BANK, encoding='utf-8') as fh:
         bank = json.load(fh)
     bank['TIU'] = [m for m in bank['TIU'] if m['id'] != ID] + [{'id': ID, 'judul': JUDUL, 'soal': soal}]
+    md = next((m for m in bank['TIU'] if m['id'] == 'tiu03'), None)  # hasil tools/tiu_md.py
+    if md:
+        ok, lain = ganti_md(md)
+        print(f'pembahasan tiu03 gaya Part 2: {ok} soal; dilewati (kunci/bentuk tidak cocok): {lain}')
     with open(BANK, 'w', encoding='utf-8') as fh:
         json.dump(bank, fh, ensure_ascii=False, separators=(',', ':'))
     print(f'{len(soal)} soal ditulis ke {ID}; sebaran kunci:', dict(sorted(Counter(s["kunci"] for s in soal).items())))
