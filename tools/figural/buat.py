@@ -6,14 +6,24 @@ PDF hasil render ditulis ke Soal/TIU Baru (tidak ikut repo); gambar ke backend/d
 """
 import json, os, shutil, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import kit, serial, beda, ikon, abstrak
+import kit, serial, beda, ikon, abstrak, klasik, garis, pusat, sekat
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 BANK = os.path.join(ROOT, 'backend', 'data', 'bank.json')
 IMG = os.path.join(ROOT, 'backend', 'data', 'img')
 PDF = os.path.join(ROOT, 'Soal', 'TIU Baru')
-MATERI = [('tiu07', 'Serial Gambar', serial, 50), ('tiu08', 'Ketidaksamaan Gambar', beda, 50),
-          ('tiu09', 'Figural 9 Kotak', ikon, 50), ('tiu11', 'Figural Abstrak', abstrak, 60)]
+
+
+class _Serial:                                  # 50 serial lama + sisanya gaya soal SKD asli (klasik)
+    buat = staticmethod(lambda n: serial.buat(50) + klasik.buat(20) + pusat.buat(50) + sekat.buat(50))   # 70 lama + pusat + sekat; yang lama tidak boleh berubah
+
+
+class _Matriks:                                 # ikon 50 lama + garis (id lama tetap, soal baru di belakang)
+    buat = staticmethod(lambda n: ikon.buat(50) + garis.buat(60))
+
+
+MATERI = [('tiu07', 'Serial Gambar', _Serial, 170), ('tiu08', 'Ketidaksamaan Gambar', beda, 50),
+          ('tiu09', 'Figural 9 Kotak', _Matriks, 110), ('tiu11', 'Figural Abstrak', abstrak, 60)]
 
 
 def main():

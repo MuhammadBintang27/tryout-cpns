@@ -8,7 +8,7 @@ from matriks import RUMUS
 
 SEKTOR = {0: (0,), 1: (0, 1), 2: (0, 1, 2)}
 SEKTOR_N = ['satu sektor', 'dua sektor berdampingan', 'tiga sektor']
-PUTAR_N = ['tanpa putaran (0 derajat)', 'diputar 90 derajat searah jarum jam', 'diputar 180 derajat']
+PUTAR_N = ['posisi awal (tidak diputar)', 'diputar seperempat putaran searah jarum jam', 'diputar setengah putaran']
 UK_N = ['kecil', 'sedang', 'besar']
 POLA_N = {'putih': 'polos putih', 'hitam': 'hitam penuh', 'garis': 'arsir garis', 'kisi': 'arsir kisi'}
 INTI_N = {'tanpa': 'tanpa titik', 'hitam': 'titik hitam', 'putih': 'titik putih'}
@@ -19,8 +19,7 @@ TIPE = {
                'putar': ([0, 1, 2], 'Putaran', lambda v: PUTAR_N[v]),
                'inti': (['tanpa', 'hitam', 'putih'], 'Titik di pusat', lambda v: INTI_N[v])},
     'hati': {'jumlah': ([1, 2, 3], 'Jumlah hati', lambda v: f'{v} hati'),
-             'isi': (['hitam', 'putih', 'abu-abu'], 'Warna hati', lambda v: v),
-             'ukuran': ([0, 1, 2], 'Ukuran hati', lambda v: UK_N[v])},
+             'isi': (['hitam', 'putih', 'abu-abu'], 'Warna hati', lambda v: v)},
     'batang': {'kiri': (['putih', 'hitam', 'garis'], 'Pola bagian pertama', lambda v: POLA_N[v]),
                'kanan': (['putih', 'hitam', 'garis'], 'Pola bagian kedua', lambda v: POLA_N[v]),
                'panjang': ([0, 1, 2], 'Panjang batang', lambda v: ['pendek', 'sedang', 'panjang'][v])},
@@ -33,8 +32,7 @@ TIPE['susun'] = {'luar': (BGN, 'Bangun luar', lambda v: v),
                  'pl': (['putih', 'garis', 'kisi', 'hitam'], 'Pola bangun luar', lambda v: POLA_N[v]),
                  'dalam': (BGN, 'Bangun dalam', lambda v: v),
                  'pd': (['putih', 'hitam', 'garis'], 'Pola bangun dalam', lambda v: POLA_N[v]),
-                 'sat': ([0, 1, 2, 3], 'Titik di sudut', lambda v: f'{v} titik' if v else 'tanpa titik'),
-                 'rot': ([0, 20, 40], 'Putaran bangun dalam', lambda v: f'putar {v} derajat')}
+                 'sat': ([0, 1, 2, 3], 'Titik di sudut', lambda v: f'{v} titik' if v else 'tanpa titik')}   # putaran kecil bangun dalam dibuang: tidak terbedakan mata
 HATI_POS = {1: [(0, 0)], 2: [(-0.45, 0), (0.45, 0)], 3: [(-0.45, 0.38), (0.45, 0.38), (0, -0.42)]}
 
 
@@ -42,13 +40,13 @@ def figur(tipe, c):
     if tipe == 'sektor':
         return (('Q', tuple(sorted((q + c['putar']) % 4 for q in SEKTOR[c['pola']])), c['inti']),)
     if tipe == 'hati':
-        uk = [0.26, 0.3, 0.35][c['ukuran']]
+        uk = 0.3
         return tuple(sorted(('H', c['isi'], uk, dx, dy) for dx, dy in HATI_POS[c['jumlah']]))
     if tipe == 'batang':
         return (('B', c['kiri'], c['kanan'], [0.5, 0.7, 0.9][c['panjang']], c['tegak']),)
     if tipe == 'susun':
-        return (('N', c['luar'], c['pl'], c['dalam'], c['pd'], c['sat'], c['rot']),)
-    return (('X', c['pola'], [0.5, 0.7, 0.9][c['ukuran']], c['inti']),)
+        return (('N', c['luar'], c['pl'], c['dalam'], c['pd'], c['sat'], 0),)
+    return (('X', c['pola'], [0.35, 0.6, 0.9][c['ukuran']], c['inti']),)
 
 
 def nama(tipe, c, aktif):
@@ -59,7 +57,7 @@ def spec(rng, huruf, sulit=False):
     tipe = rng.choice(list(TIPE) + ['susun'] * 3)
     attr = TIPE[tipe]
     semua = list(attr)
-    aktif = (rng.sample(semua, 5) if sulit else rng.sample(semua, 3)) if tipe == 'susun' else semua if sulit else rng.sample(semua, 2)
+    aktif = rng.sample(semua, min(len(semua), 3 if sulit else 2))   # soal SKD asli: 2-3 atribut
     dom = {a: rng.sample(attr[a][0], 3) for a in semua}
     rum = {a: rng.choice(['diag', 'anti', 'baris', 'kolom']) for a in aktif}
     while sum(v in ('diag', 'anti') for v in rum.values()) < (2 if sulit else 1):

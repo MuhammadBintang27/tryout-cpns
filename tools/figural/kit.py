@@ -3,6 +3,7 @@
 Satu gambar (figur) = daftar primitif (hashable, urutan tidak penting):
   ('S', bentuk, isi, putar, ukuran, dx, dy)  bentuk di dalam kotak; dx,dy dalam satuan setengah kotak
   ('R',)                                      cincin
+  ('K', sudut)                                kotak hitam di sudut kotak (0 kiri-atas, searah jarum jam)
   ('D', posisi)                               titik di cincin, posisi 0-7 searah jarum jam dari atas
   ('C', jarum_pendek, jarum_panjang)          jam (derajat searah jarum jam dari atas)
 """
@@ -197,22 +198,18 @@ def gambar_ikon(page, cx, cy, half, pr):
         sh.draw_rect(pymupdf.Rect(cx - w, cy - h, cx + w, cy + h))
         sh.finish(color=INK, width=1.5)
         sh.commit()
-    elif t == 'F':                      # kipas garis dari satu titik; sudut dari atas searah jarum jam
-        _, k, ang = pr
-        sh = page.new_shape()
-        for off in {1: [0], 2: [-38, 38], 3: [-55, 0, 55]}[k]:
+    elif t == 'F':                      # kipas garis dari satu titik, tiap ujung bertitik; sudut dari atas searah jarum jam
+        _, k, ang, ujung = pr
+        for off in {1: [0], 2: [-38, 38], 3: [-55, 0, 55], 4: [-66, -22, 22, 66], 5: [-70, -35, 0, 35, 70]}[k]:
             a = math.radians(ang + off)
-            sh.draw_line((cx, cy + 0.05 * half), (cx + 0.55 * half * math.sin(a), cy + 0.05 * half - 0.55 * half * math.cos(a)))
-        sh.finish(color=INK, width=1.8)
-        sh.commit()
-    elif t == 'T':                      # n titik berjajar di sisi 0 atas, 1 kanan, 2 bawah, 3 kiri
-        _, n, sisi = pr
-        for i in range(n):
-            u = (i - (n - 1) / 2) * 0.32
-            dx, dy = [(u, -0.72), (0.72, u), (-u, 0.72), (-0.72, -u)][sisi]
+            x0, y0 = cx, cy + 0.05 * half
+            x1, y1 = x0 + 0.5 * half * math.sin(a), y0 - 0.5 * half * math.cos(a)
             sh = page.new_shape()
-            sh.draw_circle((cx + dx * half, cy + dy * half), 0.08 * half)
-            sh.finish(color=INK, fill=INK)
+            sh.draw_line((x0, y0), (x1, y1))
+            sh.finish(color=INK, width=1.8)
+            if ujung != 'tanpa':
+                sh.draw_circle((x1, y1), 0.1 * half)
+                sh.finish(color=INK, fill=INK if ujung == 'hitam' else (1, 1, 1), width=1.5)
             sh.commit()
     elif t == 'N':                      # bangun bersusun: luar berpola, dalam berputar, titik pengiring
         _, luar, pl, dlm, pd, sat, rot = pr
@@ -286,7 +283,25 @@ def gambar_figur(page, cx, cy, half, prims):
             sh.draw_circle((cx + 0.78 * half * math.cos(a), cy + 0.78 * half * math.sin(a)), 0.07 * half)
             sh.finish(color=INK, fill=INK)
             sh.commit()
-        elif t in 'QHBXFTN':
+        elif t == 'K':                 # kotak hitam di sudut (0 kiri-atas, searah jarum jam)
+            sx, sy = [(-1, -1), (1, -1), (1, 1), (-1, 1)][pr[1]]
+            xa, xb, ya, yb = sorted((cx + sx * 0.5 * half, cx + sx * 0.9 * half)) + sorted((cy + sy * 0.5 * half, cy + sy * 0.9 * half))
+            sh = page.new_shape()
+            sh.draw_rect(pymupdf.Rect(xa, ya, xb, yb))
+            sh.finish(color=INK, fill=INK)
+            sh.commit()
+        elif t == 'L':                 # kumpulan garis (x1, y1, x2, y2) dalam satuan setengah kotak
+            for x1, y1, x2, y2 in pr[1]:   # satu shape per garis: kalau digabung, jalur otomatis ditutup dan muncul garis palsu
+                sh = page.new_shape()
+                sh.draw_line((cx + x1 * half, cy + y1 * half), (cx + x2 * half, cy + y2 * half))
+                sh.finish(color=INK, width=1.6, lineCap=1, closePath=False)
+                sh.commit()
+        elif t == 'P':                 # poligon berisi warna: ('P', isi, ((x, y), ...)) dalam satuan setengah kotak
+            sh = page.new_shape()
+            sh.draw_polyline([(cx + x * half, cy + y * half) for x, y in pr[2]])
+            sh.finish(color=INK, fill=ISI[pr[1]], width=1.3, closePath=True)
+            sh.commit()
+        elif t in 'QHBXFN':
             gambar_ikon(page, cx, cy, half, pr)
         elif t == 'C':
             sh = page.new_shape()
@@ -436,21 +451,22 @@ def kepala(page, y, label, teks=None, lebar_teks=None):
 
 def halaman_soal(doc, spec, n=0):
     page = doc.new_page(width=W, height=1000)
-    y = kepala(page, 14, f'SOAL {n}' if n else 'SOAL')
+    y = 14  # tanpa pil "SOAL n": nomor sudah ditampilkan aplikasi
     y = paragraf(page, 16, y, W - 32, spec['instruksi'], 11, 'helv', (0.18, 0.16, 0.38))
     y += 8
     lay = spec['layout']
     if lay == 'seri':
-        half, gap = 48, 26
-        tot = 5 * 2 * half + 4 * gap
+        n = len(spec['soal']) + 1
+        half, gap = (48 if n == 5 else 56), 26
+        tot = n * 2 * half + (n - 1) * gap
         x0 = (W - tot) / 2
-        for i in range(5):
+        for i in range(n):
             cx = x0 + half + i * (2 * half + gap)
-            if i < 4:
+            if i < n - 1:
                 gambar_figur(page, cx, y + half, half, spec['soal'][i])
             else:
                 tanya(page, cx, y + half, half)
-            if i < 4:
+            if i < n - 1:
                 panah_kecil(page, cx + half + gap / 2, y + half)
         y += 2 * half + 12
         y = baris_opsi(page, y, spec['opsi'], 48, 26)
@@ -490,7 +506,7 @@ def halaman_soal(doc, spec, n=0):
 def halaman_bahas(doc, spec, n=0):
     page = doc.new_page(width=W, height=1000)
     b = spec['bahas']
-    y = kepala(page, 14, f'PEMBAHASAN {n}' if n else 'PEMBAHASAN')
+    y = 14  # tanpa pil "PEMBAHASAN n"
     half = 38
     sh = page.new_shape()
     sh.draw_rect(pymupdf.Rect(10, y - 4, W - 10, y + 2 * half + 4), radius=0.08)
@@ -538,7 +554,7 @@ def buat_materi(kode, judul, specs, pdf_dir, img_dir):
     for n, sp in enumerate(specs, 1):
         simpan(halaman_soal(doc, sp, n), os.path.join(img_dir, kode, f'q{n}.webp'))  # render sebelum halaman berikut dibuat
         simpan(halaman_bahas(doc, sp, n), os.path.join(img_dir, kode, f'p{n}.webp'))
-        out.append({'id': f'{kode}-{n}', 'q': f'{kode}/q{n}.webp', 'p': f'{kode}/p{n}.webp', 'kunci': sp['kunci']})
+        out.append({'id': f'{kode}-{n}', 'q': f'{kode}/q{n}.webp', 'p': f'{kode}/p{n}.webp', 'kunci': sp['kunci'], **({'level': sp['level']} if sp.get('level') else {})})
     doc.save(os.path.join(pdf_dir, f'{judul}.pdf'))
     return {'id': kode, 'judul': judul, 'soal': out}
 
@@ -555,3 +571,11 @@ def kunci_acak(rng, n):
     k = list('ABCDE') * (n // 5 + 1)
     rng.shuffle(k)
     return k[:n]
+
+
+def tingkat(specs):
+    """Beri spec['level'] dari spec['skor'] (kerumitan): sepertiga terendah Mudah, tengah Sedang, tertinggi Sulit. Urutan spec tidak berubah."""
+    urut = sorted(range(len(specs)), key=lambda i: (specs[i]['skor'], i))
+    for r, i in enumerate(urut):
+        specs[i]['level'] = ('Mudah', 'Sedang', 'Sulit')[3 * r // len(specs)]
+    return specs

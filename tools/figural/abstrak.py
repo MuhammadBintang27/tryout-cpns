@@ -5,9 +5,9 @@ from serial import BENTUK_POOL
 
 SL = [(-0.5, -0.5), (0.5, -0.5), (0.5, 0.5), (-0.5, 0.5)]      # kiri-atas, kanan-atas, kanan-bawah, kiri-bawah
 OPS = {
-    'cw': ('diputar 90 derajat searah jarum jam', lambda f: [f[3], f[0], f[1], f[2]]),
-    'ccw': ('diputar 90 derajat berlawanan arah jarum jam', lambda f: [f[1], f[2], f[3], f[0]]),
-    'r180': ('diputar 180 derajat', lambda f: [f[2], f[3], f[0], f[1]]),
+    'cw': ('diputar seperempat putaran searah jarum jam', lambda f: [f[3], f[0], f[1], f[2]]),
+    'ccw': ('diputar seperempat putaran berlawanan arah jarum jam', lambda f: [f[1], f[2], f[3], f[0]]),
+    'r180': ('diputar setengah putaran', lambda f: [f[2], f[3], f[0], f[1]]),
     'fh': ('dicerminkan kiri-kanan', lambda f: [f[1], f[0], f[3], f[2]]),
     'fv': ('dicerminkan atas-bawah', lambda f: [f[3], f[2], f[1], f[0]]),
     'inv': ('warna hitam dan putih ditukar', lambda f: [(b, {'hitam': 'putih', 'putih': 'hitam'}.get(c, c)) for b, c in f]),
@@ -29,7 +29,7 @@ def nama_ops(ops):
 
 
 def spec_analogi(rng, huruf, sulit=False):
-    ops = rng.sample(list(OPS), rng.choice([2, 2, 3] if sulit else [1, 2]))
+    ops = rng.sample(list(OPS), 2 if sulit else 1)      # soal SKD asli: 1-2 aturan
     if set(ops) & {'cw', 'ccw', 'r180', 'fh', 'fv'} == set() and len(ops) == 1 and ops[0] != 'inv':
         return None
 
@@ -40,7 +40,7 @@ def spec_analogi(rng, huruf, sulit=False):
     B, D = terap(A, ops), terap(C, ops)
     if fig_slot(A) == fig_slot(B) or fig_slot(C) == fig_slot(D) or fig_slot(A) == fig_slot(C):
         return None
-    lain = [list(x) for n in ((2, 3) if sulit else (1, 2)) for x in itertools.permutations(OPS, n) if list(x) != ops]
+    lain = [list(x) for n in (1, 2) for x in itertools.permutations(OPS, n) if list(x) != ops]
     rng.shuffle(lain)
     lihat, salah = {fig_slot(D)}, []
     for o in lain:
@@ -106,7 +106,6 @@ SUSUN = {
     'pola_luar': ('pola bangun luar maju satu langkah (polos, garis, kisi, hitam, lalu kembali polos)', lambda c: (c[0], PL[(PL.index(c[1]) + 1) % 4], c[2], c[3], c[4], c[5])),
     'pola_dalam': ('pola bangun dalam maju satu langkah (polos, hitam, garis, lalu kembali polos)', lambda c: (c[0], c[1], c[2], PD[(PD.index(c[3]) + 1) % 3], c[4], c[5])),
     'titik': ('titik di sudut bertambah satu (setelah 3 kembali ke 0)', lambda c: (c[0], c[1], c[2], c[3], (c[4] + 1) % 4, c[5])),
-    'putar': ('bangun dalam diputar 20 derajat', lambda c: (c[0], c[1], c[2], c[3], c[4], (c[5] + 20) % 60)),
 }
 
 
@@ -116,13 +115,13 @@ def fig_susun(c):
 
 def spec_susun(rng, huruf, sulit=False):
     return spec_komposit(rng, huruf, sulit, SUSUN, fig_susun,
-                         lambda: (rng.choice(BGN), rng.choice(PL), rng.choice(BGN), rng.choice(PD), rng.randrange(4), rng.choice([0, 20, 40])))
+                         lambda: (rng.choice(BGN), rng.choice(PL), rng.choice(BGN), rng.choice(PD), rng.randrange(4), 0))   # putaran kecil bangun dalam dibuang: tidak terbedakan mata
 
 
 def spec_komposit(rng, huruf, sulit=False, KOMP=KOMP, fig_komp=fig_komp, acak_fn=None):
     terap_k = lambda c, ops: __import__('functools').reduce(lambda x, o: KOMP[o][1](x), ops, c)
     nama_k = lambda ops: ' lalu '.join(KOMP[o][0] for o in ops)
-    ops = rng.sample(list(KOMP), rng.choice([2, 3] if sulit else [1, 2]))
+    ops = rng.sample(list(KOMP), 2 if sulit else 1)
 
     def acak():
         if acak_fn:
@@ -207,7 +206,8 @@ def spec_jam(rng, huruf, sulit=False):
         'bahas': {
             'ringkas': f'Jam ke-5: jarum pendek {nama_jam(benar[0])}, jarum panjang {nama_jam(benar[1])}.',
             'aturan': 'Ada 2 pola yang berjalan bersamaan, satu untuk tiap jarum.',
-            'poin': [f'Jarum pendek berputar {abs(d1)} derajat {ar(d1)} jarum jam setiap langkah.', (f'Jarum panjang berputar {abs(d2)} derajat {ar(d2)} jarum jam pada langkah pertama, lalu {2 * abs(d2)}, {3 * abs(d2)}, dan {4 * abs(d2)} derajat (langkahnya bertambah).' if acc else f'Jarum panjang berputar {abs(d2)} derajat {ar(d2)} jarum jam setiap langkah.')],
+            'poin': [f'Jarum pendek bergeser {abs(d1) // 30} angka {ar(d1)} jarum jam setiap langkah (dari {nama_jam(a1)} ke {nama_jam(a1 + d1)}, dan seterusnya).',
+                     (f'Jarum panjang bergeser {abs(d2) // 30} angka {ar(d2)} jarum jam pada langkah pertama, lalu {2 * abs(d2) // 30}, {3 * abs(d2) // 30}, dan {4 * abs(d2) // 30} angka (langkahnya bertambah).' if acc else f'Jarum panjang bergeser {abs(d2) // 30} angka {ar(d2)} jarum jam setiap langkah (dari {nama_jam(a2)} ke {nama_jam(a2 + d2)}, dan seterusnya).')],
             'tabel': (['Jarum', 'Gambar 1', 'Gambar 2', 'Gambar 3', 'Gambar 4', 'Gambar 5 (jawaban)'], baris, [1.4, 1, 1, 1, 1, 1.4], ('kolom', 5)),
             'jebakan': [f'pilihan {"ABCDE"[j]}, {t}.' for j, (_, t) in enumerate(daftar) if t],
         },
@@ -257,7 +257,7 @@ def spec_cincin(rng, huruf, sulit=False):
     if len(set(soal)) < 4:
         return None
     ar = 'searah' if s > 0 else 'berlawanan arah'
-    poin = [f'Semua bangun bergeser {abs(s)} posisi ({abs(s) * 45} derajat) {ar} jarum jam pada cincin setiap langkah.']
+    poin = [f'Semua bangun bergeser {abs(s)} posisi {ar} jarum jam pada cincin setiap langkah.']
     if balik:
         poin.append('Warna tiap bangun berganti hitam dan putih setiap langkah.')
     baris = [[b] + [f'{POS_NAMA[v(i)[k][1]]}, {v(i)[k][2]}' for i in range(5)] for k, b in enumerate(bt)]
@@ -277,7 +277,7 @@ def spec_cincin(rng, huruf, sulit=False):
 def buat(n, seed=31):
     rng = random.Random(seed)
     kunci = kunci_acak(rng, n)
-    jenis = [spec_analogi] * (n // 6) + [spec_komposit] * (n // 6) + [spec_susun] * (n // 3) + [spec_jam] * (n // 12) + [spec_cincin] * (n - n // 6 - n // 6 - n // 3 - n // 12)
+    jenis = [spec_analogi] * (n * 2 // 5) + [spec_komposit] * (n // 8) + [spec_susun] * (n // 5) + [spec_cincin] * (n - n * 2 // 5 - n // 8 - n // 5)
     out, sigs = [], set()
     for fn in jenis:
         for _ in range(500):

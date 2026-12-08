@@ -4,7 +4,7 @@ from kit import susun, kunci_acak
 from serial import BENTUK_POOL
 
 FILL = ['hitam', 'putih', 'abu-abu']
-UK = [0.55, 0.8, 1.05]
+UK = [0.4, 0.7, 1.05]
 UK_N = ['kecil', 'sedang', 'besar']
 RUMUS = {'diag': lambda r, c: (r + c) % 3, 'anti': lambda r, c: (c - r) % 3, 'baris': lambda r, c: r, 'kolom': lambda r, c: c}
 SLOT_N = ['kiri-atas', 'tengah-atas', 'kanan-atas', 'kiri-bawah', 'tengah-bawah', 'kanan-bawah']

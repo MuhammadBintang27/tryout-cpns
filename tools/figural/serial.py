@@ -17,14 +17,8 @@ def buat_atribut(rng, kunci, bentuk_tetap, sulit=False):
     if kunci == 'dot':
         p0, s = rng.randrange(8), rng.choice([1, 2, 3, -1, -2, -3])
         arah = 'searah' if s > 0 else 'berlawanan arah'
-        if sulit and rng.random() < 0.4:      # langkah membesar: 1, 2, 3, 4 posisi
-            s = rng.choice([1, -1])
-            arah = 'searah' if s > 0 else 'berlawanan arah'
-            return Atribut('dot', 'Titik pada cincin',
-                           f'Titik hitam bergeser {arah} jarum jam dengan langkah yang bertambah: 1 posisi, lalu 2, lalu 3, lalu 4 posisi (1 posisi = 45 derajat).',
-                           lambda i: (p0 + s * (i * (i + 1) // 2)) % 8, lambda v: POS_NAMA[v])
         return Atribut('dot', 'Titik pada cincin',
-                       f'Titik hitam bergeser {abs(s) * 45} derajat {arah} jarum jam ({abs(s)} posisi) setiap langkah.',
+                       f'Titik hitam bergeser {abs(s)} posisi {arah} jarum jam pada cincin setiap langkah.',
                        lambda i: (p0 + s * i) % 8, lambda v: POS_NAMA[v])
     if kunci == 'isi':
         if rng.random() < 0.5:
@@ -45,9 +39,11 @@ def buat_atribut(rng, kunci, bentuk_tetap, sulit=False):
     if kunci == 'putar':
         r0, st = rng.choice([0, 45, 90, 135, 180, 225, 270, 315]), rng.choice([45, 90, 135, -45, -90])
         arah = 'searah' if st > 0 else 'berlawanan arah'
-        return Atribut('putar', f'Putaran {bentuk_tetap}',
-                       f'{bentuk_tetap.capitalize()} berputar {abs(st)} derajat {arah} jarum jam setiap langkah.',
-                       lambda i: (r0 + st * i) % 360, lambda v: f'putar {v} derajat')
+        n = abs(st) // 45
+        # panah (bukan segitiga): arah tunjuknya jelas; langkah dinyatakan dalam "arah" mata angin, bukan derajat
+        return Atribut('putar', 'Arah panah',
+                       f'Panah berputar {arah} jarum jam. Setiap langkah, ujung panah maju {n} arah ({POS_NAMA[r0 // 45]} lalu {POS_NAMA[(r0 + st) % 360 // 45]}, dan seterusnya).',
+                       lambda i: (r0 + st * i) % 360, lambda v: f'menunjuk ke {POS_NAMA[v // 45]}')
     if kunci == 'ukuran':
         naik = rng.random() < 0.5
         k0, d = (0, 1) if naik else (5, -1)
@@ -57,31 +53,25 @@ def buat_atribut(rng, kunci, bentuk_tetap, sulit=False):
     if kunci == 'arah':
         a0, st = rng.choice([0, 90, 180, 270]), rng.choice([90, -90, 180])
         arah = 'searah' if st > 0 else 'berlawanan arah'
-        return Atribut('arah', 'Arah garis', f'Susunan garis berputar {abs(st)} derajat {arah} jarum jam setiap langkah.',
-                       lambda i: (a0 + st * i) % 360, lambda v: f'putar {v} derajat')
+        sat = {90: 'seperempat putaran', 180: 'setengah putaran'}[abs(st)]
+        return Atribut('arah', 'Arah garis', f'Susunan garis berputar {sat} {arah} jarum jam setiap langkah (arah hadap kipas garis berpindah, misalnya dari {POS_NAMA[a0 // 45]} ke {POS_NAMA[(a0 + st) % 360 // 45]}).',
+                       lambda i: (a0 + st * i) % 360, lambda v: f'menghadap {POS_NAMA[v // 45]}')
     if kunci == 'banyak':
-        p0, gel = rng.randrange(4), [1, 2, 3, 2]
-        return Atribut('banyak', 'Banyak garis', 'Banyak garis naik lalu turun berulang: 1, 2, 3, 2, 1, 2, 3, ...',
-                       lambda i: gel[(p0 + i) % 4], lambda v: f'{v} garis')
-    if kunci == 'n':
         naik = rng.random() < 0.5
-        return Atribut('n', 'Banyak titik', f'Banyak titik {"bertambah" if naik else "berkurang"} 1 setiap langkah.',
-                       (lambda i: 1 + i) if naik else (lambda i: 5 - i), lambda v: f'{v} titik')
-    if kunci == 'sisi':
-        s0, st = rng.randrange(4), rng.choice([1, -1, 2])
-        arah = 'searah' if st > 0 else 'berlawanan arah'
-        return Atribut('sisi', 'Letak titik', f'Titik pindah {abs(st)} sisi kotak {arah} jarum jam setiap langkah.',
-                       lambda i: (s0 + st * i) % 4, lambda v: ['sisi atas', 'sisi kanan', 'sisi bawah', 'sisi kiri'][v])
+        return Atribut('banyak', 'Banyak garis', f'Banyak garis {"bertambah" if naik else "berkurang"} 1 setiap langkah.',
+                       (lambda i: 1 + i) if naik else (lambda i: 5 - i), lambda v: f'{v} garis')
+    if kunci == 'ujung':
+        cyc = rng.sample(['hitam', 'putih', 'tanpa'], 2 if rng.random() < 0.5 else 3)
+        o = rng.randrange(len(cyc))
+        nm = lambda v: 'tanpa titik' if v == 'tanpa' else f'titik {v}'
+        return Atribut('ujung', 'Titik di ujung garis', 'Titik di ujung garis berganti berulang: ' + ', '.join(nm(c) for c in cyc) + '.',
+                       lambda i: cyc[(o + i) % len(cyc)], nm)
     raise ValueError(kunci)
 
 
 def figur(state):
     if state.get('glyph'):
-        pr = [('F', state.get('banyak', 2), state.get('arah', 0))]
-        n = state.get('n', 2 if 'sisi' in state else 0)      # titik hanya digambar bila ikut pola
-        if n:
-            pr.append(('T', n, state.get('sisi', 0)))
-        return tuple(sorted(pr))
+        return (('F', state.get('banyak', 2), state.get('arah', 0), state.get('ujung', 'hitam')),)
     pr = []
     if 'dot' in state:
         pr += [('R',), ('D', state['dot'])]
@@ -91,12 +81,13 @@ def figur(state):
 
 
 def buat_spec(rng, kunci_huruf, sulit=False, glyph=False):
-    aktif = rng.sample(['arah', 'banyak', 'n', 'sisi'] if glyph else ['dot', 'isi', 'bentuk', 'putar', 'ukuran'], rng.choice([3, 3, 4] if sulit else [2, 2, 3]))
+    pool = ['arah', 'banyak', 'ujung'] if glyph else ['dot', 'isi', 'bentuk', 'putar']   # ukuran dibuang: selisih antar langkah terlalu tipis untuk dibedakan
+    aktif = rng.sample(pool, 2)                       # soal SKD asli: 1-2 aturan per soal
     if 'putar' in aktif and 'bentuk' in aktif:
         aktif.remove('bentuk')
-    while len(aktif) < (3 if sulit else 2):
-        aktif.append(next(k for k in (('arah', 'sisi', 'n') if glyph else ('dot', 'isi', 'ukuran')) if k not in aktif))
-    asim = rng.choice(['segitiga', 'panah'])
+    while len(aktif) < 2:
+        aktif.append(next(k for k in (('arah', 'banyak', 'ujung') if glyph else ('dot', 'isi')) if k not in aktif))
+    rng.choice(['segitiga', 'panah']); asim = 'panah'  # urutan rng dijaga; segitiga sama kaki membingungkan arahnya
     tetap_bentuk = asim if 'putar' in aktif else rng.choice(BENTUK_POOL)
     tetap_isi = rng.choice(['hitam', 'putih'])
     at = {k: buat_atribut(rng, k, tetap_bentuk, sulit) for k in aktif}
@@ -115,7 +106,7 @@ def buat_spec(rng, kunci_huruf, sulit=False, glyph=False):
         for i, sebab in ((3, 'masih sama dengan gambar ke-4 (pola tidak dijalankan)'),
                          (5, 'terlalu maju satu langkah (itu pola gambar ke-6)'),
                          (2, 'mundur (itu pola gambar ke-3)')):
-            if a.v(i) != a.v(4) and not (a.kunci == 'n' and not 1 <= a.v(i) <= 5):
+            if a.v(i) != a.v(4) and not (a.kunci == 'banyak' and not 1 <= a.v(i) <= 5):
                 kandidat.append((state(4, {k: a.v(i)}), a, a.v(i), sebab))
     pasangan = [(x, y) for x, y in itertools.combinations(kandidat, 2) if x[1] is not y[1]]
     rng.shuffle(kandidat)
