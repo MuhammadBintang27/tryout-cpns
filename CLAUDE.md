@@ -41,6 +41,7 @@ Migrasi DB baru: `php artisan migrate --force` di server. Cek hasil: `curl https
 - Isi kontak bisnis (email/alamat) di `frontend/src/utils/bisnis.js` masih perlu dilengkapi sebelum aktivasi produksi Midtrans.
 - Akun hosting berbagi 1 core dan batas koneksi MySQL dengan situs lain: jangan uji beban.
 - Jika `bank.json` berubah: `go run ./cmd/exportpaket` di `backend`, simpan ke `laravel/resources/paket.json`, lalu deploy data + paket.json.
+- Setelah mengekspor ulang `paket.json`, jalankan `python tools/ganti_analogi_paket.py` (Go tidak tahu penanda `tryout: false`, jadi Analogi Kata tiu12 kembali masuk). Metadata paket TIU (`kelompok`, `sub`, `tryout`) diisi `python tools/metadata_materi.py`; level soal `python tools/beri_level.py`.
 
 ## Aturan kerja
 

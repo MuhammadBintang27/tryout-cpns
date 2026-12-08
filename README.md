@@ -46,7 +46,7 @@ python tools/tiu_md.py  # mengimpor 12 materi TIU teks dari .md (D:\Work\CPNS\TI
 python tools/persamaan_nilai.py  # menambah TIU Persamaan Nilai (Part 2), 480 soal teks, dan menulis ulang pembahasan Persamaan Nilai (tiu03) ke gaya yang sama
 python tools/twk_baru.py  # wajib setelah extract: menambah materi TWK soal teks (Pilar Negara Part 2, twk06)
 python tools/twk_md.py  # menambah materi TWK twk01-05 dan TKP tkp01-06 (soal teks) dari file .md di D:\Work\CPNS
-python tools/figural/buat.py  # membuat ulang TIU bergambar (tiu07/08/09/11: 50+50+50+60 soal) lewat kode; PDF ke Soal/TIU Baru
+python tools/figural/buat.py  # membuat ulang TIU bergambar (tiu07/08/09/11: 70+50+50+60 soal) lewat kode; PDF ke Soal/TIU Baru
 ```
 
 Soal & pembahasan ditampilkan sebagai gambar potongan PDF (tabel, rumus, dan figural tetap utuh). Kunci TWK/TIU
