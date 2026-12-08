@@ -4,7 +4,9 @@ import { RouterLink, useRoute, useRouter } from 'vue-router'
 import { errMsg, get, post } from '@/api/http'
 import BrandMark from '@/components/BrandMark.vue'
 import PublikLayout from '@/components/PublikLayout.vue'
-import { rupiah } from '@/utils/bisnis'
+import { BISNIS, PENDAFTARAN_BUKA, rupiah } from '@/utils/bisnis'
+
+const wa = `https://wa.me/${BISNIS.whatsapp.replace(/\D/g, '')}?text=${encodeURIComponent('Halo, saya mau daftar MamahSuruhCPNS')}`
 
 // link referal agen: /daftar?kode=ABC123
 const route = useRoute()
@@ -141,7 +143,13 @@ onBeforeUnmount(() => (berhenti = true))
       <div class="grid">
         <section class="card utama">
           <!-- 1. data akun -->
-          <form v-if="tahap === 'isi'" class="form" @submit.prevent="daftar">
+          <div v-if="!PENDAFTARAN_BUKA && tahap === 'isi'" class="form tengah">
+            <i class="ikon pi pi-clock" />
+            <h1 class="display">Pendaftaran online belum dibuka</h1>
+            <p class="muted lead">Sistem pembayaran kami sedang dalam tahap verifikasi. Untuk sementara, daftar lewat WhatsApp dan kami bantu aktivasi akunmu.</p>
+            <a v-if="wa" :href="wa" target="_blank" rel="noopener" class="btn btn-primary cta"><i class="pi pi-whatsapp" /> Daftar via WhatsApp</a>
+          </div>
+          <form v-else-if="tahap === 'isi'" class="form" @submit.prevent="daftar">
             <h1 class="display">Bikin akunmu</h1>
             <p class="muted lead">Tiga isian saja. Akun langsung aktif begitu pembayaran masuk.</p>
 

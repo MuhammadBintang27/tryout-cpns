@@ -11,6 +11,9 @@ export const BISNIS = {
   refundHari: 3,
 }
 
+// false selama Midtrans production masih direview: /daftar menampilkan arahan ke WhatsApp. Ubah ke true setelah aktif.
+export const PENDAFTARAN_BUKA = false
+
 // baris kontak yang masih 'ISI:' disembunyikan dari halaman publik
 export const terisi = (v) => !!v && !v.startsWith('ISI')
 export const kontakTerisi = () => ![BISNIS.email, BISNIS.whatsapp, BISNIS.alamat].some((v) => v.startsWith('ISI'))
