@@ -51,6 +51,16 @@ const jumlahLevel = computed(() => Object.fromEntries(LEVEL.map((l) => [l, mater
 const adaLevel = computed(() => LEVEL.some((l) => jumlahLevel.value[l]))
 const idxTampil = computed(() => (materi.value?.soal || []).map((_, i) => i).filter((i) => !lv.value || materi.value.soal[i].level === lv.value))
 const posisi = computed(() => idxTampil.value.indexOf(st.value.idx))
+// kotak nomor dibagi per halaman supaya materi dengan ratusan soal tidak memanjang ke bawah; halaman ikut soal yang aktif
+const UKURAN = 50
+const hal = ref(0)
+const jmlHal = computed(() => Math.max(1, Math.ceil(idxTampil.value.length / UKURAN)))
+const idxHal = computed(() => idxTampil.value.slice(hal.value * UKURAN, (hal.value + 1) * UKURAN))
+watch(
+  () => [posisi.value, idxTampil.value.length],
+  () => (hal.value = Math.floor(Math.max(posisi.value, 0) / UKURAN)),
+  { immediate: true },
+)
 const pilihLevel = (l) => {
   lv.value = lv.value === l ? '' : l
   if (!idxTampil.value.includes(st.value.idx) && idxTampil.value.length) st.value.idx = idxTampil.value[0]
@@ -205,8 +215,15 @@ onBeforeUnmount(() => {
           <span class="spacer" />
           <button class="btn btn-ghost" style="padding: 7px 12px; font-size: 0.82rem" @click="ulangi">Ulangi</button>
         </div>
+        <div v-if="jmlHal > 1" class="row" style="margin-bottom: 10px">
+          <button class="btn btn-ghost" style="padding: 5px 10px" :disabled="hal === 0" aria-label="Halaman sebelumnya" @click="hal--"><i class="pi pi-angle-left" /></button>
+          <span class="spacer" />
+          <span class="muted" style="font-size: 0.82rem">{{ hal * UKURAN + 1 }}–{{ Math.min((hal + 1) * UKURAN, idxTampil.length) }} dari {{ idxTampil.length }}</span>
+          <span class="spacer" />
+          <button class="btn btn-ghost" style="padding: 5px 10px" :disabled="hal >= jmlHal - 1" aria-label="Halaman berikutnya" @click="hal++"><i class="pi pi-angle-right" /></button>
+        </div>
         <div class="nomor-grid">
-          <button v-for="i in idxTampil" :key="materi.soal[i].id" :class="[status(materi.soal[i]), { aktif: i === st.idx }]" @click="ke(i)">{{ i + 1 }}</button>
+          <button v-for="i in idxHal" :key="materi.soal[i].id" :class="[status(materi.soal[i]), { aktif: i === st.idx }]" @click="ke(i)">{{ i + 1 }}</button>
         </div>
         <div class="legend">
           <span><i style="background: var(--accent)" /> Dijawab</span>
