@@ -23,7 +23,7 @@ const CONTOH = {
     ],
   },
   TIU: {
-    materi: 'Persamaan Nilai · Kali dan Bagi',
+    materi: 'Kemampuan Numerik',
     soal: "Pasangan bentuk hitung yang hasilnya sama adalah ...",
     opsi: {"A": "59 × 7 sama dengan 2.472 ÷ 6", "B": "790 ÷ 5 sama dengan 79 × 2", "C": "72 × 4 sama dengan 2.628 ÷ 9", "D": "4 × 64 sama dengan 1.300 ÷ 5", "E": "1.560 ÷ 6 sama dengan 126 × 2"},
     kunci: 'B',
