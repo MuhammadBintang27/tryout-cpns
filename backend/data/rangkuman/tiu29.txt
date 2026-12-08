@@ -1,0 +1,26 @@
+Soal perbandingan usia: ubah perbandingan menjadi "bagian", cari satu bagian lebih dulu.
+
+Langkah cepat:
+1. Tulis usia sebagai bagian. Perbandingan 12 : 7 berarti usia = 12k dan 7k.
+2. Cari k dari informasi yang ada:
+   - Diketahui jumlah usia: (12 + 7)k = jumlah → k = jumlah : 19.
+   - Diketahui selisih usia: (12 - 7)k = selisih → k = selisih : 5.
+3. Usia = bagian × k. Contoh: jumlah 57 → k = 57 : 19 = 3, usia Arumi = 7 × 3 = 21.
+4. Terakhir geser waktunya sesuai pertanyaan (tahun yang lalu = dikurangi, tahun lagi = ditambah).
+
+Aturan geser waktu:
+- Untuk n tahun yang lalu atau n tahun lagi, SEMUA orang bergeser n tahun.
+- Jumlah usia dua orang bergeser 2 × n.
+- Selisih usia tidak pernah berubah.
+
+Perbandingan berubah (n tahun lagi menjadi r : s):
+- Usia sekarang pk dan qk. Tulis (pk + n) : (qk + n) = r : s, lalu kali silang: s(pk + n) = r(qk + n).
+- Selesaikan k, baru hitung usia sekarang.
+
+Bentuk "m kali":
+- Usia A = m kali usia B → tulis A = mB, lalu masukkan ke jumlah atau selisih yang diketahui.
+
+Jebakan:
+- Lupa menggeser waktu: yang dicari seringkali usia di masa lalu atau masa depan, bukan sekarang.
+- Perbandingan yang diberikan "n tahun yang lalu" belum berlaku sekarang. Tambahkan n dulu.
+- Jangan tertukar urutan: 12 : 7 untuk A dan B berarti A = 12 bagian.

@@ -1,25 +1,25 @@
 Apa yang diuji:
-- Melengkapi matriks berisi simbol abstrak (bintang, bulan, petir, awan, gelombang, dan lainnya) yang muncul, hilang, berpindah, atau berganti warna.
+- Analogi gambar: gambar 1 berubah menjadi gambar 2 mengikuti suatu aturan. Terapkan aturan yang sama pada gambar 3, lalu pilih gambar yang tepat untuk menggantikan tanda tanya.
 
-Pola yang sering muncul:
-- Kuota: setiap simbol muncul dengan jumlah tertentu di setiap baris atau kolom (misalnya tiap simbol tepat dua kali per baris).
-- Ganti versi: simbol berganti antara hitam dan putih (terisi dan garis), dan setiap versi muncul dengan jumlah tertentu.
-- Pindah posisi: simbol bergeser sudut secara teratur (kiri atas, kanan atas, kanan bawah, kiri bawah).
-- Gabungan: kotak 1 + kotak 2 = kotak 3, simbol yang sama saling meniadakan atau bergabung.
-
-Metode tabel cacah:
-- Buat tabel: baris = simbol, kolom = kotak.
-- Isi jumlah dan versi (hitam atau putih) setiap simbol di setiap kotak pada baris 1 dan 2.
-- Temukan aturan jumlahnya, lalu tentukan simbol apa yang masih "kurang" di baris 3.
+Perubahan yang sering muncul:
+- Pindah posisi: sebuah bentuk kecil berpindah sudut (misalnya dari kiri bawah ke kiri atas).
+- Ganti warna atau arsiran: putih, hitam, dan arsir saling bertukar.
+- Ganti bentuk: segilima menjadi segienam, segitiga menjadi jajargenjang, dan seterusnya.
+- Bentuk luar dan bentuk dalam bertukar tempat.
+- Titik di pojok bertambah, berkurang, atau berpindah.
+- Rotasi, ukuran, atau jumlah bentuk berubah.
+- Gabungan: satu soal bisa memuat dua atau tiga perubahan sekaligus.
 
 Contoh:
-- Baris 1 dan 2 masing-masing memuat bulan, bintang, dan petir tepat dua kali, satu versi hitam dan satu versi putih.
-- Di baris 3, dua kotak pertama sudah memuat bulan hitam, bulan putih, bintang putih, dan petir hitam.
-- Maka kotak ketiga harus memuat bintang hitam dan petir putih.
+- Gambar 1: bintang putih dan segitiga kecil di kiri bawah. Gambar 2: bintang yang sama, segitiga kecil pindah ke kiri atas.
+- Aturannya "bentuk kecil pindah ke sudut kiri atas". Pada gambar 3 (segitiga besar dan tanda plus kecil di kanan atas), tanda plus berpindah ke kiri atas, sedangkan segitiga besar tetap.
 
 Langkah mengerjakan:
-- Kerjakan satu simbol per satu waktu.
-- Catat jumlah DAN warnanya; banyak opsi hanya berbeda di warna.
-- Gunakan opsi untuk mengeliminasi: coret opsi yang memuat simbol yang sudah "habis kuotanya".
+1. Bandingkan gambar 1 dan gambar 2 satu unsur demi satu unsur: bentuk luar, bentuk dalam, warna, titik pojok, posisi.
+2. Tulis perubahan yang terjadi pada tiap unsur (misalnya "luar jadi arsir, dalam tetap hitam, titik bertambah satu").
+3. Terapkan daftar perubahan itu pada gambar 3, unsur demi unsur.
+4. Coret opsi yang menyalahi satu saja perubahan. Biasanya dua atau tiga opsi gugur dari satu unsur.
 
-Tips: Pola satu simbol biasanya cukup untuk mengeliminasi 2–3 opsi. Sisanya dibedakan dengan memeriksa warna simbol kedua.
+Tips: Jangan menebak aturan dari satu unsur saja. Kalau dua opsi tersisa, periksa unsur yang belum kamu cek (titik pojok dan warna isi paling sering menjadi pembeda).
+
+Jebakan: Opsi pengecoh biasanya benar di sebagian besar unsur tetapi salah di satu unsur, misalnya warna dibalik padahal harus tetap, atau titik pojok ketinggalan.

@@ -1,0 +1,30 @@
+Deret tabel: tiga kolom (K1, K2, K3) dengan aturan yang SAMA di setiap baris. Satu sel berisi x, cari nilainya.
+
+Langkah cepat:
+1. Ambil baris yang lengkap (tanpa x). Jangan mulai dari baris yang ada x.
+2. Coba tiga operasi dasar pada K1 dan K2: K1 + K2, K1 - K2, K1 × K2.
+3. Bandingkan hasilnya dengan K3 dan lihat selisihnya.
+   - Selisih 0: aturannya persis operasi itu.
+   - Selisih SAMA di semua baris: ada angka tambahan tetap. Contoh: K1 × K2 + 3.
+   - Selisih BERUBAH-UBAH: ada suku K1 atau K2 yang ikut. Contoh: K1 × K2 + K1.
+4. Uji aturan itu di SEMUA baris lengkap, baru pakai ke baris x.
+5. Kalau x ada di K1 atau K2, masukkan aturan ke baris itu lalu selesaikan seperti persamaan biasa.
+
+Pola yang sering muncul:
+- Dasar: K1 + K2, K1 - K2, K1 × K2, atau ditambah/dikurangi angka tetap.
+- Menengah: 2 × K1 + K2, K1 + 2 × K2, K1 × K2 + K1, 2 × (K1 + K2).
+- Sulit: K1² + K2, K1 × K2 + (K1 - K2), K1 × K2 - (K1 + K2).
+- HOTS: K1² - K2², (K1 + K2)², K1² × K2, K1³ - K2.
+
+Tanda-tanda:
+- K3 jauh lebih besar dari K1 dan K2 → curigai kali atau pangkat.
+- K3 lebih kecil dari K1 → ada pengurangan.
+- K3 dekat dengan K1 + K2 → kemungkinan penjumlahan ditambah angka tetap.
+
+Hafalkan:
+- Kuadrat 1-15: 1, 4, 9, 16, 25, 36, 49, 64, 81, 100, 121, 144, 169, 196, 225.
+- Pangkat tiga 1-9: 1, 8, 27, 64, 125, 216, 343, 512, 729.
+
+Jebakan:
+- Jangan berhenti di satu baris: dua aturan bisa cocok di satu baris, tapi hanya satu yang cocok di semuanya.
+- Perhatikan tanda: K1 - K2 dan K2 - K1 memberi hasil berbeda.
