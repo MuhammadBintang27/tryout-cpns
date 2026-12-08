@@ -15,7 +15,13 @@ class TryoutController
         $out = [];
         foreach (Bank::KATEGORI as $k) {
             foreach (Bank::get()->materi[$k] ?? [] as $m) {
-                $out[$k][] = ['id' => $m['id'], 'judul' => $m['judul'], 'jumlah' => count($m['soal'])];
+                $row = ['id' => $m['id'], 'judul' => $m['judul'], 'jumlah' => count($m['soal'])]
+                    + array_intersect_key($m, ['kelompok' => 1, 'sub' => 1]);
+                // sebaran tingkat (Mudah/Sedang/Sulit) untuk pratinjau di halaman Belajar; hanya bila soalnya bertanda level
+                if ($lv = array_count_values(array_filter(array_column($m['soal'], 'level')))) {
+                    $row['level'] = $lv;
+                }
+                $out[$k][] = $row;
             }
         }
 
@@ -29,10 +35,10 @@ class TryoutController
             return Respon::gagal(404, 'Materi tidak ditemukan');
         }
         [$m, $k] = $c;
-        // rangkuman di data/rangkuman/<id>.txt; materi "(Part 2)" memakai rangkuman materi utamanya
+        // rangkuman di data/rangkuman/<id>.txt; materi "(Part n)" memakai rangkuman materi utamanya
         $rid = $m['id'];
-        if (str_ends_with($m['judul'], ' (Part 2)')) {
-            $dasar = substr($m['judul'], 0, -strlen(' (Part 2)'));
+        if (preg_match('/^(.*) \(Part \d+\)$/', $m['judul'], $p)) {
+            $dasar = $p[1];
             foreach ($bank->materi[$k] as $x) {
                 if ($x['judul'] === $dasar) {
                     $rid = $x['id'];

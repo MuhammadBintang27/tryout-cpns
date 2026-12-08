@@ -127,7 +127,8 @@ h1,
 
 .grid-cards {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  /* minimal 250px, dan tidak pernah lebih dari 4 kolom (lebar minimal kolom = seperempat lebar wadah) */
+  grid-template-columns: repeat(auto-fill, minmax(max(250px, calc((100% - 36px) / 4)), 1fr));
   gap: 12px;
 }
 

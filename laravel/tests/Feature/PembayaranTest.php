@@ -74,6 +74,13 @@ class PembayaranTest extends TestCase
         $this->daftar(['kode' => 'NGAWUR'], 'peserta2')->assertStatus(400)->assertJsonPath('message', 'Kode referal tidak valid');
     }
 
+    public function test_kode_tes_menagih_3000_hanya_bila_diaktifkan_di_env(): void
+    {
+        $this->daftar(['kode' => 'RAHASIA'])->assertStatus(400); // KODE_TES kosong: dianggap kode referal biasa
+        config(['cpns.kode_tes' => 'RAHASIA']);
+        $this->daftar(['kode' => 'rahasia'], 'peserta2')->assertOk()->assertJsonPath('data.bayar', 3000)->assertJsonPath('data.diskon', 0);
+    }
+
     public function test_agen_tidak_bisa_pakai_kode_sendiri_dan_username_ganda_ditolak(): void
     {
         $this->agen();

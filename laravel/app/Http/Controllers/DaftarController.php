@@ -54,8 +54,10 @@ class DaftarController
             return Respon::gagal(409, 'Username sudah dipakai');
         }
 
+        // Kode rahasia untuk tes bayar nominal kecil; hanya aktif selama KODE_TES terisi di .env server.
+        $tes = config('cpns.kode_tes') !== '' && hash_equals(config('cpns.kode_tes'), $kode);
         $agen = null;
-        if ($kode !== '') {
+        if ($kode !== '' && ! $tes) {
             $agen = DB::table('agen')->join('users', 'users.id', '=', 'agen.user_id')
                 ->where('agen.kode', $kode)->where('users.aktif', 1)->select('agen.user_id', 'users.username')->first();
             if (! $agen) {
@@ -66,7 +68,7 @@ class DaftarController
             }
         }
 
-        $harga = config('cpns.harga');
+        $harga = $tes ? config('cpns.harga_tes') : config('cpns.harga');
         $diskon = $agen ? config('cpns.diskon_referal') : 0;
         $bayar = $harga - $diskon;
         $orderId = 'CPNS-'.now()->format('ymdHis').'-'.bin2hex(random_bytes(3));

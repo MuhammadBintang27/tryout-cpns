@@ -44,6 +44,21 @@ const ringkas = computed(() => {
 const ke = (i) => {
   if (i >= 0 && i < materi.value.soal.length) st.value.idx = i
 }
+// filter level (Mudah/Sedang/Sulit) hanya muncul bila soalnya bertanda `level`; nomor soal tetap nomor asli, progres tidak berubah
+const LEVEL = ['Mudah', 'Sedang', 'Sulit']
+const lv = ref('')
+const jumlahLevel = computed(() => Object.fromEntries(LEVEL.map((l) => [l, materi.value?.soal.filter((x) => x.level === l).length || 0])))
+const adaLevel = computed(() => LEVEL.some((l) => jumlahLevel.value[l]))
+const idxTampil = computed(() => (materi.value?.soal || []).map((_, i) => i).filter((i) => !lv.value || materi.value.soal[i].level === lv.value))
+const posisi = computed(() => idxTampil.value.indexOf(st.value.idx))
+const pilihLevel = (l) => {
+  lv.value = lv.value === l ? '' : l
+  if (!idxTampil.value.includes(st.value.idx) && idxTampil.value.length) st.value.idx = idxTampil.value[0]
+}
+const geser = (d) => {
+  const n = idxTampil.value[posisi.value + d]
+  if (n !== undefined) st.value.idx = n
+}
 const bukaPembahasan = () => (st.value.buka[soal.value.id] = true)
 const ulangi = () =>
   confirm.require({
@@ -59,8 +74,8 @@ const tombol = (e) => {
   if (!materi.value || tab.value !== 'soal' || e.target.closest('input, textarea') || e.ctrlKey || e.metaKey || e.altKey) return
   const h = e.key.toUpperCase()
   if ('ABCDE'.includes(h) && h.length === 1 && !dibuka.value) jawab.value = h
-  else if (e.key === 'ArrowRight') ke(st.value.idx + 1)
-  else if (e.key === 'ArrowLeft') ke(st.value.idx - 1)
+  else if (e.key === 'ArrowRight') geser(1)
+  else if (e.key === 'ArrowLeft') geser(-1)
   else if (e.key === 'Enter' && !dibuka.value) bukaPembahasan()
 }
 
@@ -128,11 +143,27 @@ onBeforeUnmount(() => {
       </div>
     </div>
 
-    <div v-else class="layout-soal" style="margin-top: 18px">
+    <div v-if="tab === 'soal' && adaLevel" class="row" style="margin-top: 18px; gap: 8px; flex-wrap: wrap" role="group" aria-label="Filter tingkat kesulitan">
+      <span class="muted" style="font-size: 0.85rem">Tingkat:</span>
+      <button :class="['btn', lv ? 'btn-ghost' : 'btn-primary']" style="padding: 6px 14px; font-size: 0.85rem" @click="lv = ''">Semua {{ materi.soal.length }}</button>
+      <button
+        v-for="l in LEVEL.filter((x) => jumlahLevel[x])"
+        :key="l"
+        :class="['btn', lv === l ? 'btn-primary' : 'btn-ghost']"
+        style="padding: 6px 14px; font-size: 0.85rem"
+        :aria-pressed="lv === l"
+        @click="pilihLevel(l)"
+      >
+        {{ l }} {{ jumlahLevel[l] }}
+      </button>
+    </div>
+
+    <div v-if="tab === 'soal'" class="layout-soal" style="margin-top: 18px">
       <div>
         <div class="card">
           <div class="row" style="margin-bottom: 14px">
             <span class="chip kat">{{ materi.kategori }}</span>
+            <span v-if="soal.level" class="chip">{{ soal.level }}</span>
             <b>Soal {{ st.idx + 1 }} <span class="muted" style="font-weight: 500">dari {{ materi.soal.length }}</span></b>
             <span class="spacer" />
             <span v-if="tkp" class="chip">Tiap opsi bernilai 1–5</span>
@@ -143,10 +174,10 @@ onBeforeUnmount(() => {
           <OpsiJawaban v-model="jawab" :kunci="soal.kunci" :skor="soal.skor" :tampil="dibuka" />
 
           <div class="row actions">
-            <button class="btn btn-ghost" :disabled="st.idx === 0" @click="ke(st.idx - 1)"><i class="pi pi-arrow-left" /> Sebelumnya</button>
+            <button class="btn btn-ghost" :disabled="posisi <= 0" @click="geser(-1)"><i class="pi pi-arrow-left" /> Sebelumnya</button>
             <span class="spacer" />
             <button v-if="!dibuka" class="btn btn-primary" @click="bukaPembahasan">Lihat pembahasan</button>
-            <button class="btn btn-ghost" :disabled="st.idx === materi.soal.length - 1" @click="ke(st.idx + 1)">Berikutnya <i class="pi pi-arrow-right" /></button>
+            <button class="btn btn-ghost" :disabled="posisi < 0 || posisi >= idxTampil.length - 1" @click="geser(1)">Berikutnya <i class="pi pi-arrow-right" /></button>
           </div>
         </div>
 
@@ -175,7 +206,7 @@ onBeforeUnmount(() => {
           <button class="btn btn-ghost" style="padding: 7px 12px; font-size: 0.82rem" @click="ulangi">Ulangi</button>
         </div>
         <div class="nomor-grid">
-          <button v-for="(s, i) in materi.soal" :key="s.id" :class="[status(s), { aktif: i === st.idx }]" @click="ke(i)">{{ i + 1 }}</button>
+          <button v-for="i in idxTampil" :key="materi.soal[i].id" :class="[status(materi.soal[i]), { aktif: i === st.idx }]" @click="ke(i)">{{ i + 1 }}</button>
         </div>
         <div class="legend">
           <span><i style="background: var(--accent)" /> Dijawab</span>

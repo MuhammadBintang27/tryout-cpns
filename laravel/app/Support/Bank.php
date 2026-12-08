@@ -87,7 +87,8 @@ class Bank
             return $out;
         }
         foreach (self::KATEGORI as $k) {
-            foreach (array_slice($this->urut($k), 0, self::KOMPOSISI[$k]) as $s) {
+            $pilih = $k === 'TIU' ? $this->pilihTIU(self::KOMPOSISI[$k]) : array_slice($this->urut($k), 0, self::KOMPOSISI[$k]);
+            foreach ($pilih as $s) {
                 $out[] = $this->soalTO($s + ['kat' => $k]);
             }
         }
@@ -110,12 +111,17 @@ class Bank
     /** Semua soal satu kategori bergiliran antar materi supaya tiap topik ikut terwakili. */
     private function urut(string $k): array
     {
-        $pool = array_map(function ($m) {
-            $s = $m['soal'];
+        return $this->gilir(array_map(fn ($m) => $m['soal'], $this->materi[$k] ?? []));
+    }
+
+    /** @param list<list<array>> $pool daftar soal per materi; hasilnya diacak lalu diambil bergiliran antar materi */
+    private function gilir(array $pool): array
+    {
+        $pool = array_map(function ($s) {
             shuffle($s);
 
             return $s;
-        }, $this->materi[$k] ?? []);
+        }, $pool);
         shuffle($pool);
         $out = [];
         for ($ada = true; $ada;) {
@@ -130,6 +136,39 @@ class Bank
         }
 
         return $out;
+    }
+
+    /** Jatah tingkat TIU untuk try out acak (jumlahnya = KOMPOSISI['TIU']); '' = soal tanpa level (mis. soal gambar). */
+    public const KUOTA_LEVEL_TIU = ['Mudah' => 9, 'Sedang' => 14, 'Sulit' => 9, '' => 3];
+
+    /**
+     * TIU acak: tiap tingkat diambil sesuai jatah, tetap bergiliran antar materi di dalam tingkat itu, lalu diacak.
+     * Bila satu tingkat kekurangan soal, kekurangannya diisi dari sisa tingkat lain.
+     */
+    private function pilihTIU(int $n): array
+    {
+        $per = [];
+        foreach ($this->materi['TIU'] ?? [] as $m) {
+            if (($m['tryout'] ?? true) === false) {
+                continue; // mis. Analogi Kata: tidak ada di kisi-kisi SKD 2026
+            }
+            foreach ($m['soal'] as $s) {
+                $per[$s['level'] ?? ''][$m['id']][] = $s;
+            }
+        }
+        $out = $sisa = [];
+        foreach (self::KUOTA_LEVEL_TIU as $lv => $q) {
+            $urut = $this->gilir(array_values($per[$lv] ?? []));
+            array_push($out, ...array_slice($urut, 0, $q));
+            array_push($sisa, ...array_slice($urut, $q));
+        }
+        if (count($out) < $n) {
+            shuffle($sisa);
+            array_push($out, ...array_slice($sisa, 0, $n - count($out)));
+        }
+        shuffle($out);
+
+        return array_slice($out, 0, $n);
     }
 
     /** TWK/TIU benar 5, salah/kosong 0. TKP skor opsi 1-5, kosong 0. */

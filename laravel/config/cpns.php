@@ -10,6 +10,8 @@ return [
     // paket dan agen (rupiah bulat)
     'harga' => (int) env('HARGA_PAKET', 47000),
     'harga_coret' => (int) env('HARGA_CORET', 99000), // harga awal yang dicoret di tampilan; hanya hiasan, bukan yang ditagih
+    'kode_tes' => strtoupper(trim((string) env('KODE_TES', ''))), // kosong = fitur tes mati
+    'harga_tes' => 3000,
     'diskon_referal' => (int) env('DISKON_REFERAL', 2000),
     'tahan_hari' => (int) env('KOMISI_TAHAN_HARI', 7), // komisi baru bisa dicairkan setelah masa ini (risiko refund)
     'min_pencairan' => (int) env('MIN_PENCAIRAN', 50000),
