@@ -12,7 +12,8 @@ export const BISNIS = {
 }
 
 // false selama Midtrans production masih direview: /daftar menampilkan arahan ke WhatsApp. Ubah ke true setelah aktif.
-export const PENDAFTARAN_BUKA = true // SEMENTARA untuk uji sandbox; kembalikan ke false sebelum dibiarkan terbuka
+// Backend ikut menolak /api/daftar selama MIDTRANS_PRODUCTION=false (kecuali KODE_TES), jadi keduanya dibuka bersamaan.
+export const PENDAFTARAN_BUKA = false
 
 // baris kontak yang masih 'ISI:' disembunyikan dari halaman publik
 export const terisi = (v) => !!v && !v.startsWith('ISI')

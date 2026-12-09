@@ -40,6 +40,12 @@ class DaftarController
         $nama = trim((string) ($f['nama'] ?? ''));
         $pass = (string) ($f['password'] ?? '');
         $kode = strtoupper(trim((string) ($f['kode'] ?? '')));
+        // Kode rahasia untuk tes bayar nominal kecil; hanya aktif selama KODE_TES terisi di .env server.
+        $tes = config('cpns.kode_tes') !== '' && hash_equals(config('cpns.kode_tes'), $kode);
+        // sandbox = pembayaran bohongan: pendaftaran publik ditutup sampai Midtrans produksi (pemilik tetap bisa uji pakai KODE_TES)
+        if (! config('cpns.midtrans.production') && ! $tes) {
+            return Respon::gagal(403, 'Pendaftaran online belum dibuka, silakan daftar lewat WhatsApp');
+        }
         $g = ! empty($f['google']) ? Google::verifikasi($f['google']) : null;
 
         if (! empty($f['google']) && ! $g) {
@@ -80,8 +86,6 @@ class DaftarController
             return Respon::gagal(409, 'Email sudah terdaftar, silakan masuk');
         }
 
-        // Kode rahasia untuk tes bayar nominal kecil; hanya aktif selama KODE_TES terisi di .env server.
-        $tes = config('cpns.kode_tes') !== '' && hash_equals(config('cpns.kode_tes'), $kode);
         $agen = null;
         if ($kode !== '' && ! $tes) {
             $agen = DB::table('agen')->join('users', 'users.id', '=', 'agen.user_id')

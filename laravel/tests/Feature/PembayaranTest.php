@@ -39,6 +39,14 @@ class PembayaranTest extends TestCase
         return $this->postJson('/api/daftar', $extra + ['username' => $username, 'email' => $email, 'otp' => '123456', 'nama' => 'Peserta', 'password' => 'rahasia123']);
     }
 
+    public function test_sandbox_menutup_pendaftaran_kecuali_kode_tes(): void
+    {
+        config(['cpns.midtrans.production' => false, 'cpns.kode_tes' => 'TESKU']);
+        $this->daftar()->assertStatus(403);
+        $this->assertSame(0, DB::table('pesanan')->count());
+        $this->daftar(['kode' => 'TESKU'])->assertOk();
+    }
+
     private function notif(string $orderId, int $gross, string $status = 'settlement', string $tipe = 'qris', ?string $sig = null)
     {
         $gs = number_format($gross, 2, '.', '');
