@@ -660,3 +660,12 @@ kbd {
   margin: 0 auto;
   padding: 0 24px;
 }
+
+::selection {
+  background: color-mix(in srgb, var(--accent) 22%, transparent);
+}
+
+h1,
+h2 {
+  text-wrap: balance;
+}

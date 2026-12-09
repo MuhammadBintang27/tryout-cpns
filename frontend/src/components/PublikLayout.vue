@@ -1,4 +1,5 @@
 <script setup>
+import { onMounted, onUnmounted, ref } from 'vue'
 import BrandMark from './BrandMark.vue'
 import PublikFooter from './PublikFooter.vue'
 
@@ -9,11 +10,17 @@ const MENU = [
   ['Harga', '#harga'],
   ['FAQ', '#faq'],
 ]
+
+// garis bawah header baru muncul setelah halaman digulir
+const gulir = ref(false)
+const cek = () => (gulir.value = window.scrollY > 8)
+onMounted(() => (cek(), window.addEventListener('scroll', cek, { passive: true })))
+onUnmounted(() => window.removeEventListener('scroll', cek))
 </script>
 
 <template>
   <div class="publik">
-    <header class="top">
+    <header class="top" :class="{ gulir }">
       <div class="in">
         <RouterLink to="/paket" class="logo" aria-label="Beranda"><BrandMark /></RouterLink>
         <nav class="menu" aria-label="Menu">
@@ -56,7 +63,15 @@ const MENU = [
   z-index: 20;
   background: color-mix(in srgb, var(--bg) 88%, transparent);
   backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid transparent;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+.top.gulir {
+  border-bottom-color: var(--line);
+  box-shadow: 0 8px 24px -20px rgba(0, 0, 0, 0.3);
 }
 
 .top .in {
@@ -76,12 +91,31 @@ const MENU = [
 }
 
 .menu a {
+  position: relative;
+  padding: 4px 0;
   color: inherit;
   text-decoration: none;
 }
 
+.menu a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 1.5px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.2s;
+}
+
 .menu a:hover {
   color: var(--accent);
+}
+
+.menu a:hover::after {
+  transform: scaleX(1);
 }
 
 
@@ -92,6 +126,13 @@ const MENU = [
 
   .top .logo {
     margin-right: auto;
+  }
+}
+
+/* di ponsel tombol Daftar header tidak muat; hero & halaman sudah punya tombol daftar besar */
+@media (max-width: 480px) {
+  .top .btn-primary {
+    display: none;
   }
 }
 </style>
