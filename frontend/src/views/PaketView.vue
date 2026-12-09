@@ -1552,6 +1552,11 @@ const FAQ = [
   pointer-events: none;
 }
 
+/* blok gelap penutup langsung menempel ke footer, tanpa jarak bawaan footer */
+:global(.penutup + .pf) {
+  margin-top: 0;
+}
+
 .p-grid {
   position: relative;
   display: grid;
