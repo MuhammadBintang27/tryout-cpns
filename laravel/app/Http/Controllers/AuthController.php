@@ -32,7 +32,7 @@ class AuthController
         // username tidak boleh memuat "@", jadi tidak bisa bentrok dengan email
         $u = DB::table('users')->where('username', $user)->orWhere('email', $user)->first();
         if (! $u || ! password_verify($pass, $u->password_hash)) {
-            return Respon::gagal(401, 'Username/email atau password salah');
+            return Respon::gagal(401, 'Email atau password salah');
         }
 
         return $this->masuk($u);
