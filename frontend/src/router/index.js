@@ -16,7 +16,7 @@ const router = createRouter({
     { path: '/tryout', component: () => import('@/views/TryoutView.vue') },
     {
       path: '/',
-      component: () => import('@/layouts/AppLayout.vue'),
+      component: () => import('@/layouts/RootLayout.vue'),
       children: [
         { path: '', component: () => import('@/views/BerandaView.vue') },
         { path: 'riwayat', component: () => import('@/views/RiwayatView.vue') },
@@ -38,9 +38,11 @@ const router = createRouter({
 
 router.beforeEach(async (to) => {
   const user = await cekSesi()
+  // tamu melihat landing di "/"; /paket tetap ada untuk tautan lama dan untuk pengguna yang sudah masuk
+  if (!user && to.path === '/paket') return { path: '/', hash: to.hash }
   if (to.meta.info) return true // halaman informasi (produk, syarat, refund, kontak) terbuka untuk semua
   if (to.meta.publik) return user ? '/' : true
-  if (!user && to.fullPath === '/') return '/paket' // tamu melihat halaman produk, bukan form login
+  if (!user && to.path === '/') return true
   if (!user) return { path: '/login', query: to.fullPath !== '/' ? { lanjut: to.fullPath } : {} }
   if (to.meta.admin && user.role !== 'admin') return '/'
   if (to.meta.agen && user.role !== 'agen') return '/'

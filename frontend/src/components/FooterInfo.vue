@@ -5,7 +5,7 @@ import { BISNIS } from '@/utils/bisnis'
 <template>
   <footer class="info-foot">
     <nav aria-label="Informasi">
-      <RouterLink to="/paket">Produk</RouterLink>
+      <RouterLink to="/">Produk</RouterLink>
       <RouterLink to="/syarat">Syarat & Privasi</RouterLink>
       <RouterLink to="/refund">Pengembalian Dana</RouterLink>
       <RouterLink to="/kontak">Kontak</RouterLink>

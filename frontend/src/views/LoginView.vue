@@ -37,7 +37,7 @@ async function masuk(lewat = () => login(username.value, password.value)) {
 <template>
   <div class="split">
     <section class="panel-gelap">
-      <RouterLink to="/paket" aria-label="Ke beranda" style="text-decoration: none"><BrandMark /></RouterLink>
+      <RouterLink to="/" aria-label="Ke beranda" style="text-decoration: none"><BrandMark /></RouterLink>
       <div>
         <h1>Kata Mamah<br /><em>harus CPNS.</em></h1>
         <p>Ya udah, latihan dulu yang santuy. Lebih dari 2.600 soal SKD lengkap sama pembahasannya, try out ala CAT, nilai langsung keluar.</p>

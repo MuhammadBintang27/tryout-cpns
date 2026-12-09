@@ -1,5 +1,6 @@
 <script setup>
-import { onMounted, onUnmounted, ref } from 'vue'
+import { computed, onMounted, onUnmounted, ref } from 'vue'
+import { auth } from '@/stores/auth'
 import BrandMark from './BrandMark.vue'
 import PublikFooter from './PublikFooter.vue'
 
@@ -10,6 +11,9 @@ const MENU = [
   ['Harga', '#harga'],
   ['FAQ', '#faq'],
 ]
+
+// landing ada di "/" untuk tamu; yang sudah masuk punya beranda di "/", jadi landing-nya di /paket
+const landing = computed(() => (auth.user ? '/paket' : '/'))
 
 // garis bawah header baru muncul setelah halaman digulir
 const gulir = ref(false)
@@ -22,9 +26,9 @@ onUnmounted(() => window.removeEventListener('scroll', cek))
   <div class="publik">
     <header class="top" :class="{ gulir }">
       <div class="in">
-        <RouterLink to="/paket" class="logo" aria-label="Beranda"><BrandMark /></RouterLink>
+        <RouterLink :to="landing" class="logo" aria-label="Beranda"><BrandMark /></RouterLink>
         <nav class="menu" aria-label="Menu">
-          <RouterLink v-for="[t, h] in MENU" :key="h" :to="{ path: '/paket', hash: h }">{{ t }}</RouterLink>
+          <RouterLink v-for="[t, h] in MENU" :key="h" :to="{ path: landing, hash: h }">{{ t }}</RouterLink>
         </nav>
         <RouterLink to="/login" class="btn btn-ghost">Masuk</RouterLink>
         <RouterLink to="/daftar" class="btn btn-primary">Daftar</RouterLink>
