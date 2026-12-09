@@ -58,11 +58,12 @@ async function masuk(lewat = () => login(username.value, password.value)) {
 
         <template v-if="googleId">
           <GoogleTombol :client-id="googleId" @credential="(c) => masuk(() => loginGoogle(c))" />
-          <div class="atau"><span>atau pakai username / email</span></div>
+          <div class="atau"><span>atau pakai email</span></div>
         </template>
 
-        <label for="u">Username atau email</label>
-        <InputText id="u" v-model="username" autocomplete="username" autofocus fluid size="large" />
+        <label for="u">Email</label>
+        <!-- type text, bukan email: akun lama, admin, dan agen tanpa email tetap masuk pakai username di kolom ini -->
+        <InputText id="u" v-model="username" autocomplete="username" inputmode="email" autofocus fluid size="large" />
 
         <label for="p">Password</label>
         <Password v-model="password" input-id="p" :feedback="false" toggle-mask fluid autocomplete="current-password" size="large" />

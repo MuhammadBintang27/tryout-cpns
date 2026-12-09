@@ -64,7 +64,7 @@ class AuthController
             'sesi_exp' => now()->addDays(config('cpns.sesi_hari')),
         ]);
 
-        return Respon::ok(['id' => (int) $u->id, 'username' => $u->username, 'nama' => $u->nama, 'role' => $u->role, 'aktif' => true])
+        return Respon::ok(['id' => (int) $u->id, 'username' => $u->username, 'email' => $u->email, 'nama' => $u->nama, 'role' => $u->role, 'aktif' => true])
             ->withCookie($this->cookie($token));
     }
 

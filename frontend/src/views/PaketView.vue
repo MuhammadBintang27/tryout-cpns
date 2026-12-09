@@ -55,7 +55,7 @@ const garis = titik.map((p) => p.join(',')).join(' ')
 const PROGRES = [['Silogisme', 100, 'TIU'], ['Pilar Negara', 80, 'TWK'], ['Deret Tabel', 55, 'TIU'], ['Pelayanan Publik', 30, 'TKP']]
 
 const LANGKAH = [
-  { judul: 'Daftar', isi: 'Isi nama, username, dan password. Punya kode referal dari agen? Masukkan di sini untuk potongan harga.' },
+  { judul: 'Daftar', isi: 'Isi nama, email, dan password. Punya kode referal dari agen? Masukkan di sini untuk potongan harga.' },
   { judul: 'Bayar', isi: 'Bayar lewat halaman pembayaran Midtrans yang terbuka langsung di situs ini.' },
   { judul: 'Latihan', isi: 'Akun aktif otomatis setelah pembayaran terkonfirmasi. Masuk, pilih materi atau langsung try out.' },
 ]

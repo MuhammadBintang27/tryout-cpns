@@ -63,6 +63,20 @@ class AuthEmailTest extends TestCase
         $this->postJson('/api/daftar', ['username' => 'baru2'] + $body + ['otp' => $kode])->assertStatus(400);
     }
 
+    public function test_daftar_tanpa_username_membuat_username_dari_email(): void
+    {
+        Http::fake(['*snap/v1/transactions' => Http::response(['token' => 't', 'redirect_url' => 'https://pay.test'], 201)]);
+        $this->user('lain@tes.test'); // username "budi" sudah dipakai akun lain
+        $this->postJson('/api/auth/otp-daftar', ['email' => 'Budi@Tes2.test'])->assertOk();
+        $this->postJson('/api/daftar', ['email' => 'Budi@Tes2.test', 'otp' => $this->kodeTerkirim(), 'nama' => 'Budi Dua', 'password' => 'rahasia123'])->assertOk();
+
+        $p = DB::table('pesanan')->first();
+        $this->assertSame('budi@tes2.test', $p->email);
+        $this->assertMatchesRegularExpression('/^budi\d{3,5}$/', $p->username); // bentrok diberi angka
+        // data pengguna yang dikirim saat masuk ikut membawa email (ditampilkan di sidebar)
+        $this->postJson('/api/auth/login', ['username' => 'lain@tes.test', 'password' => 'lamapass1'])->assertOk()->assertJsonPath('data.email', 'lain@tes.test');
+    }
+
     public function test_lima_kali_salah_menghanguskan_kode(): void
     {
         $this->postJson('/api/auth/otp-daftar', ['email' => 'baru@tes.test'])->assertOk();

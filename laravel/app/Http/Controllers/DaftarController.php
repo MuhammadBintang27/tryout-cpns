@@ -59,6 +59,8 @@ class DaftarController
             if (! is_string($f['otp'] ?? null) || ! Otp::benar('daftar', $email, $f['otp'])) {
                 return Respon::gagal(400, 'Kode verifikasi email salah atau sudah kedaluwarsa');
             }
+            // form daftar tidak lagi meminta username: dibuat dari email, masuknya pakai email
+            $username = $username !== '' ? $username : $this->usernameDari($email);
         }
         if (! preg_match('/^[a-z0-9._]{3,50}$/', $username)) {
             return Respon::gagal(400, 'Username 3-50 karakter: huruf kecil, angka, titik, atau garis bawah');

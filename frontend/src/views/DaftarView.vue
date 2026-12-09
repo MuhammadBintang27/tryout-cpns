@@ -12,7 +12,7 @@ const wa = `https://wa.me/${BISNIS.whatsapp.replace(/\D/g, '')}?text=${encodeURI
 // link referal agen: /daftar?kode=ABC123
 const route = useRoute()
 const router = useRouter()
-const form = ref({ nama: '', username: '', email: '', otp: '', password: '', google: '', kode: String(route.query.kode || '').toUpperCase().slice(0, 12) })
+const form = ref({ nama: '', email: '', otp: '', password: '', google: '', kode: String(route.query.kode || '').toUpperCase().slice(0, 12) })
 // kode verifikasi email: tombol kirim ditahan 60 detik (server juga membatasi)
 const jeda = ref(0)
 const kirimKode = ref(false)
@@ -55,7 +55,7 @@ const order = ref(null)
 const lama = ref(false) // polling habis tapi belum ada kabar
 // pesanan yang belum selesai disimpan di browser: refresh/tab tertutup tidak menghilangkan kode bayar (token Snap berlaku 24 jam)
 const SIMPAN = 'cpns_pesanan'
-const simpan = () => localStorage.setItem(SIMPAN, JSON.stringify({ order: order.value, username: form.value.username, waktu: Date.now() }))
+const simpan = () => localStorage.setItem(SIMPAN, JSON.stringify({ order: order.value, email: form.value.email, waktu: Date.now() }))
 const lupakan = () => localStorage.removeItem(SIMPAN)
 let berhenti = false
 
@@ -63,7 +63,7 @@ const langkah = computed(() => ({ isi: 1, bayar: 2, cek: 2, lama: 2, gagal: 2, l
 const siap = computed(
   () =>
     form.value.nama.trim() &&
-    (form.value.google || (form.value.username.length >= 3 && form.value.email.includes('@') && /^\d{6}$/.test(form.value.otp.trim()) && form.value.password.length >= 8)),
+    (form.value.google || (form.value.email.includes('@') && /^\d{6}$/.test(form.value.otp.trim()) && form.value.password.length >= 8)),
 )
 const diskon = computed(() => order.value?.diskon ?? (form.value.kode.trim() ? info.value.diskonReferal : 0))
 const total = computed(() => order.value?.bayar ?? info.value.harga - diskon.value)
@@ -88,11 +88,11 @@ onMounted(() => {
   if (ada && Date.now() - ada.waktu > 23 * 3600 * 1000) ada = null
   if (typeof oid === 'string' && oid.startsWith('CPNS-')) {
     order.value = ada?.order?.orderId === oid ? ada.order : { orderId: oid, diskon: null, bayar: null }
-    form.value.username = ada?.username || ''
+    form.value.email = ada?.email || ''
     tunggu()
   } else if (ada?.order?.snapToken) {
     order.value = ada.order
-    form.value.username = ada.username || ''
+    form.value.email = ada.email || ''
     tahap.value = 'bayar'
   }
 })
@@ -204,10 +204,6 @@ onBeforeUnmount(() => ((berhenti = true), clearInterval(timerJeda)))
             <InputText id="n" v-model="form.nama" maxlength="100" :autofocus="!form.google" fluid size="large" autocomplete="name" />
 
             <template v-if="!form.google">
-            <label for="u">Username</label>
-            <InputText id="u" v-model="form.username" fluid size="large" placeholder="huruf kecil, angka, titik, _" autocomplete="username" @input="form.username = form.username.toLowerCase()" />
-            <small class="muted">Minimal 3 karakter. Masuk bisa pakai username atau email.</small>
-
             <label for="e">Email</label>
             <div class="baris">
               <InputText id="e" v-model="form.email" type="email" maxlength="190" fluid size="large" autocomplete="email" placeholder="untuk masuk &amp; pulihkan password" />
@@ -273,7 +269,7 @@ onBeforeUnmount(() => ((berhenti = true), clearInterval(timerJeda)))
           <div v-else-if="tahap === 'lunas'" class="form tengah" aria-live="polite">
             <i class="ikon pi pi-check-circle sukses" />
             <h1 class="display">Pembayaran berhasil 🎉</h1>
-            <p class="muted lead">Akun <b v-if="form.username">@{{ form.username }}</b><template v-else>kamu</template> sudah aktif. Kamu akan diarahkan ke halaman masuk, pakai username dan password yang tadi diisi.</p>
+            <p class="muted lead">Akun <b v-if="form.email">{{ form.email }}</b><template v-else>kamu</template> sudah aktif. Kamu akan diarahkan ke halaman masuk: pakai email dan password yang tadi diisi, atau tombol Google kalau tadi daftar dengan Google.</p>
             <RouterLink to="/login" class="btn btn-primary cta">Masuk sekarang <i class="pi pi-arrow-right" /></RouterLink>
             <small class="muted">Mengarahkan otomatis dalam 3 detik…</small>
           </div>

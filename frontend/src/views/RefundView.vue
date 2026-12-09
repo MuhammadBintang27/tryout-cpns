@@ -23,7 +23,7 @@ import InfoLayout from '@/components/InfoLayout.vue'
     </ul>
 
     <h2>Cara mengajukan</h2>
-    <p>Hubungi kami lewat halaman <RouterLink to="/kontak">Kontak</RouterLink> dengan menyebut <b>username</b>, <b>nomor pesanan atau bukti pembayaran</b>, dan alasan pengajuan.</p>
+    <p>Hubungi kami lewat halaman <RouterLink to="/kontak">Kontak</RouterLink> dengan menyebut <b>email akun</b>, <b>nomor pesanan atau bukti pembayaran</b>, dan alasan pengajuan.</p>
 
     <h2>Proses dan waktu</h2>
     <p>Pengajuan kami tinjau paling lambat 3 hari kerja. Jika disetujui, dana dikembalikan sebesar jumlah yang kamu bayarkan ke metode pembayaran asal atau lewat transfer ke rekening atas namamu. Lama dana masuk bergantung pada bank atau penyedia pembayaran yang kamu pakai.</p>

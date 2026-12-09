@@ -18,7 +18,7 @@ import InfoLayout from '@/components/InfoLayout.vue'
     <p>Pembayaran diproses oleh penyedia pembayaran pihak ketiga (Midtrans) pada halaman pembayaran yang terbuka di situs ini. Akun aktif setelah pembayaran terkonfirmasi. Kami tidak menyimpan data kartu, rekening, atau e-wallet kamu.</p>
 
     <h2>5. Akun</h2>
-    <p>Kamu bertanggung jawab menjaga kerahasiaan username dan password serta semua aktivitas di akunmu. Satu akun hanya untuk satu orang dan <b>hanya bisa aktif di satu perangkat dalam satu waktu</b>: saat kamu masuk di perangkat baru, perangkat sebelumnya otomatis keluar. Dilarang membagikan atau menjual akun. Akun yang dipakai melanggar ketentuan dapat dinonaktifkan.</p>
+    <p>Kamu bertanggung jawab menjaga kerahasiaan password serta semua aktivitas di akunmu. Satu akun hanya untuk satu orang dan <b>hanya bisa aktif di satu perangkat dalam satu waktu</b>: saat kamu masuk di perangkat baru, perangkat sebelumnya otomatis keluar. Dilarang membagikan atau menjual akun. Akun yang dipakai melanggar ketentuan dapat dinonaktifkan.</p>
 
     <h2>6. Hak cipta</h2>
     <p>Soal, pembahasan, rangkuman, dan seluruh materi di situs ini adalah milik {{ BISNIS.nama }} dan dilindungi hukum hak cipta Indonesia. Dilarang menyalin, memperbanyak, menyebarluaskan, atau menjualnya kembali tanpa izin tertulis.</p>

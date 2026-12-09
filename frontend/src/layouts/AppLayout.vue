@@ -109,7 +109,7 @@ async function gantiPassword() {
         <span class="avatar">{{ inisial }}</span>
         <div class="profil-text">
           <b>{{ auth.user?.nama }}</b>
-          <span>{{ auth.user?.role === 'admin' ? 'Admin' : 'Peserta' }} · @{{ auth.user?.username }}</span>
+          <span>{{ auth.user?.role === 'admin' ? 'Admin' : 'Peserta' }} · {{ auth.user?.email || '@' + auth.user?.username }}</span>
         </div>
         <button class="icon-btn" title="Ganti password" aria-label="Ganti password" @click="dlgPass = true"><i class="pi pi-key" /></button>
         <button class="icon-btn" title="Keluar" aria-label="Keluar" @click="keluar"><i class="pi pi-sign-out" /></button>

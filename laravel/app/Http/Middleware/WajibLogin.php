@@ -22,7 +22,7 @@ class WajibLogin
         if (! is_string($tok) || $tok === '') {
             return Respon::gagal(401, 'Silakan login dulu');
         }
-        $u = DB::table('users')->select('id', 'username', 'nama', 'role', 'aktif')
+        $u = DB::table('users')->select('id', 'username', 'email', 'nama', 'role', 'aktif')
             ->where('session_id', hash('sha256', $tok))->where('sesi_exp', '>', now())->first();
         if (! $u) {
             return Respon::gagal(401, 'Sesi berakhir atau akun dipakai login di perangkat lain. Silakan login lagi.')
@@ -31,7 +31,7 @@ class WajibLogin
         if (! $u->aktif) {
             return Respon::gagal(401, 'Akun tidak aktif, hubungi admin')->withCookie(cookie()->forget(self::COOKIE));
         }
-        $r->attributes->set('user', ['id' => (int) $u->id, 'username' => $u->username, 'nama' => $u->nama, 'role' => $u->role, 'aktif' => (bool) $u->aktif]);
+        $r->attributes->set('user', ['id' => (int) $u->id, 'username' => $u->username, 'email' => $u->email, 'nama' => $u->nama, 'role' => $u->role, 'aktif' => (bool) $u->aktif]);
 
         return $next($r);
     }
