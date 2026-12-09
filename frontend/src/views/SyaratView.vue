@@ -30,7 +30,7 @@ import InfoLayout from '@/components/InfoLayout.vue'
     <p>Materi latihan ini bukan soal resmi dan <b>tidak menjamin kelulusan</b> seleksi CPNS. Kami berusaha menjaga ketepatan isi, tetapi tidak menjamin materi bebas dari kekeliruan atau selalu terbaru. Kami tidak bertanggung jawab atas gangguan yang berada di luar kendali kami, seperti gangguan jaringan atau penyedia pembayaran.</p>
 
     <h2 id="privasi">9. Kebijakan privasi</h2>
-    <p>Data yang kami simpan: nama, username, kata sandi (disimpan dalam bentuk terenkripsi satu arah), hasil try out, dan progres belajar. Data dipakai untuk menjalankan layanan dan memproses pesananmu, tidak dijual atau diberikan ke pihak lain kecuali diwajibkan hukum atau diperlukan untuk memproses pembayaran. Kamu dapat meminta penghapusan akun lewat <RouterLink to="/kontak">kontak</RouterLink>.</p>
+    <p>Data yang kami simpan: nama, username, alamat email, kata sandi (disimpan dalam bentuk terenkripsi satu arah), hasil try out, dan progres belajar. Alamat email dipakai untuk masuk, mengirim kode verifikasi, dan memulihkan kata sandi. Bila kamu mendaftar atau masuk dengan Google, kami hanya menerima nama dan alamat email akunmu dari Google; kami tidak mengakses kontak, Drive, atau data Google lainnya. Data dipakai untuk menjalankan layanan dan memproses pesananmu, tidak dijual atau diberikan ke pihak lain kecuali diwajibkan hukum atau diperlukan untuk memproses pembayaran. Kamu dapat meminta penghapusan akun lewat <RouterLink to="/kontak">kontak</RouterLink>.</p>
 
     <h2>10. Hukum yang berlaku</h2>
     <p>Syarat dan ketentuan ini tunduk pada hukum yang berlaku di Indonesia.</p>

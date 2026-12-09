@@ -12,6 +12,11 @@ use Illuminate\Support\Facades\Route;
 // Dimuat dengan prefix /api. Daftar endpoint sama dengan backend Go.
 Route::post('auth/login', [AuthController::class, 'login'])->middleware('throttle:10,5,login');
 Route::post('auth/logout', [AuthController::class, 'logout']);
+Route::post('auth/google', [AuthController::class, 'google'])->middleware('throttle:10,5,google');
+// kode email: throttle per IP di sini, batas per email ada di Otp::kirim
+Route::post('auth/otp-daftar', [AuthController::class, 'otpDaftar'])->middleware('throttle:10,10,otp');
+Route::post('auth/lupa', [AuthController::class, 'lupa'])->middleware('throttle:10,10,otp');
+Route::post('auth/reset', [AuthController::class, 'reset'])->middleware('throttle:10,10,reset');
 
 // pendaftaran berbayar (Midtrans). Webhook tanpa throttle: Midtrans mengulang kirim bila gagal.
 Route::get('paket', [DaftarController::class, 'paket']);

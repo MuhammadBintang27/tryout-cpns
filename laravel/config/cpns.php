@@ -6,6 +6,8 @@ return [
     // folder hasil build Vue (index.html, assets/)
     'static_dir' => preg_match('~^([A-Za-z]:|/)~', $s = env('STATIC_DIR', public_path())) ? $s : base_path($s),
     'sesi_hari' => 7,
+    // "Masuk dengan Google": cukup Client ID (publik); kosong = tombol Google mati
+    'google_client_id' => trim((string) env('GOOGLE_CLIENT_ID', '')),
 
     // paket dan agen (rupiah bulat)
     'harga' => (int) env('HARGA_PAKET', 47000),

@@ -10,6 +10,7 @@ const router = createRouter({
     { path: '/syarat', component: () => import('@/views/SyaratView.vue'), meta: { info: true } },
     { path: '/refund', component: () => import('@/views/RefundView.vue'), meta: { info: true } },
     { path: '/kontak', component: () => import('@/views/KontakView.vue'), meta: { info: true } },
+    { path: '/lupa', component: () => import('@/views/LupaView.vue'), meta: { publik: true } },
     { path: '/daftar', component: () => import('@/views/DaftarView.vue'), meta: { publik: true } },
     // ujian berjalan memakai layar penuh tanpa sidebar
     { path: '/tryout', component: () => import('@/views/TryoutView.vue') },

@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 use Tests\TestCase;
@@ -31,7 +32,11 @@ class PembayaranTest extends TestCase
 
     private function daftar(array $extra = [], string $username = 'peserta1')
     {
-        return $this->postJson('/api/daftar', $extra + ['username' => $username, 'nama' => 'Peserta', 'password' => 'rahasia123']);
+        // OTP email ditanam langsung di cache (alur kirim/cek kodenya diuji di AuthEmailTest)
+        $email = "$username@tes.test";
+        Cache::put("otp:daftar:$email", ['h' => hash('sha256', '123456'), 'salah' => 0], 600);
+
+        return $this->postJson('/api/daftar', $extra + ['username' => $username, 'email' => $email, 'otp' => '123456', 'nama' => 'Peserta', 'password' => 'rahasia123']);
     }
 
     private function notif(string $orderId, int $gross, string $status = 'settlement', string $tipe = 'qris', ?string $sig = null)

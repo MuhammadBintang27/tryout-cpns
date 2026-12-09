@@ -3,6 +3,7 @@ import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { RouterLink, useRoute, useRouter } from 'vue-router'
 import { errMsg, get, post } from '@/api/http'
 import BrandMark from '@/components/BrandMark.vue'
+import GoogleTombol from '@/components/GoogleTombol.vue'
 import PublikLayout from '@/components/PublikLayout.vue'
 import { BISNIS, PENDAFTARAN_BUKA, rupiah } from '@/utils/bisnis'
 
@@ -11,8 +12,41 @@ const wa = `https://wa.me/${BISNIS.whatsapp.replace(/\D/g, '')}?text=${encodeURI
 // link referal agen: /daftar?kode=ABC123
 const route = useRoute()
 const router = useRouter()
-const form = ref({ nama: '', username: '', password: '', kode: String(route.query.kode || '').toUpperCase().slice(0, 12) })
-const info = ref({ harga: 47000, hargaCoret: 0, diskonReferal: 2000, soal: null })
+const form = ref({ nama: '', username: '', email: '', otp: '', password: '', google: '', kode: String(route.query.kode || '').toUpperCase().slice(0, 12) })
+// kode verifikasi email: tombol kirim ditahan 60 detik (server juga membatasi)
+const jeda = ref(0)
+const kirimKode = ref(false)
+let timerJeda
+async function kirimOtp() {
+  pesan.value = ''
+  kirimKode.value = true
+  try {
+    await post('/auth/otp-daftar', { email: form.value.email })
+    jeda.value = 60
+    clearInterval(timerJeda)
+    timerJeda = setInterval(() => --jeda.value <= 0 && clearInterval(timerJeda), 1000)
+  } catch (e) {
+    pesan.value = e.response ? errMsg(e) : e.message
+  } finally {
+    kirimKode.value = false
+  }
+}
+const info = ref({ harga: 47000, hargaCoret: 0, diskonReferal: 2000, googleClientId: '', soal: null })
+
+// daftar dengan Google: token ID dikirim ke server (yang memverifikasinya); di sini isinya hanya dibaca untuk tampilan
+function dariGoogle(cred) {
+  try {
+    const b = cred.split('.')[1].replace(/-/g, '+').replace(/_/g, '/')
+    const p = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(b), (c) => c.charCodeAt(0))))
+    form.value.google = cred
+    form.value.email = p.email || ''
+    if (!form.value.nama.trim()) form.value.nama = p.name || ''
+    pesan.value = ''
+  } catch {
+    pesan.value = 'Login Google gagal, coba lagi'
+  }
+}
+const lepasGoogle = () => Object.assign(form.value, { google: '', email: '', otp: '' })
 const pesan = ref('')
 const proses = ref(false)
 // isi → bayar (popup Snap terbuka / ditutup) → cek (menunggu webhook) → lunas | gagal
@@ -26,7 +60,11 @@ const lupakan = () => localStorage.removeItem(SIMPAN)
 let berhenti = false
 
 const langkah = computed(() => ({ isi: 1, bayar: 2, cek: 2, lama: 2, gagal: 2, lunas: 3 })[tahap.value])
-const siap = computed(() => form.value.nama.trim() && form.value.username.length >= 3 && form.value.password.length >= 8)
+const siap = computed(
+  () =>
+    form.value.nama.trim() &&
+    (form.value.google || (form.value.username.length >= 3 && form.value.email.includes('@') && /^\d{6}$/.test(form.value.otp.trim()) && form.value.password.length >= 8)),
+)
 const diskon = computed(() => order.value?.diskon ?? (form.value.kode.trim() ? info.value.diskonReferal : 0))
 const total = computed(() => order.value?.bayar ?? info.value.harga - diskon.value)
 const jumlahSoal = computed(() => (info.value.soal ? Math.floor(info.value.soal.total / 100) * 100 : 2000))
@@ -127,7 +165,7 @@ async function daftar() {
   }
 }
 
-onBeforeUnmount(() => (berhenti = true))
+onBeforeUnmount(() => ((berhenti = true), clearInterval(timerJeda)))
 </script>
 
 <template>
@@ -151,17 +189,40 @@ onBeforeUnmount(() => (berhenti = true))
           </div>
           <form v-else-if="tahap === 'isi'" class="form" @submit.prevent="daftar">
             <h1 class="display">Bikin akunmu</h1>
-            <p class="muted lead">Tiga isian saja. Akun langsung aktif begitu pembayaran masuk.</p>
+            <p class="muted lead">Akun langsung aktif begitu pembayaran masuk.</p>
+
+            <template v-if="info.googleClientId && !form.google">
+              <GoogleTombol :client-id="info.googleClientId" teks="signup_with" @credential="dariGoogle" />
+              <div class="atau"><span>atau isi manual</span></div>
+            </template>
+            <div v-if="form.google" class="result-box ok" role="status">
+              <i class="pi pi-check-circle" /> Terhubung dengan Google: <b>{{ form.email }}</b>.
+              <button type="button" class="btn btn-text" @click="lepasGoogle">Pakai cara lain</button>
+            </div>
 
             <label for="n">Nama lengkap</label>
-            <InputText id="n" v-model="form.nama" maxlength="100" autofocus fluid size="large" autocomplete="name" />
+            <InputText id="n" v-model="form.nama" maxlength="100" :autofocus="!form.google" fluid size="large" autocomplete="name" />
 
+            <template v-if="!form.google">
             <label for="u">Username</label>
             <InputText id="u" v-model="form.username" fluid size="large" placeholder="huruf kecil, angka, titik, _" autocomplete="username" @input="form.username = form.username.toLowerCase()" />
-            <small class="muted">Dipakai untuk masuk. Minimal 3 karakter.</small>
+            <small class="muted">Minimal 3 karakter. Masuk bisa pakai username atau email.</small>
+
+            <label for="e">Email</label>
+            <div class="baris">
+              <InputText id="e" v-model="form.email" type="email" maxlength="190" fluid size="large" autocomplete="email" placeholder="untuk masuk &amp; pulihkan password" />
+              <button type="button" class="btn btn-ghost" :disabled="kirimKode || jeda > 0 || !form.email.includes('@')" @click="kirimOtp">
+                <i v-if="kirimKode" class="pi pi-spin pi-spinner" /><template v-else>{{ jeda > 0 ? `${jeda} dtk` : 'Kirim kode' }}</template>
+              </button>
+            </div>
+
+            <label for="o">Kode dari email</label>
+            <InputText id="o" v-model="form.otp" inputmode="numeric" maxlength="6" fluid size="large" placeholder="6 digit" autocomplete="one-time-code" />
+            <small class="muted">Cek juga folder spam. Kode berlaku 10 menit.</small>
 
             <label for="p">Password</label>
             <Password v-model="form.password" input-id="p" :feedback="false" toggle-mask fluid autocomplete="new-password" size="large" placeholder="minimal 8 karakter" />
+            </template>
 
             <label for="k">Kode referal <span class="muted">(kalau ada, diskon {{ rupiah(info.diskonReferal) }})</span></label>
             <InputText id="k" v-model="form.kode" fluid size="large" maxlength="12" placeholder="contoh: ABC123" @input="form.kode = form.kode.toUpperCase()" />
@@ -186,7 +247,7 @@ onBeforeUnmount(() => (berhenti = true))
             <div v-if="pesan" class="result-box bad" role="alert">{{ pesan }}</div>
             <button class="btn btn-primary cta" @click="bayar"><i class="pi pi-external-link" /> Buka jendela pembayaran</button>
             <button class="btn btn-ghost" @click="tunggu()"><i class="pi pi-check" /> Saya sudah bayar</button>
-            <button class="btn-text" @click="(tahap = 'isi'), lupakan()">Ubah data</button>
+            <button class="btn btn-text" @click="(tahap = 'isi'), lupakan()">Ubah data</button>
           </div>
 
           <!-- 2b. menunggu konfirmasi -->
@@ -205,7 +266,7 @@ onBeforeUnmount(() => (berhenti = true))
             </p>
             <button class="btn btn-primary cta" @click="bayar"><i class="pi pi-external-link" /> Buka jendela pembayaran</button>
             <button class="btn btn-ghost" @click="tunggu()"><i class="pi pi-refresh" /> Cek lagi</button>
-            <RouterLink to="/kontak" class="btn-text">Butuh bantuan? Hubungi kami</RouterLink>
+            <RouterLink to="/kontak" class="btn btn-text">Butuh bantuan? Hubungi kami</RouterLink>
           </div>
 
           <!-- 3. berhasil / gagal -->
@@ -348,6 +409,32 @@ onBeforeUnmount(() => (berhenti = true))
 
 .form small {
   font-size: 0.8rem;
+}
+
+.baris {
+  display: flex;
+  gap: 8px;
+}
+
+.atau {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 8px 0 0;
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+
+.atau::before,
+.atau::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+.baris .btn {
+  white-space: nowrap;
 }
 
 .cta {

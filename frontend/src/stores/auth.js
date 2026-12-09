@@ -17,6 +17,11 @@ export async function login(username, password) {
   auth.dicek = true
 }
 
+export async function loginGoogle(credential) {
+  auth.user = await post('/auth/google', { credential })
+  auth.dicek = true
+}
+
 export async function logout() {
   await post('/auth/logout').catch(() => {})
   auth.user = null

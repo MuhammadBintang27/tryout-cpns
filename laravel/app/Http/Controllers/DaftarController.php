@@ -4,7 +4,9 @@ namespace App\Http\Controllers;
 
 use App\Support\Bank;
 use App\Support\Komisi;
+use App\Support\Google;
 use App\Support\Midtrans;
+use App\Support\Otp;
 use App\Support\Respon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
@@ -28,7 +30,7 @@ class DaftarController
             return $o + ['total' => array_sum($o), 'paket' => $b->jumlahPaket()];
         });
 
-        return Respon::ok(['harga' => config('cpns.harga'), 'hargaCoret' => config('cpns.harga_coret'), 'diskonReferal' => config('cpns.diskon_referal'), 'soal' => $soal]);
+        return Respon::ok(['harga' => config('cpns.harga'), 'hargaCoret' => config('cpns.harga_coret'), 'diskonReferal' => config('cpns.diskon_referal'), 'googleClientId' => config('cpns.google_client_id'), 'soal' => $soal]);
     }
 
     public function daftar(Request $r)
@@ -38,7 +40,26 @@ class DaftarController
         $nama = trim((string) ($f['nama'] ?? ''));
         $pass = (string) ($f['password'] ?? '');
         $kode = strtoupper(trim((string) ($f['kode'] ?? '')));
+        $g = ! empty($f['google']) ? Google::verifikasi($f['google']) : null;
 
+        if (! empty($f['google']) && ! $g) {
+            return Respon::gagal(400, 'Login Google kedaluwarsa, klik tombol Google lagi');
+        }
+        if ($g) {
+            // email sudah diverifikasi Google: tanpa OTP dan password; username dibuat otomatis, masuk lewat Google atau email
+            $email = $g['email'];
+            $nama = $nama !== '' ? $nama : $g['name'];
+            $pass = bin2hex(random_bytes(16));
+            $username = $this->usernameDari($email);
+        } else {
+            $email = Otp::email($f['email'] ?? null);
+            if (! $email) {
+                return Respon::gagal(400, 'Email tidak valid');
+            }
+            if (! is_string($f['otp'] ?? null) || ! Otp::benar('daftar', $email, $f['otp'])) {
+                return Respon::gagal(400, 'Kode verifikasi email salah atau sudah kedaluwarsa');
+            }
+        }
         if (! preg_match('/^[a-z0-9._]{3,50}$/', $username)) {
             return Respon::gagal(400, 'Username 3-50 karakter: huruf kecil, angka, titik, atau garis bawah');
         }
@@ -52,6 +73,9 @@ class DaftarController
             || DB::table('pesanan')->where('username', $username)->where('status', 'pending')->where('dibuat', '>', now()->subDay())->exists();
         if ($terpakai) {
             return Respon::gagal(409, 'Username sudah dipakai');
+        }
+        if (DB::table('users')->where('email', $email)->exists()) {
+            return Respon::gagal(409, 'Email sudah terdaftar, silakan masuk');
         }
 
         // Kode rahasia untuk tes bayar nominal kecil; hanya aktif selama KODE_TES terisi di .env server.
@@ -73,7 +97,7 @@ class DaftarController
         $bayar = $harga - $diskon;
         $orderId = 'CPNS-'.now()->format('ymdHis').'-'.bin2hex(random_bytes(3));
         $id = DB::table('pesanan')->insertGetId([
-            'order_id' => $orderId, 'username' => $username, 'nama' => $nama,
+            'order_id' => $orderId, 'username' => $username, 'email' => $email, 'nama' => $nama,
             'password_hash' => password_hash($pass, PASSWORD_BCRYPT, ['cost' => 10]),
             'agen_id' => $agen?->user_id, 'harga' => $harga, 'diskon' => $diskon, 'bayar' => $bayar, 'dibuat' => now(),
         ]);
@@ -85,12 +109,27 @@ class DaftarController
 
             return Respon::gagal(502, 'Pembayaran belum bisa dibuat, coba lagi sebentar lagi');
         }
+        Otp::hapus('daftar', $email); // dipakai setelah pesanan jadi, jadi kegagalan Snap tidak menghanguskan kode
 
         return Respon::ok([
             'orderId' => $orderId, 'snapToken' => $snap['token'], 'redirectUrl' => $snap['redirect_url'],
             'clientKey' => config('cpns.midtrans.client_key'), 'production' => config('cpns.midtrans.production'),
             'harga' => $harga, 'diskon' => $diskon, 'bayar' => $bayar,
         ]);
+    }
+
+    /** Username bebas dari bagian depan email; bentrok diberi angka acak. */
+    private function usernameDari(string $email): string
+    {
+        $dasar = substr(preg_replace('/[^a-z0-9._]/', '', explode('@', $email)[0]), 0, 40);
+        $dasar = strlen($dasar) >= 3 ? $dasar : 'peserta';
+        $u = $dasar;
+        while (DB::table('users')->where('username', $u)->exists()
+            || DB::table('pesanan')->where('username', $u)->where('status', 'pending')->where('dibuat', '>', now()->subDay())->exists()) {
+            $u = $dasar.random_int(100, 99999);
+        }
+
+        return $u;
     }
 
     /** Dipolling halaman setelah popup Snap ditutup; hanya status, tanpa data pendaftar. */
@@ -151,15 +190,15 @@ class DaftarController
 
     private function lunas(object $x, ?string $metode): void
     {
-        if (DB::table('users')->where('username', $x->username)->exists()) {
-            // username diambil akun lain setelah pesanan dibuat (mis. admin): jangan menimpa, butuh penanganan manual
-            Log::error("Pesanan {$x->order_id} lunas tapi username {$x->username} sudah ada");
+        if (DB::table('users')->where('username', $x->username)->orWhere(fn ($q) => $x->email && $q->where('email', $x->email))->exists()) {
+            // username/email diambil akun lain setelah pesanan dibuat (mis. admin): jangan menimpa, butuh penanganan manual
+            Log::error("Pesanan {$x->order_id} lunas tapi username {$x->username} atau emailnya sudah ada");
             DB::table('pesanan')->where('id', $x->id)->update(['status' => 'perlu_cek', 'metode' => $metode, 'dibayar' => now()]);
 
             return;
         }
         $uid = DB::table('users')->insertGetId([
-            'username' => $x->username, 'nama' => $x->nama, 'password_hash' => $x->password_hash, 'role' => 'user', 'dibuat' => now(),
+            'username' => $x->username, 'email' => $x->email, 'nama' => $x->nama, 'password_hash' => $x->password_hash, 'role' => 'user', 'dibuat' => now(),
         ]);
         $biaya = Midtrans::perkiraanBiaya($metode ?? 'default', (int) $x->bayar);
         DB::table('pesanan')->where('id', $x->id)->update([

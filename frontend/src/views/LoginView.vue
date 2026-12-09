@@ -1,8 +1,9 @@
 <script setup>
-import { ref } from 'vue'
+import { onMounted, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { errMsg } from '@/api/http'
-import { login } from '@/stores/auth'
+import { errMsg, get } from '@/api/http'
+import { login, loginGoogle } from '@/stores/auth'
+import GoogleTombol from '@/components/GoogleTombol.vue'
 import BrandMark from '@/components/BrandMark.vue'
 import LogoPns from '@/components/LogoPns.vue'
 import FooterInfo from '@/components/FooterInfo.vue'
@@ -14,11 +15,14 @@ const password = ref('')
 const pesan = ref('')
 const proses = ref(false)
 
-async function masuk() {
+const googleId = ref('') // kosong = Google belum dikonfigurasi di server, tombol disembunyikan
+onMounted(() => get('/paket').then((d) => (googleId.value = d.googleClientId || '')).catch(() => {}))
+
+async function masuk(lewat = () => login(username.value, password.value)) {
   pesan.value = ''
   proses.value = true
   try {
-    await login(username.value, password.value)
+    await lewat()
     const lanjut = String(route.query.lanjut || '')
     // hanya alamat di dalam aplikasi ini
     router.replace(lanjut.startsWith('/') && !lanjut.startsWith('//') ? lanjut : '/')
@@ -48,15 +52,22 @@ async function masuk() {
     </section>
 
     <section class="split-isi">
-      <form class="form" @submit.prevent="masuk">
+      <form class="form" @submit.prevent="masuk()">
         <h2 class="display">Masuk dulu, yuk</h2>
         <p class="muted" style="margin: 0 0 10px">Masuk untuk lanjut latihan soal.</p>
 
-        <label for="u">Username</label>
+        <template v-if="googleId">
+          <GoogleTombol :client-id="googleId" @credential="(c) => masuk(() => loginGoogle(c))" />
+          <div class="atau"><span>atau pakai username / email</span></div>
+        </template>
+
+        <label for="u">Username atau email</label>
         <InputText id="u" v-model="username" autocomplete="username" autofocus fluid size="large" />
 
         <label for="p">Password</label>
         <Password v-model="password" input-id="p" :feedback="false" toggle-mask fluid autocomplete="current-password" size="large" />
+
+        <RouterLink to="/lupa" class="muted" style="font-size: 0.86rem">Lupa password?</RouterLink>
 
         <div v-if="pesan" class="result-box bad" role="alert" style="padding: 10px 14px; font-size: 0.9rem">{{ pesan }}</div>
 
@@ -64,8 +75,7 @@ async function masuk() {
           <i v-if="proses" class="pi pi-spin pi-spinner" /> Gas masuk
         </button>
 
-        <div class="atau"><span>Belum punya akun?</span></div>
-        <RouterLink to="/daftar" class="btn daftar-cta">Daftar akun baru <i class="pi pi-arrow-right" /></RouterLink>
+        <p class="ajak">Belum punya akun? <RouterLink to="/daftar">Daftar sekarang <i class="pi pi-arrow-right" /></RouterLink></p>
       </form>
       <FooterInfo class="foot" />
     </section>
@@ -90,21 +100,34 @@ async function masuk() {
   background: var(--line);
 }
 
-.daftar-cta {
-  padding: 13px;
-  font-size: 1rem;
-  font-weight: 700;
-  justify-content: center;
+.ajak {
+  margin: 22px 0 0;
   text-align: center;
-  text-decoration: none;
-  color: var(--accent);
-  background: var(--accent-soft);
-  border: 2px solid var(--accent);
+  font-size: 0.92rem;
+  color: var(--muted);
 }
 
-.daftar-cta:hover {
-  background: var(--accent);
-  color: var(--accent-ink);
+.ajak a {
+  font-weight: 700;
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 4px;
+  transition: text-decoration-color 0.15s;
+}
+
+.ajak a:hover {
+  text-decoration-color: currentColor;
+}
+
+.ajak i {
+  font-size: 0.75rem;
+  margin-left: 2px;
+  transition: transform 0.15s;
+}
+
+.ajak a:hover i {
+  transform: translateX(3px);
 }
 
 dl {
