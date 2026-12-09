@@ -6,6 +6,8 @@ import { KAT, URUT, katStyle } from '@/utils/kategori'
 import CapLulus from '@/components/CapLulus.vue'
 import ContohSoal from '@/components/ContohSoal.vue'
 import PublikLayout from '@/components/PublikLayout.vue'
+import logoQris from '@/assets/bayar/qris.svg'
+import logoMidtrans from '@/assets/bayar/midtrans.png'
 
 const info = ref(null)
 onMounted(async () => (info.value = await get('/paket').catch(() => null)))
@@ -83,7 +85,6 @@ const FAQ = [
     <section class="hero">
       <div class="in hero-grid">
         <div class="hero-teks">
-          <p class="sapa"><i class="hidup" /> Latihan SKD CPNS · format CAT BKN</p>
           <h1>
             Kata Mamah<br />harus
             <em class="coret-tangan">CPNS.<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 14 C 40 6, 90 4, 130 8 S 185 13, 197 6" /></svg></em>
@@ -95,11 +96,13 @@ const FAQ = [
             <RouterLink to="/daftar" class="btn btn-primary besar">Daftar &amp; mulai latihan <span class="pisah" /> {{ harga }}</RouterLink>
             <a href="#contoh" class="btn btn-ghost besar">Coba contoh soal <i class="pi pi-arrow-down" /></a>
           </div>
-          <ul class="jaminan">
-            <li><i class="pi pi-check" /> Bayar sekali, tanpa langganan</li>
-            <li><i class="pi pi-bolt" /> Akun aktif otomatis</li>
-            <li><i class="pi pi-lock" /> QRIS, e-wallet, transfer via Midtrans</li>
-          </ul>
+          <div class="bayar">
+            <img :src="logoQris" alt="QRIS" class="qris" width="150" height="32" />
+            <p>
+              Scan pakai e-wallet atau m-banking apa pun.
+              <small>Diproses aman oleh <img :src="logoMidtrans" alt="Midtrans" class="midtrans" width="66" height="11" /></small>
+            </p>
+          </div>
         </div>
 
         <!-- tampilan contoh layar try out -->
@@ -402,40 +405,11 @@ const FAQ = [
   align-items: center;
 }
 
-.sapa {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  margin: 0;
-  padding: 6px 12px 6px 10px;
-  border: 1px solid var(--line-2);
-  border-radius: 999px;
-  background: var(--card);
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: var(--ink-2);
-}
-
-.hidup {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--ok);
-  box-shadow: 0 0 0 0 color-mix(in srgb, var(--ok) 50%, transparent);
-  animation: denyut 2s infinite;
-}
-
-@keyframes denyut {
-  70% {
-    box-shadow: 0 0 0 7px transparent;
-  }
-}
-
 .hero h1 {
   font-size: clamp(2.8rem, 6.4vw, 4.8rem);
   line-height: 1;
   letter-spacing: -0.035em;
-  margin: 22px 0 20px;
+  margin: 0 0 20px;
 }
 
 .coret-tangan {
@@ -529,21 +503,43 @@ const FAQ = [
   transform: translateX(3px);
 }
 
-.jaminan {
-  list-style: none;
-  margin: 22px 0 0;
-  padding: 0;
+.bayar {
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px 18px;
+  align-items: center;
+  gap: 16px;
+  margin-top: 26px;
+}
+
+.qris {
+  height: 32px;
+  width: auto;
+  padding-right: 16px;
+  border-right: 1px solid var(--line-2);
+}
+
+.bayar p {
+  margin: 0;
   font-size: 0.84rem;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.bayar small {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.76rem;
   color: var(--muted);
 }
 
-.jaminan i {
-  font-size: 0.75rem;
-  color: var(--ok);
-  margin-right: 4px;
+.midtrans {
+  height: 11px;
+  width: auto;
+}
+
+/* logo QRIS hitam: dibalik di mode gelap */
+:global(.app-dark) .qris {
+  filter: invert(1);
 }
 
 /* layar contoh try out */
@@ -1619,7 +1615,6 @@ const FAQ = [
 /* ---------- gerak dikurangi ---------- */
 @media (prefers-reduced-motion: reduce) {
   .pita-jalan,
-  .hidup,
   .mock-wrap > .chat,
   .stempel,
   .coret-tangan path {
