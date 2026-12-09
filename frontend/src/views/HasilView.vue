@@ -34,7 +34,7 @@ onMounted(async () => {
 </script>
 
 <template>
-  <div v-if="gagal" class="card">Hasil tidak ditemukan. <RouterLink to="/" style="color: var(--accent)">Kembali ke beranda</RouterLink></div>
+  <div v-if="gagal" class="card">Hasil tidak ditemukan. <RouterLink to="/beranda" style="color: var(--accent)">Kembali ke beranda</RouterLink></div>
   <Skeleton v-else-if="!r" height="300px" border-radius="10px" />
   <template v-else>
     <section class="card hasil-total">

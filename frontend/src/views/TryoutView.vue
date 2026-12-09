@@ -84,7 +84,7 @@ const batalkan = () =>
     accept: () => {
       remove(KUNCI)
       to.value = null
-      router.push('/')
+      router.push('/beranda')
     },
   })
 
@@ -160,7 +160,7 @@ onBeforeUnmount(() => {
   <!-- layar pembuka -->
   <div v-if="!to" class="split split-tryout">
     <section class="panel-gelap">
-      <RouterLink to="/" class="kembali"><i class="pi pi-arrow-left" /> Balik ke beranda</RouterLink>
+      <RouterLink to="/beranda" class="kembali"><i class="pi pi-arrow-left" /> Balik ke beranda</RouterLink>
       <div>
         <div class="eyebrow">Simulasi CAT · SKD CPNS</div>
         <h1>Siap ngegas,<br /><em>calon ASN?</em></h1>

@@ -25,7 +25,7 @@ async function masuk(lewat = () => login(username.value, password.value)) {
     await lewat()
     const lanjut = String(route.query.lanjut || '')
     // hanya alamat di dalam aplikasi ini
-    router.replace(lanjut.startsWith('/') && !lanjut.startsWith('//') ? lanjut : '/')
+    router.replace(lanjut.startsWith('/') && !lanjut.startsWith('//') ? lanjut : '/beranda')
   } catch (e) {
     pesan.value = errMsg(e)
   } finally {

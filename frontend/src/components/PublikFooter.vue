@@ -1,12 +1,9 @@
 <script setup>
 import BrandMark from './BrandMark.vue'
-import { computed } from 'vue'
-import { auth } from '@/stores/auth'
 import { BISNIS, terisi } from '@/utils/bisnis'
 
 const wa = terisi(BISNIS.whatsapp) ? `https://wa.me/${BISNIS.whatsapp.replace(/\D/g, '')}` : null
 const tahun = new Date().getFullYear()
-const landing = computed(() => (auth.user ? '/paket' : '/')) // sama seperti header PublikLayout
 </script>
 
 <template>
@@ -19,10 +16,10 @@ const landing = computed(() => (auth.user ? '/paket' : '/')) // sama seperti hea
 
       <nav aria-label="Produk">
         <h3>Produk</h3>
-        <RouterLink :to="{ path: landing, hash: '#contoh' }">Contoh soal</RouterLink>
-        <RouterLink :to="{ path: landing, hash: '#fitur' }">Fitur</RouterLink>
-        <RouterLink :to="{ path: landing, hash: '#harga' }">Harga</RouterLink>
-        <RouterLink :to="{ path: landing, hash: '#faq' }">FAQ</RouterLink>
+        <RouterLink :to="{ path: '/', hash: '#contoh' }">Contoh soal</RouterLink>
+        <RouterLink :to="{ path: '/', hash: '#fitur' }">Fitur</RouterLink>
+        <RouterLink :to="{ path: '/', hash: '#harga' }">Harga</RouterLink>
+        <RouterLink :to="{ path: '/', hash: '#faq' }">FAQ</RouterLink>
         <RouterLink to="/daftar">Daftar</RouterLink>
         <RouterLink to="/login">Masuk</RouterLink>
       </nav>

@@ -21,13 +21,14 @@ const simpan = ref(false)
 
 const MENU = computed(() => [
   { judul: 'Utama', items: [
-    { label: 'Beranda', icon: 'pi pi-home', to: '/', exact: true },
+    { label: 'Beranda', icon: 'pi pi-home', to: '/beranda', exact: true },
     { label: 'Try Out', icon: 'pi pi-stopwatch', to: '/tryout' },
     { label: 'Riwayat Nilai', icon: 'pi pi-chart-line', to: '/riwayat' },
   ] },
   { judul: 'Belajar', items: URUT.map((k) => ({ label: k, sub: KAT[k].nama, warna: KAT[k].warna, to: `/belajar?kat=${k}`, kat: k })) },
   { judul: 'Akun', items: [
     { label: 'Tampilan', icon: 'pi pi-palette', to: '/tampilan' },
+    { label: 'Halaman Utama', icon: 'pi pi-globe', to: '/', exact: true },
     ...(auth.user?.role === 'agen' ? [{ label: 'Dashboard Agen', icon: 'pi pi-wallet', to: '/agen' }] : []),
   ] },
   ...(auth.user?.role === 'admin'
@@ -76,7 +77,7 @@ async function gantiPassword() {
   <div class="shell">
     <aside :class="['sidebar', { buka: drawer, ciut }]">
       <div class="brand-row">
-        <RouterLink to="/" class="brand"><BrandMark /></RouterLink>
+        <RouterLink to="/beranda" class="brand"><BrandMark /></RouterLink>
         <button
           class="icon-btn toggle"
           :title="ciut ? 'Lebarkan sidebar' : 'Ciutkan sidebar'"
@@ -120,7 +121,7 @@ async function gantiPassword() {
     <div class="main">
       <header class="mobile-bar">
         <button class="icon-btn" aria-label="Buka menu" @click="drawer = true"><i class="pi pi-bars" /></button>
-        <RouterLink to="/" class="brand"><BrandMark :slogan="false" /></RouterLink>
+        <RouterLink to="/beranda" class="brand"><BrandMark :slogan="false" /></RouterLink>
       </header>
       <main class="wrap">
         <RouterView :key="route.path" />
