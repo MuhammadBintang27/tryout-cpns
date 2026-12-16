@@ -1,5 +1,5 @@
 <script setup>
-import { onMounted, ref } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import { useToast } from 'primevue/usetoast'
 import { useConfirm } from 'primevue/useconfirm'
 import { errMsg, get, post, put } from '@/api/http'
@@ -20,6 +20,12 @@ const lap = ref(null)
 const dlg = ref(false)
 const form = ref({})
 const simpan = ref(false)
+// cek kode referal dari pembeli WA sebelum memberi harga diskon; aturan valid sama dengan server: kode ada & akun agen aktif
+const cek = ref('')
+const hasilCek = computed(() => {
+  const k = cek.value.trim().toUpperCase()
+  return k && agen.value ? (agen.value.find((a) => a.kode === k) ?? false) : null
+})
 
 const rp = (n) => 'Rp' + Number(n).toLocaleString('id-ID')
 const bulan = (b) => new Date(b + '-01T00:00').toLocaleDateString('id-ID', { month: 'long', year: 'numeric' })
@@ -117,6 +123,17 @@ onMounted(muat)
       </section>
 
       <section v-if="bagian === 'agen'">
+        <div class="card cek-kode">
+          <label>Cek kode referal pembeli
+            <InputText v-model="cek" fluid maxlength="12" placeholder="ketik kode dari chat WA" autofocus @input="cek = cek.toUpperCase()" />
+          </label>
+          <p v-if="hasilCek" :class="hasilCek.aktif ? 'ok' : 'bad'">
+            <i :class="hasilCek.aktif ? 'pi pi-check-circle' : 'pi pi-times-circle'" />
+            <span v-if="hasilCek.aktif"><b>Valid</b>, milik agen <b>{{ hasilCek.nama }}</b>. Kirim <code>/bayar45</code> (Rp45.000).</span>
+            <span v-else><b>Agen nonaktif</b> ({{ hasilCek.nama }}). Kirim <code>/bayar</code> (Rp47.000).</span>
+          </p>
+          <p v-else-if="hasilCek === false" class="bad"><i class="pi pi-times-circle" /><span><b>Kode tidak ditemukan.</b> Pastikan ejaannya benar, kalau tetap tidak ada kirim <code>/bayar</code> (Rp47.000).</span></p>
+        </div>
         <DataTable :value="agen" :loading="!agen" striped-rows responsive-layout="scroll" paginator :rows="15" :rows-per-page-options="[15, 30, 50]">
           <template #empty><div class="muted" style="padding: 20px; text-align: center">Belum ada agen.</div></template>
           <Column header="Agen"><template #body="{ data }"><b>{{ data.nama }}</b><div class="muted" style="font-size: 0.82rem">@{{ data.username }}</div></template></Column>
@@ -236,4 +253,10 @@ onMounted(muat)
   font-weight: 600;
   font-size: 0.88rem;
 }
+.cek-kode { padding: 16px 18px; margin-bottom: 16px; }
+.cek-kode label { display: grid; gap: 8px; font-weight: 700; max-width: 420px; }
+.cek-kode p { display: flex; gap: 8px; align-items: center; margin: 12px 0 0; }
+.cek-kode p.ok { color: var(--ok); }
+.cek-kode p.bad { color: var(--bad); }
+.cek-kode p span { color: var(--ink); }
 </style>
