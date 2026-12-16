@@ -38,7 +38,8 @@ function susun(baris) {
       isi: label ? t.slice(label[0].length) : t,
       html: htm(label ? t.slice(label[0].length) : t),
       // persamaan: diawali angka, kurung, atau variabel tunggal ("h = ...", "P × H = ...")
-      rumus: t.includes('=') && /^(\d|\(|[a-zA-Z]\s*[=×])/.test(t),
+      // langkah bernomor ("2. Baris 1: ... = 8") bukan rumus, biar semua langkah tampil seragam
+      rumus: t.includes('=') && /^(\d|\(|[a-zA-Z]\s*[=×])/.test(t) && !/^\d+\.\s/.test(t),
       opsi: /^[A-E]\. /.test(t),
       poin,
     })
