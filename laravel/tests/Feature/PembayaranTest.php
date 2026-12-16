@@ -251,6 +251,50 @@ class PembayaranTest extends TestCase
         $this->withCredentials()->withUnencryptedCookies($c)->getJson('/api/agen/ringkasan')->assertJsonPath('data.tersedia', 60000)->assertJsonPath('data.diminta', 0);
     }
 
+    public function test_admin_tambah_peserta_manual_dengan_kode_referal_mencatat_komisi(): void
+    {
+        $agen = $this->agen('persen', 10, 'BUDI01');
+        DB::table('users')->insert(['username' => 'adm', 'nama' => 'Adm', 'password_hash' => password_hash('passadmin1', PASSWORD_BCRYPT), 'role' => 'admin', 'dibuat' => now()]);
+        $a = $this->loginSebagai('adm', 'passadmin1');
+        $tambah = fn ($x) => $this->withCredentials()->withUnencryptedCookies($a)->postJson('/api/admin/users', $x + ['nama' => 'Peserta WA', 'password' => 'rahasia123', 'role' => 'user']);
+
+        $tambah(['email' => 'salah@mail.com', 'referal' => 'NGAWUR'])->assertStatus(400)->assertJsonPath('message', 'Kode referal tidak valid');
+        $this->assertFalse(DB::table('users')->where('email', 'salah@mail.com')->exists());
+        $tambah(['username' => 'wa.adm', 'referal' => 'BUDI01', 'role' => 'admin'])->assertStatus(400);
+
+        $tambah(['email' => 'biasa@mail.com'])->assertOk();
+        $tambah(['email' => 'Ref.WA@Mail.com', 'referal' => 'budi01'])->assertOk()->assertJsonPath('data.username', 'ref.wa');
+        $p = DB::table('pesanan')->sole();
+        $this->assertSame(['ref.wa', 'ref.wa@mail.com', 'lunas', 'manual', 45000, $agen], [$p->username, $p->email, $p->status, $p->metode, (int) $p->bayar, (int) $p->agen_id]);
+        $this->assertSame((int) DB::table('users')->where('email', 'ref.wa@mail.com')->value('id'), (int) $p->user_id);
+        $this->assertSame(4500, (int) DB::table('komisi')->where('pesanan_id', $p->id)->value('jumlah')); // 10% dari 45.000, tanpa biaya gateway
+        $this->loginSebagai('ref.wa@mail.com', 'rahasia123');
+    }
+
+    public function test_admin_tambah_peserta_wajib_email_dan_bisa_isi_email_akun_lama(): void
+    {
+        DB::table('users')->insert(['username' => 'adm', 'nama' => 'Adm', 'password_hash' => password_hash('passadmin1', PASSWORD_BCRYPT), 'role' => 'admin', 'dibuat' => now()]);
+        $a = $this->loginSebagai('adm', 'passadmin1');
+        $tambah = fn ($x) => $this->withCredentials()->withUnencryptedCookies($a)->postJson('/api/admin/users', $x + ['nama' => 'Peserta WA', 'password' => 'rahasia123', 'role' => 'user']);
+
+        $tambah(['username' => 'tanpa.email'])->assertStatus(400);
+        $tambah(['email' => 'bukan-email'])->assertStatus(400);
+        $tambah(['email' => 'sama@mail.com'])->assertOk()->assertJsonPath('data.username', 'sama');
+        $tambah(['email' => 'sama@mail.com'])->assertStatus(409);
+        $this->assertNotSame('sama', $tambah(['email' => 'sama@lain.com'])->assertOk()->json('data.username')); // username bentrok diberi angka
+        $tambah(['username' => 'adm2', 'role' => 'admin'])->assertOk(); // admin boleh tanpa email
+
+        // akun WA lama tanpa email: admin mengisi emailnya lewat ubah, lalu bisa masuk pakai email
+        DB::table('users')->insert(['username' => 'lama', 'nama' => 'Lama', 'password_hash' => password_hash('rahasia123', PASSWORD_BCRYPT), 'role' => 'user', 'dibuat' => now()]);
+        $id = DB::table('users')->where('username', 'lama')->value('id');
+        $ubah = fn ($x) => $this->withCredentials()->withUnencryptedCookies($a)->putJson("/api/admin/users/$id", $x + ['nama' => 'Lama', 'role' => 'user', 'aktif' => true]);
+        $ubah(['email' => 'sama@mail.com'])->assertStatus(409);
+        $ubah(['email' => 'lama@mail.com'])->assertOk();
+        $ubah([])->assertOk(); // email kosong tidak menghapus email yang ada
+        $this->assertSame('lama@mail.com', DB::table('users')->where('id', $id)->value('email'));
+        $this->loginSebagai('lama@mail.com', 'rahasia123');
+    }
+
     public function test_admin_membuat_agen_persen_dan_nominal(): void
     {
         DB::table('users')->insert(['username' => 'adm', 'nama' => 'Adm', 'password_hash' => password_hash('passadmin1', PASSWORD_BCRYPT), 'role' => 'admin', 'dibuat' => now()]);

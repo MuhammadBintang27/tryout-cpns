@@ -56,7 +56,7 @@ class DaftarController
             $email = $g['email'];
             $nama = $nama !== '' ? $nama : $g['name'];
             $pass = bin2hex(random_bytes(16));
-            $username = $this->usernameDari($email);
+            $username = self::usernameDari($email);
         } else {
             $email = Otp::email($f['email'] ?? null);
             if (! $email) {
@@ -66,7 +66,7 @@ class DaftarController
                 return Respon::gagal(400, 'Kode verifikasi email salah atau sudah kedaluwarsa');
             }
             // form daftar tidak lagi meminta username: dibuat dari email, masuknya pakai email
-            $username = $username !== '' ? $username : $this->usernameDari($email);
+            $username = $username !== '' ? $username : self::usernameDari($email);
         }
         if (! preg_match('/^[a-z0-9._]{3,50}$/', $username)) {
             return Respon::gagal(400, 'Username 3-50 karakter: huruf kecil, angka, titik, atau garis bawah');
@@ -125,7 +125,7 @@ class DaftarController
     }
 
     /** Username bebas dari bagian depan email; bentrok diberi angka acak. */
-    private function usernameDari(string $email): string
+    public static function usernameDari(string $email): string
     {
         $dasar = substr(preg_replace('/[^a-z0-9._]/', '', explode('@', $email)[0]), 0, 40);
         $dasar = strlen($dasar) >= 3 ? $dasar : 'peserta';

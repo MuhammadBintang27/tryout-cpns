@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Support\Komisi;
+use App\Support\Otp;
 use App\Support\Respon;
 use Illuminate\Database\QueryException;
 use Illuminate\Http\Request;
@@ -12,13 +14,13 @@ class AdminController
     public function daftar()
     {
         $rows = DB::select("
-            SELECT u.id, u.username, u.nama, u.role, u.aktif, DATE_FORMAT(u.dibuat, '%Y-%m-%dT%H:%i:%s') AS dibuat,
+            SELECT u.id, u.username, u.email, u.nama, u.role, u.aktif, DATE_FORMAT(u.dibuat, '%Y-%m-%dT%H:%i:%s') AS dibuat,
                    COUNT(h.id) AS tryout, MAX(h.total) AS terbaik
             FROM users u LEFT JOIN tryout_hasil h ON h.user_id = u.id
-            GROUP BY u.id, u.username, u.nama, u.role, u.aktif, u.dibuat ORDER BY u.role, u.nama");
+            GROUP BY u.id, u.username, u.email, u.nama, u.role, u.aktif, u.dibuat ORDER BY u.role, u.nama");
 
         return Respon::ok(array_map(fn ($u) => [
-            'id' => (int) $u->id, 'username' => $u->username, 'nama' => $u->nama, 'role' => $u->role, 'aktif' => (bool) $u->aktif,
+            'id' => (int) $u->id, 'username' => $u->username, 'email' => $u->email, 'nama' => $u->nama, 'role' => $u->role, 'aktif' => (bool) $u->aktif,
             'dibuat' => $u->dibuat, 'tryout' => (int) $u->tryout, 'terbaik' => $u->terbaik === null ? null : (int) $u->terbaik,
         ], $rows));
     }
@@ -38,6 +40,14 @@ class AdminController
         };
     }
 
+    /** Email opsional: null bila kosong, false bila tidak valid. */
+    private function email(array $f): string|false|null
+    {
+        $v = trim((string) ($f['email'] ?? ''));
+
+        return $v === '' ? null : (Otp::email($v) ?? false);
+    }
+
     private function hash(string $p): string
     {
         return password_hash($p, PASSWORD_BCRYPT, ['cost' => 10]);
@@ -46,20 +56,63 @@ class AdminController
     public function tambah(Request $r)
     {
         $f = AuthController::body($r);
+        $email = $this->email($f);
+        if ($email === false) {
+            return Respon::gagal(400, 'Format email tidak valid');
+        }
+        if (($f['role'] ?? '') === 'user' && ! $email) {
+            return Respon::gagal(400, 'Email wajib diisi: peserta masuk pakai email');
+        }
+        if ($email && DB::table('users')->where('email', $email)->exists()) {
+            return Respon::gagal(409, 'Email sudah dipakai akun lain');
+        }
+        // peserta cukup email; username dibuat dari email seperti pendaftaran online
         $f['username'] = strtolower(trim((string) ($f['username'] ?? '')));
+        if ($f['username'] === '' && $email) {
+            $f['username'] = DaftarController::usernameDari($email);
+        }
         if ($msg = $this->cek($f, true)) {
             return Respon::gagal(400, $msg);
         }
+        // pendaftaran manual (via WA) dengan kode referal: dicatat sebagai pesanan lunas agar komisi agen & laporan ikut jalan
+        $kode = strtoupper(trim((string) ($f['referal'] ?? '')));
+        $agen = null;
+        if ($kode !== '') {
+            if ($f['role'] !== 'user') {
+                return Respon::gagal(400, 'Kode referal hanya untuk peserta');
+            }
+            $agen = DB::table('agen')->join('users', 'users.id', '=', 'agen.user_id')
+                ->where('agen.kode', $kode)->where('users.aktif', 1)->select('agen.*')->first();
+            if (! $agen) {
+                return Respon::gagal(400, 'Kode referal tidak valid');
+            }
+        }
         try {
-            DB::table('users')->insert([
-                'username' => $f['username'], 'nama' => trim($f['nama']), 'password_hash' => $this->hash($f['password']),
-                'role' => $f['role'], 'dibuat' => now(),
-            ]);
+            DB::transaction(function () use ($f, $agen, $email) {
+                $hash = $this->hash($f['password']);
+                $uid = DB::table('users')->insertGetId([
+                    'username' => $f['username'], 'email' => $email, 'nama' => trim($f['nama']), 'password_hash' => $hash, 'role' => $f['role'], 'dibuat' => now(),
+                ]);
+                if (! $agen) {
+                    return;
+                }
+                $harga = config('cpns.harga');
+                $diskon = config('cpns.diskon_referal');
+                $pid = DB::table('pesanan')->insertGetId([
+                    'order_id' => 'MANUAL-'.now()->format('ymdHis').'-'.bin2hex(random_bytes(3)), 'username' => $f['username'], 'email' => $email, 'nama' => trim($f['nama']),
+                    'password_hash' => $hash, 'agen_id' => $agen->user_id, 'harga' => $harga, 'diskon' => $diskon, 'bayar' => $harga - $diskon,
+                    'status' => 'lunas', 'metode' => 'manual', 'biaya_gateway' => 0, 'user_id' => $uid, 'dibuat' => now(), 'dibayar' => now(),
+                ]);
+                DB::table('komisi')->insert([
+                    'agen_id' => $agen->user_id, 'pesanan_id' => $pid, 'jumlah' => Komisi::hitung($agen->komisi_tipe, (int) $agen->komisi_nilai, $harga - $diskon, 0),
+                    'tersedia_pada' => now()->addDays(config('cpns.tahan_hari')), 'dibuat' => now(),
+                ]);
+            });
         } catch (QueryException $e) {
-            return ($e->errorInfo[1] ?? 0) === 1062 ? Respon::gagal(409, 'Username sudah dipakai') : throw $e;
+            return ($e->errorInfo[1] ?? 0) === 1062 ? Respon::gagal(409, 'Username atau email sudah dipakai') : throw $e;
         }
 
-        return Respon::ok();
+        return Respon::ok(['username' => $f['username']]);
     }
 
     public function ubah(Request $r, string $id)
@@ -70,6 +123,13 @@ class AdminController
         $f = AuthController::body($r);
         if ($msg = $this->cek($f, false)) {
             return Respon::gagal(400, $msg);
+        }
+        $email = $this->email($f);
+        if ($email === false) {
+            return Respon::gagal(400, 'Format email tidak valid');
+        }
+        if ($email && DB::table('users')->where('email', $email)->where('id', '!=', $id)->exists()) {
+            return Respon::gagal(409, 'Email sudah dipakai akun lain');
         }
         $aktif = ! array_key_exists('aktif', $f) || $f['aktif'] === null || (bool) $f['aktif'];
         if ((int) $id === $r->attributes->get('user')['id'] && (! $aktif || $f['role'] !== 'admin')) {
@@ -101,8 +161,8 @@ class AdminController
         }
 
         try {
-            DB::transaction(function () use ($id, $f, $aktif, $agen, $punyaAgen) {
-                DB::table('users')->where('id', $id)->update(['nama' => trim($f['nama']), 'role' => $f['role'], 'aktif' => $aktif]);
+            DB::transaction(function () use ($id, $f, $aktif, $agen, $punyaAgen, $email) {
+                DB::table('users')->where('id', $id)->update(['nama' => trim($f['nama']), 'role' => $f['role'], 'aktif' => $aktif] + ($email ? ['email' => $email] : []));
                 if ($agen) {
                     DB::table('agen')->insert($agen);
                 } elseif ($f['role'] !== 'agen' && $punyaAgen) {

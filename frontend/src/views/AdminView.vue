@@ -15,7 +15,7 @@ const simpan = ref(false)
 
 const daftar = computed(() => {
   const q = cari.value.toLowerCase()
-  return (users.value || []).filter((u) => u.nama.toLowerCase().includes(q) || u.username.includes(q))
+  return (users.value || []).filter((u) => u.nama.toLowerCase().includes(q) || u.username.includes(q) || u.email?.includes(q))
 })
 const ringkas = computed(() => ({
   total: users.value?.length ?? 0,
@@ -33,7 +33,7 @@ async function muat() {
 
 function buka(u) {
   const baru = { kode: '', komisi_tipe: 'persen', komisi_nilai: null }
-  form.value = u ? { id: u.id, username: u.username, nama: u.nama, role: u.role, aktif: u.aktif, password: '', awalAgen: u.role === 'agen', ...baru } : { username: '', nama: '', role: 'user', aktif: true, password: '', ...baru }
+  form.value = u ? { id: u.id, username: u.username, email: u.email || '', nama: u.nama, role: u.role, aktif: u.aktif, password: '', awalAgen: u.role === 'agen', ...baru } : { username: '', email: '', nama: '', role: 'user', aktif: true, password: '', referal: '', ...baru }
   dlg.value = true
 }
 
@@ -46,9 +46,11 @@ function acak() {
 async function kirim() {
   simpan.value = true
   try {
-    if (form.value.id) await put(`/admin/users/${form.value.id}`, form.value)
-    else await post('/admin/users', form.value)
-    toast.add({ severity: 'success', summary: form.value.id ? 'Pengguna diperbarui' : `Akun @${form.value.username} dibuat`, detail: form.value.password ? `Password: ${form.value.password}` : '', life: 8000 })
+    // peserta: username dibuat server dari email, jadi tidak dikirim
+    const f = form.value.role === 'user' && !form.value.id ? { ...form.value, username: '' } : form.value
+    if (form.value.id) await put(`/admin/users/${form.value.id}`, f)
+    else await post('/admin/users', { ...f, referal: f.role === 'user' ? f.referal : '' })
+    toast.add({ severity: 'success', summary: form.value.id ? 'Pengguna diperbarui' : `Akun ${form.value.email || '@' + form.value.username} dibuat`, detail: form.value.password ? `Password: ${form.value.password}` : '', life: 8000 })
     dlg.value = false
     muat()
   } catch (e) {
@@ -103,7 +105,7 @@ onMounted(muat)
       <span class="spacer" />
       <IconField>
         <InputIcon class="pi pi-search" />
-        <InputText v-model="cari" placeholder="Cari nama / username" aria-label="Cari pengguna" />
+        <InputText v-model="cari" placeholder="Cari nama / email / username" aria-label="Cari pengguna" />
       </IconField>
     </div>
     <DataTable :value="daftar" :loading="!users" data-key="id" striped-rows responsive-layout="scroll" paginator :rows="15" :rows-per-page-options="[15, 30, 50]">
@@ -115,7 +117,7 @@ onMounted(muat)
             <div>
               <b>{{ data.nama }}</b>
               <span v-if="data.id === auth.user.id" class="chip" style="margin-left: 6px; padding: 2px 8px">Kamu</span>
-              <div class="muted" style="font-size: 0.82rem">@{{ data.username }}</div>
+              <div class="muted" style="font-size: 0.82rem">{{ data.email || '@' + data.username }}</div>
             </div>
           </div>
         </template>
@@ -145,6 +147,11 @@ onMounted(muat)
     <form class="form" @submit.prevent="kirim">
       <label>Nama lengkap<InputText v-model="form.nama" fluid maxlength="100" autofocus /></label>
       <label>
+        Email <span class="muted" style="font-weight: 400">{{ form.role === 'user' ? '(dipakai untuk masuk)' : '(opsional)' }}</span>
+        <InputText v-model="form.email" type="email" fluid maxlength="190" placeholder="nama@email.com" @input="form.email = form.email.toLowerCase()" />
+      </label>
+      <!-- peserta baru tidak perlu username: dibuat otomatis dari email -->
+      <label v-if="form.id || form.role !== 'user'">
         Username
         <InputText v-model="form.username" fluid :disabled="!!form.id" placeholder="huruf kecil, angka, titik, _" @input="form.username = form.username.toLowerCase()" />
       </label>
@@ -157,6 +164,11 @@ onMounted(muat)
       </label>
       <label>Peran
         <SelectButton v-model="form.role" :options="form.id ? [{ v: 'user', l: 'Peserta' }, { v: 'agen', l: 'Agen' }, { v: 'admin', l: 'Admin' }] : [{ v: 'user', l: 'Peserta' }, { v: 'admin', l: 'Admin' }]" option-value="v" option-label="l" :allow-empty="false" :disabled="form.id === auth.user.id" />
+      </label>
+      <label v-if="!form.id && form.role === 'user'">
+        Kode referal agen <span class="muted" style="font-weight: 400">(opsional, pendaftar via WA)</span>
+        <InputText v-model="form.referal" fluid maxlength="12" placeholder="kosongkan bila tanpa referal" @input="form.referal = form.referal.toUpperCase()" />
+        <small v-if="form.referal" class="muted" style="font-weight: 400">Dicatat sebagai pembayaran manual dengan harga setelah diskon referal, dan komisi agen otomatis masuk.</small>
       </label>
       <template v-if="form.role === 'agen' && !form.awalAgen">
         <p class="muted" style="margin: 0; font-size: 0.86rem">Akun ini tetap bisa belajar seperti biasa, dan riwayatnya tidak hilang. Tambahannya: kode referal dan komisi untuk menjual.</p>
