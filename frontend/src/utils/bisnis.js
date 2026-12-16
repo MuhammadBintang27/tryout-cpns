@@ -3,9 +3,9 @@
 export const BISNIS = {
   nama: 'MamahSuruhCPNS',
   pemilik: 'MamahSuruhCPNS',
-  email: 'ISI: email bisnis',
+  email: 'mamahsuruhcpns@gmail.com',
   whatsapp: '+62 851-1731-1679',
-  alamat: 'ISI: alamat bisnis',
+  alamat: 'Aceh Barat, Aceh',
   jam: 'Senin–Jumat, 09.00–17.00 WIB',
   // jendela pengajuan refund (hari sejak pembayaran); ubah di sini dan teks kebijakan ikut berubah
   refundHari: 3,

@@ -7,12 +7,14 @@ import GoogleTombol from '@/components/GoogleTombol.vue'
 import PublikLayout from '@/components/PublikLayout.vue'
 import { BISNIS, PENDAFTARAN_BUKA, rupiah } from '@/utils/bisnis'
 
-const wa = `https://wa.me/${BISNIS.whatsapp.replace(/\D/g, '')}?text=${encodeURIComponent('Halo, saya mau daftar MamahSuruhCPNS')}`
-
 // link referal agen: /daftar?kode=ABC123
 const route = useRoute()
 const router = useRouter()
 const form = ref({ nama: '', email: '', otp: '', password: '', google: '', kode: String(route.query.kode || '').toUpperCase().slice(0, 12) })
+// pendaftaran via WA: pesan terisi otomatis, kode referal dari link agen ikut terbawa
+const wa = computed(() => `https://wa.me/${BISNIS.whatsapp.replace(/\D/g, '')}?text=${encodeURIComponent(
+  `Halo admin MamahSuruhCPNS, saya mau daftar try out SKD CPNS.\n\nNama lengkap: \nEmail (untuk login): \nKode referal: ${form.value.kode || '-'}\n\nMohon info pembayarannya ya. Terima kasih!`,
+)}`)
 // kode verifikasi email: tombol kirim ditahan 60 detik (server juga membatasi)
 const jeda = ref(0)
 const kirimKode = ref(false)
