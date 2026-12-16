@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Poster agen MamahSuruhCPNS</title>
+<!-- poster status WA (1080x1920) untuk agen. render.sh merender versi ?dasar (tanpa kode) ke frontend/src/assets/poster-agen.png
+     beserta posisi teks kode; halaman Agen lalu menulis kode agen di atasnya (utils/posterAgen.js). agen.html?kode=X untuk pratinjau. -->
+<style>
+@font-face { font-family: 'Fraunces'; src: url('../../frontend/node_modules/@fontsource-variable/fraunces/files/fraunces-latin-full-normal.woff2') format('woff2'); font-weight: 100 900; font-style: normal; }
+@font-face { font-family: 'Fraunces'; src: url('../../frontend/node_modules/@fontsource-variable/fraunces/files/fraunces-latin-full-italic.woff2') format('woff2'); font-weight: 100 900; font-style: italic; }
+@font-face { font-family: 'Jakarta'; src: url('../../frontend/node_modules/@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2') format('woff2'); font-weight: 200 800; }
+
+:root { --accent: #a3402d; --accent-dark: #7e2f20; --cream: #fbf3e4; --bg: #f5f4f0; --card: #fff; --line: #e4e2dc; --ink: #1b1a17; --ink-2: #3a3833; --muted: #706c64; --twk: #a3402d; --tiu: #2d5a78; --tkp: #4a6a35; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); }
+body { font-family: 'Jakarta', 'Segoe UI', sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; position: relative; }
+/* atas ~190px dan bawah ~240px tertutup nama & kolom balas di status WA: isi penting di antaranya */
+.isi { position: relative; padding: 200px 80px 0; }
+body::before { content: ''; position: absolute; right: -330px; top: -330px; width: 560px; height: 560px; border-radius: 50%;
+  border: 2px solid color-mix(in srgb, var(--accent) 18%, transparent); box-shadow: 0 0 0 34px color-mix(in srgb, var(--accent) 5%, transparent), 0 0 0 36px color-mix(in srgb, var(--accent) 14%, transparent); }
+
+.merek { display: flex; align-items: center; gap: 18px; }
+.merek img { width: 80px; height: 80px; }
+.merek b { font-family: 'Fraunces'; font-weight: 650; font-size: 36px; letter-spacing: -0.01em; }
+.merek small { display: block; font-size: 18px; color: var(--muted); font-weight: 600; margin-top: 2px; }
+
+.kicker { font-size: 22px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin: 64px 0 20px; display: flex; align-items: center; gap: 14px; }
+.kicker::before { content: ''; width: 40px; height: 3px; background: var(--accent); border-radius: 2px; }
+h1 { font-family: 'Fraunces'; font-weight: 600; font-size: 96px; line-height: 1.02; letter-spacing: -0.025em; font-variation-settings: 'opsz' 144, 'SOFT' 30; }
+h1 em { font-style: italic; font-weight: 500; color: var(--accent); }
+.lead { font-size: 29px; line-height: 1.5; color: var(--ink-2); margin-top: 28px; }
+
+.statistik { display: grid; grid-template-columns: 330px 1fr; gap: 44px; align-items: center; background: var(--card); border: 1px solid var(--line);
+  border-radius: 28px; padding: 40px 44px; margin-top: 48px; box-shadow: 0 18px 40px -28px rgba(60, 30, 20, 0.35); }
+.angka b { font-family: 'Fraunces'; font-weight: 650; font-size: 112px; line-height: 0.9; letter-spacing: -0.04em; font-variation-settings: 'opsz' 144; }
+.angka span { display: block; font-size: 22px; color: var(--muted); font-weight: 600; margin-top: 12px; line-height: 1.35; }
+.jenis p { font-size: 22px; font-weight: 700; color: var(--ink-2); margin-bottom: 16px; }
+.jenis div { display: flex; gap: 12px; }
+.jenis span { flex: 1; text-align: center; font-size: 24px; font-weight: 800; letter-spacing: 0.06em; color: var(--c); padding: 14px 0; border-radius: 14px;
+  background: color-mix(in srgb, var(--c) 9%, #fff); border: 1.5px solid color-mix(in srgb, var(--c) 30%, transparent); }
+.fitur { display: grid; grid-template-columns: 1fr 1fr; gap: 30px 40px; margin-top: 46px; }
+.fitur > div { display: grid; grid-template-columns: 50px 1fr; gap: 16px; align-items: start; }
+.fitur .ik { width: 50px; height: 50px; border-radius: 14px; background: color-mix(in srgb, var(--accent) 11%, #fff); color: var(--accent); display: grid; place-items: center; }
+.fitur .ik svg { width: 26px; height: 26px; }
+.fitur b { display: block; font-size: 26px; font-weight: 750; letter-spacing: -0.01em; }
+.fitur span { display: block; font-size: 20px; color: var(--muted); margin-top: 4px; }
+
+.pita { position: absolute; left: 0; right: 0; bottom: 0; height: 680px; background: var(--accent); color: var(--cream); padding: 56px 80px 0; overflow: hidden; }
+.pita::before { content: ''; position: absolute; right: -160px; bottom: -200px; width: 520px; height: 520px; border-radius: 50%; border: 2px solid rgba(251, 243, 228, 0.16); box-shadow: 0 0 0 34px rgba(251, 243, 228, 0.05); }
+.harga-baris { position: relative; display: flex; align-items: flex-end; justify-content: space-between; }
+.pita small { display: block; font-size: 20px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.85; }
+.harga { font-family: 'Fraunces'; font-weight: 650; font-size: 112px; line-height: 1; letter-spacing: -0.035em; margin-top: 8px; font-variation-settings: 'opsz' 144; }
+.harga sup { font-size: 42px; vertical-align: 50px; margin-right: 6px; letter-spacing: 0; }
+.coret { text-align: right; padding-bottom: 14px; }
+.coret s { font-family: 'Fraunces'; font-size: 40px; opacity: 0.7; text-decoration-thickness: 3px; }
+.coret span { display: block; font-size: 20px; font-weight: 700; opacity: 0.85; margin-top: 4px; }
+
+/* tiket kode referal */
+.tiket { position: relative; margin-top: 36px; background: var(--cream); color: var(--ink); border-radius: 26px; padding: 30px 40px 32px; }
+.tiket::before, .tiket::after { content: ''; position: absolute; top: 50%; width: 36px; height: 36px; margin-top: -18px; border-radius: 50%; background: var(--accent); }
+.tiket::before { left: -18px; } .tiket::after { right: -18px; }
+.tiket small { color: var(--accent); opacity: 1; font-size: 19px; }
+.kode { font-family: 'Fraunces'; font-weight: 700; font-size: 92px; letter-spacing: 0.06em; line-height: 1.1; color: var(--accent-dark); margin-top: 6px; border-bottom: 3px dashed color-mix(in srgb, var(--accent) 35%, transparent); padding-bottom: 14px; white-space: nowrap; }
+.link { display: flex; align-items: center; gap: 12px; margin-top: 18px; font-size: 25px; font-weight: 700; color: var(--ink-2); white-space: nowrap; }
+.link svg { width: 26px; height: 26px; color: var(--accent); flex: none; }
+.link b { color: var(--accent); }
+.ajak { position: relative; margin-top: 28px; font-size: 24px; font-weight: 600; display: flex; align-items: center; gap: 12px; }
+.ajak svg { width: 28px; height: 28px; flex: none; }
+</style>
+</head>
+<body>
+<div class="isi">
+  <div class="merek"><img src="../../frontend/public/favicon.svg" alt=""><div><b>MamahSuruhCPNS</b><small>Try out SKD CPNS online</small></div></div>
+
+  <p class="kicker">Pakai kodeku, lebih hemat</p>
+  <h1>Mamah suruh CPNS?<br><em>Ya udah, latihan dulu.</em></h1>
+  <p class="lead">Bank soal SKD lengkap dengan pembahasan, try out ala CAT, dan nilai yang langsung keluar.</p>
+
+  <div class="statistik">
+    <div class="angka"><b>3.234</b><span>soal SKD, semuanya<br>dengan pembahasan</span></div>
+    <div class="jenis">
+      <p>Lengkap tiga jenis tes SKD</p>
+      <div><span style="--c: var(--twk)">TWK</span><span style="--c: var(--tiu)">TIU</span><span style="--c: var(--tkp)">TKP</span></div>
+    </div>
+  </div>
+
+  <div class="fitur">
+    <div><span class="ik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg></span><div><b>110 soal · 100 menit</b><span>Format CAT seperti SKD asli</span></div></div>
+    <div><span class="ik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><div><b>Nilai langsung keluar</b><span>Lengkap status passing grade</span></div></div>
+    <div><span class="ik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg></span><div><b>6 paket + paket acak</b><span>Soal selalu terasa baru</span></div></div>
+    <div><span class="ik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2zM22 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z"/></svg></span><div><b>Belajar per materi</b><span>Latih bagian yang masih lemah</span></div></div>
+  </div>
+</div>
+
+<div class="pita">
+  <div class="harga-baris">
+    <div><small>Harga khusus pakai kode</small><div class="harga"><sup>Rp</sup>45.000</div></div>
+    <div class="coret"><s>Rp47.000</s><span>sekali bayar</span></div>
+  </div>
+  <div class="tiket">
+    <small>Kode referal</small>
+    <div class="kode" id="kode"></div>
+    <div class="link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg><span id="link">mamahsuruhcpns.my.id/daftar?kode=<b id="kode2"></b></span></div>
+  </div>
+  <p class="ajak"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1.6-4.8A9 9 0 1 1 8 19.6z"/></svg>Buka link, lalu daftar lewat WhatsApp</p>
+</div>
+
+<script>
+  const q = new URLSearchParams(location.search)
+  const kode = (q.get('kode') || 'KODE').toUpperCase()
+  document.getElementById('kode').textContent = kode
+  document.getElementById('kode2').textContent = kode
+  // ukur setelah font termuat, kalau tidak lebar teks memakai font cadangan
+  document.fonts.ready.then(() => {
+  const el = document.getElementById('kode')
+  // kode panjang (sampai 12 karakter) diperkecil supaya tetap satu baris (posterAgen.js melakukan hal yang sama)
+  for (let s = 92; el.scrollWidth > el.clientWidth && s > 40; s -= 4) el.style.fontSize = s + 'px'
+  if (q.has('dasar')) {
+    // versi dasar: kode tak terlihat, posisi garis dasar teksnya dicatat di <title> untuk dibaca render.sh
+    el.style.color = 'transparent'
+    document.getElementById('kode2').textContent = ''
+    const garis = (node) => { const m = document.createElement('span'); m.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline'; node.appendChild(m); return m.getBoundingClientRect() }
+    const k = garis(el), l = garis(document.getElementById('link'))
+    document.title = JSON.stringify({ kode: { x: Math.round(el.getBoundingClientRect().left), y: Math.round(k.top), w: el.clientWidth }, link: { x: Math.round(l.left), y: Math.round(l.top) } })
+  }
+  })
+</script>
+</body>
+</html>

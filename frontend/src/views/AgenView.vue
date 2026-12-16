@@ -2,6 +2,7 @@
 import { computed, onMounted, ref } from 'vue'
 import { useToast } from 'primevue/usetoast'
 import { errMsg, get, post } from '@/api/http'
+import { unduhPosterAgen } from '@/utils/posterAgen'
 
 const toast = useToast()
 const r = ref(null)
@@ -43,6 +44,17 @@ const salin = async () => {
   await navigator.clipboard?.writeText(`${location.origin}/daftar?kode=${r.value.kode}`).catch(() => {})
   toast.add({ severity: 'success', summary: 'Link referal disalin', life: 2500 })
 }
+const buatPoster = ref(false)
+async function poster() {
+  buatPoster.value = true
+  try {
+    await unduhPosterAgen(r.value.kode)
+  } catch {
+    toast.add({ severity: 'error', summary: 'Poster gagal dibuat, coba lagi', life: 4000 })
+  } finally {
+    buatPoster.value = false
+  }
+}
 onMounted(muat)
 </script>
 
@@ -64,6 +76,7 @@ onMounted(muat)
     <div class="row" style="margin: 16px 0">
       <button class="btn btn-primary" :disabled="!bisa" @click="dlg = true">Cairkan {{ rp(r.tersedia) }}</button>
       <button class="btn btn-ghost" @click="salin"><i class="pi pi-copy" /> Salin link referal</button>
+      <button class="btn btn-ghost" :disabled="buatPoster" title="Poster status WhatsApp berisi kode referalmu" @click="poster"><i :class="buatPoster ? 'pi pi-spin pi-spinner' : 'pi pi-download'" /> Unduh poster</button>
       <span v-if="!bisa" class="muted">Minimum pencairan {{ rp(r.minPencairan) }}.</span>
       <span v-if="r.diminta" class="muted">{{ rp(r.diminta) }} sedang diproses admin.</span>
     </div>
